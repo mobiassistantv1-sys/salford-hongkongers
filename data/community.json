@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27T19:53:36.791Z",
+  "updated": "2026-11-28T18:51:16.515Z",
   "council": [
     {
       "title": "The powerful story of a city told through the words of its people",
@@ -162,5 +162,20 @@
       "source": "GOV.UK"
     }
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "title": "Yellow warning of rain affecting North West England",
+      "text": "Yellow warning of rain affecting North West England: Cumbria valid from 0300 Mon 30 Nov to 1200 Tue 01 Dec",
+      "link": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-11-30&id=e23db4e3-bcdd-4942-8323-e5b1a252f52b&referrer=rss",
+      "date": null,
+      "source": "Met Office"
+    },
+    {
+      "title": "Yellow warning of rain affecting North West England",
+      "text": "Yellow warning of rain affecting North West England: Cumbria valid from 1200 Mon 30 Nov to 2359 Tue 01 Dec",
+      "link": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-11-30&id=25d92ee0-e05e-47a5-8a0b-455707ea0dc5&referrer=rss",
+      "date": null,
+      "source": "Met Office"
+    }
+  ]
 }
