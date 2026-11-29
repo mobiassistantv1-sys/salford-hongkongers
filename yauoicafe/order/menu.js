@@ -51,7 +51,8 @@
     {id:"bk_eggtart",img:1,al:["G","E","M"],cat:"bakery",zh:"蛋撻",en:"Egg Tart",p:150,g:[],stock:"eggtart",sq:"J3TYDHIXIDMOT6YDKAY5AER7"},
     /* 雪山叉燒包: allergens confirmed by Manson 2026-11-13 (soya, gluten, sesame, oyster sauce = molluscs, almond/nuts, sulphites; plus egg, milk) */
     {id:"bk_snowcharsiu",img:1,al:["G","E","M","So","Se","Mo","N","Su"],cat:"bakery",zh:"雪山叉燒包",en:"Snow-top BBQ Pork Bun",p:300,g:[],stock:"snowcharsiu"},
-    {id:"bk_scallionham",img:1,al:["G","E","M","Se","Su"],cat:"bakery",zh:"葱油火腿包",en:"Spring Onion & Ham Bun",p:200,g:[],stock:"scallionham"},
+    /* 葱油火腿包: allergens confirmed by Manson 2026-11-29 (egg, milk, soya, mustard, sulphites; sesame on top; gluten) */
+    {id:"bk_scallionham",img:1,al:["G","E","M","Se","Su","So","Mu"],cat:"bakery",zh:"葱油火腿包",en:"Spring Onion & Ham Bun",p:200,g:[],stock:"scallionham"},
     /* 是日特別麵包 ×5 slots: name, price and allergens set daily by staff in ordering/public/special, special2 … special5 (see applySpecial) */
     {id:"bk_special",special:1,al:[],cat:"bakery",zh:"是日特別麵包",en:"Today's Special Bun",p:200,g:[],stock:"special"},
     {id:"bk_special2",special:2,al:[],cat:"bakery",zh:"是日特別麵包 2",en:"Today's Special Bun 2",p:200,g:[],stock:"special2"},
