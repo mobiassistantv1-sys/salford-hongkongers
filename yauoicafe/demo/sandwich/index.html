@@ -143,9 +143,12 @@ const T=ms=>RM.matches?0:ms,sleep=ms=>new Promise(r=>setTimeout(r,T(ms)));
 /* ---------- data ----------
    bread: id, zh, en, bottom img, top img, width %, seat (fraction of the bottom image's height where the next layer sits)
    fillings (stacking order, bottom → top): id, zh, en, img, width %, seat */
-const BREAD=[["white","白方包","White bread","white","white",88,.31],["toast","白方包多士","Toasted bread","toast","toast",88,.31],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",84,.42]];
-const FILL=[["egg","炒蛋","Scrambled egg","egg",80,.3],["corned","咸牛肉炒蛋","Corned beef & egg","corned",80,.3],["ham","火腿","Ham","ham",80,.3],
-  ["luncheon","午餐肉","Luncheon meat","luncheon",72,.3],["satay","沙嗲牛肉","Satay beef","satay",80,.3],["charsiu","叉燒","Char siu","charsiu",76,.3]];
+/* square bread: ONE slice per layer (white1/toast1 are single-slice cut-outs) */
+const BREAD=[["white","白方包","White bread","white1","white1",86,.2],["toast","白方包多士","Toasted bread","toast1","toast1",86,.2],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",84,.42]];
+const FILL=[["egg","炒蛋","Scrambled egg","egg",80,.4],["corned","咸牛肉炒蛋","Corned beef & egg","corned",78,.4],["ham","火腿","Ham","ham",76,.4],
+  ["luncheon","午餐肉","Luncheon meat","luncheon",74,.4],["satay","沙嗲牛肉","Satay beef","satay",80,.4],["charsiu","叉燒","Char siu","charsiu",78,.4]];
+/* on square bread, fillings use the "_v" cut-out whose lower edge follows the slice's angled front edges */
+const FI=(f,bread)=>F(f)[3]+(bread==="pine"?"":"_v");
 const B=id=>BREAD.find(b=>b[0]===id),F=id=>FILL.find(f=>f[0]===id);
 /* combos on the real menu → menu id; price + allergens always come from menu.js */
 const MENU={"egg":"sw_egg","egg+ham":"sw_hamegg","egg+luncheon":"sw_luncheon","corned":"sw_corned","egg+satay":"sw_satay"};
@@ -162,9 +165,9 @@ const sw=$("sw"),stack=$("stack");
 const V={bread:null,fill:[],els:new Map(),fit:1,done:false};  /* what is on screen */
 function layout(bread,fills,open){       /* → {key: y px from bottom}, plus fit scale */
   const W=sw.clientWidth,H=sw.clientHeight,b=B(bread),pos={};let y=H*.07;
-  const L=[["b",b[3],b[5],b[6]]].concat(fills.map(f=>{const x=F(f);return [f,x[3],x[4],x[5]];})).concat([["t",b[4],b[5]+(bread==="pine"?4:0),0]]);
+  const L=[["b",b[3],b[5],b[6]]].concat(fills.map(f=>{const x=F(f);return [f,FI(f,bread),x[4],x[5]];})).concat([["t",b[4],b[5]+(bread==="pine"?4:0),0]]);
   const gap=open?H*Math.min(.06,.2/(fills.length+1)):0;
-  L.forEach((l,i)=>{if(i===L.length-1&&open)y+=H*(bread==="pine"?.12:.07);pos[l[0]]=y;const hh=W*l[2]/100*AR[l[1]];y+=hh*l[3]+gap;if(i===L.length-1)pos._top=pos.t+hh;});
+  L.forEach((l,i)=>{if(i===L.length-1&&open)y+=H*(bread==="pine"?.12:.07);pos[l[0]]=y;const hh=W*l[2]/100*AR[l[1]];y+=hh*(i&&i===L.length-2?l[3]*.8:l[3])+gap;   /* top bread sinks onto the last filling */if(i===L.length-1)pos._top=pos.t+hh;});
   pos._fit=Math.min(1,H*.97/pos._top);return pos;}
 function z(){V.els.forEach((el,k)=>{el.style.zIndex=k==="b"?1:k==="t"?60:2+V.fill.indexOf(k);});}
 const EASE={move:"cubic-bezier(.4,0,.2,1)",drop:"cubic-bezier(.3,1.45,.55,1)",out:"cubic-bezier(.5,0,.75,0)"};
@@ -204,7 +207,8 @@ async function reconcile(){
     V.bread=want.bread;
     const add=want.fill.filter(f=>!V.fill.includes(f));V.fill=want.fill.slice();
     V.fill.filter(f=>!add.includes(f)).forEach(f=>place(V.els.get(f),pos[f],450,"move",1));
-    add.forEach(f=>{const x=F(f);spawn(f,x[3],x[4],pos[f]+H()*.32);});z();
+    V.fill.forEach(f=>{const el=V.els.get(f),n=FI(f,want.bread);if(el&&el.dataset.img!==n){el.src=IMG(n);el.dataset.img=n;}});
+    add.forEach(f=>{const x=F(f);spawn(f,FI(f,want.bread),x[4],pos[f]+H()*.32);});z();
     for(let i=0;i<add.length;i++){if(i)await sleep(120);fall(V.els.get(add[i]),pos[add[i]],pos[add[i]]+H()*.32,660,true);}
     await sleep(add.length?640:460);
   }while(pending);
@@ -261,7 +265,7 @@ $("lang").onclick=()=>setLang(EN()?"zh":"en");
 /* ---------- boot: preload + decode every layer before the first animation ---------- */
 const q=new URLSearchParams(location.search);if(q.get("b")&&B(q.get("b")))S.bread=q.get("b");if(q.get("f")!==null)S.fill=(q.get("f")||"").split(",").filter(F);
 setLang(lang);
-const names=[...new Set(BREAD.flatMap(b=>[b[3],b[4]]).concat(FILL.map(f=>f[3])))];
+const names=[...new Set(BREAD.flatMap(b=>[b[3],b[4]]).concat(FILL.flatMap(f=>[f[3],f[3]+"_v"])))];
 Promise.all(names.map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{AR[n]=i.naturalHeight/i.naturalWidth;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(r);};i.onerror=()=>{AR[n]=.5;r();};i.src=IMG(n);})))
   .then(()=>{$("load").style.opacity=0;setTimeout(()=>$("load").remove(),300);reconcile();});
 fetch(Y.FIREBASE.databaseURL+"/ordering/public.json").then(r=>r.json()).then(p=>{S.P=p||{};summary();}).catch(()=>{});
