@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>友愛冰室 · 3D 砌三文治（試玩）</title>
+<title>友愛冰室 · 砌三文治（試玩）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@500;700;900&display=swap">
 <style>
@@ -20,11 +20,18 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
 .top h1{margin:0;font:900 20px/1.2 var(--sign)}
 .lang{margin-left:auto;border:2px solid currentColor;background:transparent;color:inherit;font:700 15px var(--body);border-radius:10px;padding:6px 12px;min-height:40px}
 .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr}
-.stage{position:relative;height:56vh;min-height:330px;background:radial-gradient(120% 90% at 50% 0%,#FFFDF5 0%,#EFE3C6 70%,#D9C7A0 100%)}
-.stage canvas{display:block;width:100%;height:100%;touch-action:none}
-.hint{position:absolute;left:12px;bottom:10px;font-size:12.5px;color:#6b5a3f;background:rgba(255,247,225,.85);border-radius:999px;padding:4px 10px;pointer-events:none}
-.price{position:absolute;right:12px;top:12px;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2)}
-.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700}
+.stage{position:relative;height:58vh;min-height:360px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#FFFDF5 0%,#EFE3C6 70%,#D9C7A0 100%);display:grid;place-items:end center}
+.sw{position:relative;width:min(84%,420px);aspect-ratio:1/1;margin-bottom:4%}
+.plate{position:absolute;left:-9%;right:-9%;bottom:0;height:30%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
+.ly{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 5px rgba(60,35,10,.28));will-change:transform}
+.ly.f{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 99%);mask-image:linear-gradient(to bottom,#000 70%,transparent 99%)}
+.ly.in{animation:drop .62s cubic-bezier(.3,.75,.4,1.35) both}
+@keyframes drop{0%{transform:translate(-50%,-160%) rotate(-6deg);opacity:0}55%{opacity:1}100%{transform:translate(-50%,0) rotate(0)}}
+.ly.flip{animation:flip .45s ease both}@keyframes flip{50%{transform:translateX(-50%) scale(1.06,.9)}}
+.squash{animation:sq .5s ease}@keyframes sq{40%{transform:scale(1.04,.93)}}
+.price{position:absolute;right:12px;top:12px;z-index:30;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2)}
+.tag{position:absolute;left:12px;top:12px;z-index:30;font-size:12.5px;color:#6b5a3f;background:rgba(255,247,225,.9);border-radius:999px;padding:4px 10px}
+@media (prefers-reduced-motion:reduce){.ly.in,.ly.flip,.squash{animation:none}}
 .panel{padding:16px 16px 40px}
 h2{font:900 clamp(24px,6vw,32px)/1.2 var(--sign);color:var(--green);margin:0 0 6px}
 .hintp{margin:0 0 12px;color:var(--muted);font-size:15px}
@@ -40,21 +47,21 @@ h2{font:900 clamp(24px,6vw,32px)/1.2 var(--sign);color:var(--green);margin:0 0 6
 .sum b{font-size:19px}.sum .al{display:block;margin-top:6px;color:var(--red);font-weight:700;font-size:14px}
 .note{margin:12px 0 0;font-size:14px;color:var(--muted)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(min-width:900px){.wrap{grid-template-columns:1.35fr 1fr;align-items:stretch}.stage{height:calc(100vh - 60px)}.panel{padding:28px}}
+@media(min-width:900px){.wrap{grid-template-columns:1.35fr 1fr;align-items:stretch}.stage{height:calc(100vh - 60px)}.sw{width:min(60%,440px)}.panel{padding:28px}}
 html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a href="/yauoicafe/"><img src="/yauoicafe/assets/yau-oi-logo-320.jpg" alt="友愛冰室 Yau Oi Cafe" width="112" height="55"></a>
-  <h1><span data-l="zh">3D 砌三文治</span><span data-l="en">Build a sandwich in 3D</span></h1>
+  <h1><span data-l="zh">砌三文治</span><span data-l="en">Build a sandwich</span></h1>
   <button class="lang" id="lang" type="button">EN</button>
 </div></header>
 <div class="wrap">
-  <div class="stage" id="stage" aria-label="3D 三文治 3D sandwich">
-    <div class="load" id="load">載入緊… Loading…</div>
+  <div class="stage" id="stage" aria-label="三文治 sandwich">
     <span class="price" id="price">£4.50</span>
-    <span class="hint"><span data-l="zh">拖動可以轉角度，兩隻手指放大</span><span data-l="en">Drag to turn · pinch to zoom</span></span>
+    <span class="tag"><span data-l="zh">示意圖</span><span data-l="en">Illustration</span></span>
+    <div class="sw" id="sw"><div class="plate"></div></div>
   </div>
   <section class="panel">
     <h2><span data-l="zh">揀餡料</span><span data-l="en">Choose the filling</span></h2>
@@ -62,159 +69,31 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
     <div class="opts" id="fill"></div>
     <h2><span data-l="zh">麵包</span><span data-l="en">Bread</span></h2>
     <div class="opts" id="bread"></div>
-    <div class="row"><button class="btn cut" id="cut" type="button"><span data-l="zh">一刀切開</span><span data-l="en">Cut it in half</span></button><button class="btn ghost" id="spin" type="button"><span data-l="zh">停止轉動</span><span data-l="en">Stop turning</span></button></div>
+    <div class="row"><button class="btn cut" id="again" type="button"><span data-l="zh">再砌一次</span><span data-l="en">Build again</span></button></div>
     <div class="sum" id="sum"></div>
-    <p class="note"><span data-l="zh">呢個係試玩版。想食請坐低掃枱上 QR code，喺「三文治」揀返同一樣。</span><span data-l="en">This is a preview. To order, scan the QR code on your table and choose the same under Sandwiches.</span></p>
+    <p class="note"><span data-l="zh">呢個係試玩版，圖片只供參考。想食請坐低掃枱上 QR code，喺「三文治」揀返同一樣。</span><span data-l="en">Preview only; pictures are for illustration. To order, scan the QR code on your table and choose the same under Sandwiches.</span></p>
   </section>
 </div>
 <script src="/yauoicafe/order/menu.js"></script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-
+<script>
+(function(){
 const Y=window.YO,h=document.documentElement,$=id=>document.getElementById(id);
 let lang="zh";try{lang=localStorage.getItem("shk_lang")==="en"?"en":"zh";}catch(e){}
 const EN=()=>lang==="en",money=p=>"£"+(p/100).toFixed(2);
-const FILL=[["sw_egg","egg"],["sw_hamegg","ham"],["sw_luncheon","luncheon"],["sw_corned","corned"],["sw_satay","satay"]];
-const S={id:"sw_hamegg",fill:"ham",toast:false,cut:false,P:{}};
-
-/* ---------- seeded noise so every reload looks the same ---------- */
-let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
-function vnoise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j;const H=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);};
-  const u=f*f*(3-2*f),v=g*g*(3-2*g);return (H(i,j)*(1-u)+H(i+1,j)*u)*(1-v)+(H(i,j+1)*(1-u)+H(i+1,j+1)*u)*v;}
-const fbm=(x,y)=>vnoise(x,y)*.5+vnoise(x*2.1,y*2.1)*.25+vnoise(x*4.3,y*4.3)*.125+vnoise(x*8.7,y*8.7)*.0625;
-
-/* ---------- procedural textures (painted on canvas: real-looking but no photos needed) ---------- */
-function tex(w,hh,paint,rep){const c=document.createElement("canvas");c.width=w;c.height=hh;const x=c.getContext("2d");paint(x,w,hh);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;if(rep){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rep,rep);}return t;}
-function noisy(x,w,hh,base,amp,sc){const d=x.getImageData(0,0,w,hh),a=d.data;for(let j=0;j<hh;j++)for(let i=0;i<w;i++){const n=(fbm(i/sc,j/sc)-.47)*amp,k=(j*w+i)*4;a[k]=base[0]+n;a[k+1]=base[1]+n*.95;a[k+2]=base[2]+n*.85;a[k+3]=255;}x.putImageData(d,0,0);}
-const crumb=(toast)=>tex(512,512,(x,w,hh)=>{
-  noisy(x,w,hh,toast?[206,140,70]:[236,219,186],toast?70:34,toast?38:16);
-  if(toast){const g=x.createRadialGradient(w/2,hh/2,w*.2,w/2,hh/2,w*.75);g.addColorStop(0,"rgba(120,60,10,0)");g.addColorStop(1,"rgba(120,60,10,.45)");x.fillStyle=g;x.fillRect(0,0,w,hh);}
-  for(let k=0;k<1600;k++){const px=rnd()*w,py=rnd()*hh,r=.6+rnd()*rnd()*4.2;x.fillStyle=toast?`rgba(110,55,15,${.25+rnd()*.35})`:`rgba(170,140,95,${.25+rnd()*.35})`;x.beginPath();x.ellipse(px,py,r,r*(.6+rnd()*.6),rnd()*3,0,7);x.fill();}
-  for(let k=0;k<700;k++){x.fillStyle=`rgba(255,255,250,${toast?.08:.35})`;x.fillRect(rnd()*w,rnd()*hh,1.5,1.5);}
-});
-const crust=()=>tex(256,256,(x,w,hh)=>{noisy(x,w,hh,[176,108,52],60,10);for(let k=0;k<300;k++){x.fillStyle=`rgba(90,45,15,${rnd()*.3})`;x.fillRect(rnd()*w,rnd()*hh,2+rnd()*6,1);}});
-const eggT=()=>tex(512,512,(x,w,hh)=>{noisy(x,w,hh,[238,176,30],60,22);
-  for(let k=0;k<260;k++){const px=rnd()*w,py=rnd()*hh;x.strokeStyle=rnd()<.5?"rgba(255,236,150,.55)":"rgba(214,150,20,.35)";x.lineWidth=1+rnd()*3;x.beginPath();x.arc(px,py,6+rnd()*26,rnd()*6,rnd()*6+1.5);x.stroke();}
-  for(let k=0;k<60;k++){x.fillStyle="rgba(255,250,225,.5)";x.beginPath();x.ellipse(rnd()*w,rnd()*hh,3+rnd()*8,2+rnd()*4,rnd()*3,0,7);x.fill();}});
-const hamT=()=>tex(256,256,(x,w,hh)=>{noisy(x,w,hh,[232,156,160],36,16);for(let k=0;k<40;k++){x.strokeStyle="rgba(255,220,220,.5)";x.lineWidth=1+rnd()*2;x.beginPath();x.moveTo(rnd()*w,rnd()*hh);x.bezierCurveTo(rnd()*w,rnd()*hh,rnd()*w,rnd()*hh,rnd()*w,rnd()*hh);x.stroke();}
-  x.strokeStyle="rgba(255,236,232,.9)";x.lineWidth=10;x.strokeRect(5,5,w-10,hh-10);});
-const lunT=()=>tex(256,256,(x,w,hh)=>{noisy(x,w,hh,[234,150,128],30,12);for(let k=0;k<160;k++){x.fillStyle="rgba(255,235,225,.75)";x.beginPath();x.ellipse(rnd()*w,rnd()*hh,1+rnd()*2.5,1+rnd()*2,0,0,7);x.fill();}
-  const g=x.createRadialGradient(w/2,hh/2,w*.25,w/2,hh/2,w*.72);g.addColorStop(0,"rgba(150,70,30,0)");g.addColorStop(1,"rgba(150,70,30,.55)");x.fillStyle=g;x.fillRect(0,0,w,hh);});
-const beefT=()=>tex(256,256,(x,w,hh)=>{noisy(x,w,hh,[110,56,28],50,10);for(let k=0;k<90;k++){x.fillStyle=`rgba(220,150,60,${rnd()*.35})`;x.fillRect(rnd()*w,rnd()*hh,3,1);}});
-const cornT=()=>tex(128,128,(x,w,hh)=>{noisy(x,w,hh,[176,86,74],70,6);for(let k=0;k<80;k++){x.fillStyle="rgba(240,210,200,.6)";x.fillRect(rnd()*w,rnd()*hh,2,1);}});
-const woodT=()=>tex(1024,1024,(x,w,hh)=>{for(let j=0;j<hh;j++){const n=fbm(1,j/40)*.6+fbm(3,j/9)*.4;x.fillStyle=`rgb(${190+n*45},${150+n*40},${108+n*30})`;x.fillRect(0,j,w,1);}
-  for(let k=0;k<120;k++){x.strokeStyle=`rgba(120,80,45,${rnd()*.18})`;x.lineWidth=1;x.beginPath();const y0=rnd()*hh;x.moveTo(0,y0);for(let i=0;i<=w;i+=32)x.lineTo(i,y0+Math.sin(i/90+k)*6);x.stroke();}},1);
-
-/* ---------- renderer, camera, light ---------- */
-const stage=$("stage");
-const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;stage.prepend(R.domElement);
-const scene=new THREE.Scene();
-scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
-const cam=new THREE.PerspectiveCamera(32,1,.1,200);cam.position.set(17,15,21);
-scene.background=new THREE.Color(0xF3E7CB);scene.fog=new THREE.Fog(0xF3E7CB,38,70);
-const ctl=new OrbitControls(cam,R.domElement);ctl.target.set(0,1.6,0);ctl.enableDamping=true;ctl.minDistance=11;ctl.maxDistance=34;ctl.maxPolarAngle=1.38;ctl.autoRotate=true;ctl.autoRotateSpeed=.9;ctl.enablePan=false;
-scene.add(new THREE.HemisphereLight(0xfff6e5,0x8a6a45,.55));
-const sun=new THREE.DirectionalLight(0xfff1dc,2.4);sun.position.set(8,18,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.radius=6;
-Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:50});sun.shadow.bias=-.0005;scene.add(sun);
-const rim=new THREE.DirectionalLight(0xffe2b8,.7);rim.position.set(-10,6,-8);scene.add(rim);
-
-/* table + the café's green-rim plate */
-const table=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.MeshStandardMaterial({map:woodT(),roughness:.62,metalness:0}));
-table.rotation.x=-Math.PI/2;table.receiveShadow=true;scene.add(table);
-const plateProfile=[[0,.02],[6.6,.02],[7.4,.18],[8.6,.62],[9.3,.74],[9.4,.68],[8.6,.52],[7.3,.12],[6.5,.06],[0,.06]].map(p=>new THREE.Vector2(p[0],p[1]));
-const plate=new THREE.Mesh(new THREE.LatheGeometry(plateProfile,96),new THREE.MeshPhysicalMaterial({color:0xfbfaf3,roughness:.18,clearcoat:1,clearcoatRoughness:.08}));
-plate.castShadow=true;plate.receiveShadow=true;scene.add(plate);
-[[8.95,.05],[8.55,.025]].forEach(([r,t])=>{const ring=new THREE.Mesh(new THREE.TorusGeometry(r,t,8,128),new THREE.MeshStandardMaterial({color:0x0F6B3A,roughness:.35}));ring.rotation.x=-Math.PI/2;ring.position.y=r>8.8?.73:.67;scene.add(ring);});
-
-/* ---------- materials ---------- */
-const M={crumb:new THREE.MeshStandardMaterial({map:crumb(false),bumpScale:.03,roughness:.95}),
-  toast:new THREE.MeshStandardMaterial({map:crumb(true),roughness:.85}),
-  crust:new THREE.MeshStandardMaterial({map:crust(),roughness:.8}),
-  egg:new THREE.MeshPhysicalMaterial({map:eggT(),roughness:.42,sheen:.6,sheenColor:new THREE.Color(0xfff0b0),clearcoat:.25,clearcoatRoughness:.4}),
-  ham:new THREE.MeshPhysicalMaterial({map:hamT(),roughness:.38,clearcoat:.35,clearcoatRoughness:.3,side:THREE.DoubleSide}),
-  lun:new THREE.MeshPhysicalMaterial({map:lunT(),roughness:.5,clearcoat:.3}),
-  beef:new THREE.MeshPhysicalMaterial({map:beefT(),roughness:.28,clearcoat:.9,clearcoatRoughness:.15}),
-  corn:new THREE.MeshStandardMaterial({map:cornT(),roughness:.7})};
-M.crumb.bumpMap=M.crumb.map;M.crumb.bumpScale=.06;M.toast.bumpMap=M.toast.map;M.toast.bumpScale=.04;
-const shade=m=>{m.castShadow=true;m.receiveShadow=true;return m;};
-
-/* ---------- sandwich parts. Each half is its own group so we can cut it open. ---------- */
-const W=10,D=9.6,BT=1.15;               /* slice width (x), depth (z), bread thickness */
-function bread(side,y,top){             /* side −1 = left half, +1 = right half. faces: +x,−x,+y,−y,+z,−z */
-  const g=new RoundedBoxGeometry(W/2,BT,D,6,.32);
-  {const p=g.attributes.position,v=new THREE.Vector3(),sgn=top?1:-1;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);if(v.y*sgn>BT/2-.35){const fx=1-Math.pow((v.x+side*-W/4)/(W/4),2),fz=1-Math.pow(v.z/(D/2),2);v.y+=sgn*.18*Math.max(0,fx)*Math.max(0,fz);}p.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();}
-  const cutFace=side<0?0:1,outerFace=top?2:3;
-  const mats=[M.crust,M.crust,M.crumb,M.crumb,M.crust,M.crust];mats[cutFace]=M.crumb;if(S.toast)mats[outerFace]=M.toast;
-  const m=shade(new THREE.Mesh(g,mats));m.position.set(side*W/4,y,0);m.userData.bread={top,side};return m;}
-function egg(side,y,th){                /* puffy scrambled egg, bulging past the crust */
-  const g=new THREE.BoxGeometry(W/2,th,D,26,6,48),p=g.attributes.position,v=new THREE.Vector3();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const t=v.y/(th/2),bul=(1-t*t);const n=fbm(v.x*.7+side*9,v.z*.7);
-    const isCut=side<0?v.x>W/4-.01:v.x<-W/4+.01;
-    if(!isCut)v.x+=Math.sign(v.x)*(bul*.32+n*.18)*(Math.abs(v.x)>W/4-.05?1:0);
-    if(Math.abs(v.z)>D/2-.05)v.z+=Math.sign(v.z)*(bul*.32+n*.2);
-    v.y+=(n-.5)*.35*(t>.9?1:t<-.9?.3:.6);p.setXYZ(i,v.x,v.y,v.z);}
-  g.computeVertexNormals();const m=shade(new THREE.Mesh(g,M.egg));m.position.set(side*W/4,y,0);return m;}
-function ham(side,y,n){const grp=new THREE.Group();seed=40+side*7+y*3;
-  for(let k=0;k<(n||2);k++){const g=new THREE.BoxGeometry(W/2+.15,.1,D+.3,20,1,36),p=g.attributes.position,v=new THREE.Vector3();
-    for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.y+=Math.sin(v.z*1.3+k*2+y)*.12+Math.sin(v.x*2.1+k)*.07;if(Math.abs(v.z)>D/2-.2||Math.abs(v.x-0)>W/4-.1)v.y-=.12;p.setXYZ(i,v.x,v.y,v.z);}g.computeVertexNormals();
-    const m=shade(new THREE.Mesh(g,M.ham));m.position.set(side*W/4+(rnd()-.5)*.3,y+k*.1,(rnd()-.5)*.4);m.rotation.y=(rnd()-.5)*.12;grp.add(m);}return grp;}
-function luncheon(side,y){const grp=new THREE.Group();
-  [-D/4,D/4].forEach((z,k)=>{const m=shade(new THREE.Mesh(new RoundedBoxGeometry(W/2-.35,.42,D/2-.35,3,.08),M.lun));m.position.set(side*W/4,y+.21,z);m.rotation.y=(k?.04:-.03);grp.add(m);});return grp;}
-function satay(side,y){const grp=new THREE.Group();seed=70+side*5;
-  for(let k=0;k<14;k++){const g=new THREE.SphereGeometry(1,16,10);g.scale(.9+rnd()*.6,.18,.55+rnd()*.3);const m=shade(new THREE.Mesh(g,M.beef));
-    m.position.set(side*W/4+(rnd()-.5)*(W/2-1.4),y+.15+rnd()*.12,(rnd()-.5)*(D-1.6));m.rotation.set((rnd()-.5)*.3,rnd()*3,(rnd()-.5)*.3);grp.add(m);}return grp;}
-function corned(side,y,th){const grp=new THREE.Group();seed=90+side*3;
-  for(let k=0;k<70;k++){const m=shade(new THREE.Mesh(new THREE.DodecahedronGeometry(.16+rnd()*.17,0),M.corn));
-    const out=rnd()<.55;m.position.set(side*W/4+(rnd()-.5)*(W/2-.2),y+(out?th/2+.05:(rnd()-.5)*th*.8),(rnd()-.5)*(D-.2));m.rotation.set(rnd()*3,rnd()*3,rnd()*3);grp.add(m);}return grp;}
-
-/* build both halves; each layer remembers its rest height so it can drop in */
-const halves=[new THREE.Group(),new THREE.Group()];halves.forEach(g=>scene.add(g));
-const drops=[];
-function build(anim){
-  halves.forEach(g=>{g.clear();g.position.set(0,0,0);g.rotation.set(0,0,0);});drops.length=0;
-  [-1,1].forEach((side,hi)=>{const H=halves[hi];let y=.78;const add=(obj,dy,delay)=>{obj.userData.rest=obj.position.y;H.add(obj);if(anim){obj.position.y+=6;obj.visible=false;drops.push({o:obj,t0:performance.now()+delay,from:obj.position.y,to:obj.userData.rest});}y+=dy;};
-    add(bread(side,y+BT/2,false),BT,0);
-    const f=S.fill,eth=f==="egg"?1.9:1.5;
-    if(f==="ham"){add(ham(side,y+.06,2),.26,180);}
-    if(f==="luncheon"){add(luncheon(side,y),.42,180);}
-    if(f==="satay"){add(satay(side,y),.38,180);}
-    const e=egg(side,y+eth/2,eth);add(e,0,f==="egg"?180:360);
-    if(f==="corned")add(corned(side,y+eth/2,eth),0,420);
-    y+=eth;
-    if(f==="ham"){add(ham(side,y+.24,1),.3,520);}
-    if(f==="satay"){add(satay(side,y-.05),.3,520);}
-    add(bread(side,y+BT/2,true),BT,f==="egg"?380:680);});
-  S.cut=false;$("cut").querySelector('[data-l="zh"]').textContent="一刀切開";$("cut").querySelector('[data-l="en"]').textContent="Cut it in half";
-}
-function setToast(on){S.toast=on;halves.forEach(H=>H.traverse(o=>{const b=o.userData.bread;if(!b)return;const outer=b.top?2:3;o.material[outer]=on?M.toast:M.crumb;}));}
-
-/* cut: pull the halves apart, tip the right half so its cut face looks at you */
-let cutAnim=null;
-function cut(){S.cut=!S.cut;cutAnim={t0:performance.now(),dir:S.cut?1:-1};ctl.autoRotate=false;$("spin").querySelector('[data-l="zh"]').textContent="繼續轉動";$("spin").querySelector('[data-l="en"]').textContent="Keep turning";
-  $("cut").querySelector('[data-l="zh"]').textContent=S.cut?"合返埋":"一刀切開";$("cut").querySelector('[data-l="en"]').textContent=S.cut?"Put it back":"Cut it in half";}
-const T0=performance.now(),SNAP=+(new URLSearchParams(location.search).get("snap")||0);   /* test hook: stop drawing after N ms */
-const ease=t=>1-Math.pow(1-t,3),bounce=t=>{const c=1.70158;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2);};
-
-/* keep the whole plate in view: portrait phones need the camera further back */
-function resize(){const r=stage.getBoundingClientRect();R.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;cam.updateProjectionMatrix();
-  const k=Math.min(1.75,cam.aspect<1.2?1.2/Math.max(.45,cam.aspect):1);const dir=cam.position.clone().sub(ctl.target).normalize();cam.position.copy(ctl.target).add(dir.multiplyScalar(23*k));ctl.maxDistance=36*k;ctl.minDistance=10;}
-addEventListener("resize",resize);
-function loop(now){
-  drops.forEach(d=>{const t=Math.min(1,Math.max(0,(now-d.t0)/520));if(t>0)d.o.visible=true;d.o.position.y=d.from+(d.to-d.from)*bounce(t);});
-  if(cutAnim){const t=Math.min(1,(now-cutAnim.t0)/900),k=ease(t),s=cutAnim.dir>0?k:1-k;
-    halves[0].position.set(-1.6*s,0,.6*s);halves[0].rotation.y=.12*s;
-    halves[1].position.set(3.2*s,0,3.6*s);halves[1].rotation.set(0,2.25*s,0);   /* turn the cut face (layers) towards you */
-    if(t>=1)cutAnim=null;}
-  ctl.update();R.render(scene,cam);if(!(SNAP&&now-T0>SNAP))requestAnimationFrame(loop);}
-
-/* ---------- panel ---------- */
+const IMG=n=>"/yauoicafe/demo/sandwich/img/"+n+".webp";
+/* filling layers (bottom → top), each [image, width %, gap above previous layer as % of stage] */
+const FILL=[["sw_egg","egg",[["egg",96]]],["sw_hamegg","ham",[["egg",96],["ham",92]]],["sw_luncheon","luncheon",[["egg",96],["luncheon",86]]],
+  ["sw_corned","corned",[["corned",98]]],["sw_satay","satay",[["egg",96],["satay",94]]]];
+const S={id:"sw_hamegg",toast:false,P:{}};
+const sw=$("sw");
+function build(){sw.querySelectorAll(".ly").forEach(e=>e.remove());
+  const f=FILL.find(x=>x[0]===S.id),bread=S.toast?"toast":"white";
+  const L=[[bread,90,"b"]].concat(f[2]).concat([[bread,90,"b"]]);
+  let y=9;L.forEach((l,i)=>{const im=new Image();im.src=IMG(l[0]);im.alt="";im.className="ly in"+(i?" f":"");if(l[2])im.dataset.bread="1";
+    im.style.width=l[1]+"%";im.style.bottom=y+"%";im.style.zIndex=i+1;im.style.animationDelay=(i*.22)+"s";sw.appendChild(im);
+    y+=i===0?17:(i===L.length-2?17:13);});
+  setTimeout(()=>{sw.classList.remove("squash");void sw.offsetWidth;sw.classList.add("squash");},L.length*220+520);}
+function setToast(on){if(S.toast===on)return;S.toast=on;sw.querySelectorAll("[data-bread]").forEach(im=>{im.src=IMG(on?"toast":"white");im.classList.remove("in","flip");void im.offsetWidth;im.classList.add("flip");});}
 function opt(act,v,label,sub,on){return `<button class="opt" type="button" data-a="${act}" data-v="${v}" aria-pressed="${on}"><span>${label}${sub?`<small>${sub}</small>`:""}</span></button>`;}
 function panel(){const P=S.P;
   const LBL={egg:["淨蛋","Egg only"],ham:["火腿","Ham"],luncheon:["午餐肉","Luncheon meat"],corned:["咸牛肉","Corned beef"],satay:["沙嗲牛肉","Satay beef"]};
@@ -225,19 +104,17 @@ function panel(){const P=S.P;
   $("price").textContent=money(ln.unit);
   $("sum").innerHTML=`<b>${Y.itemName(m,P,lang)}${S.toast?(EN()?" · toasted":"（烘底）"):""}</b> · <b>${money(ln.unit)}</b>`+(al.length?`<span class="al">${EN()?"Contains: ":"含："}${al.map(c=>Y.alName(c,lang)).join(EN()?", ":"、")}</span>`:"");}
 document.querySelector(".panel").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;
-  if(b.dataset.a==="fill"&&b.dataset.v!==S.id){S.id=b.dataset.v;S.fill=FILL.find(f=>f[0]===S.id)[1];halves.forEach(H=>{H.position.set(0,0,0);H.rotation.set(0,0,0);});build(true);}
-  if(b.dataset.a==="toast"){setToast(b.dataset.v==="1");}
+  if(b.dataset.a==="fill"&&b.dataset.v!==S.id){S.id=b.dataset.v;build();}
+  if(b.dataset.a==="toast")setToast(b.dataset.v==="1");
   panel();});
-$("cut").onclick=cut;
-$("spin").onclick=()=>{ctl.autoRotate=!ctl.autoRotate;$("spin").querySelector('[data-l="zh"]').textContent=ctl.autoRotate?"停止轉動":"繼續轉動";$("spin").querySelector('[data-l="en"]').textContent=ctl.autoRotate?"Stop turning":"Keep turning";};
-R.domElement.addEventListener("pointerdown",()=>{ctl.autoRotate=false;});
+$("again").onclick=build;
 function setLang(l){lang=l;h.lang=l==="en"?"en":"zh-Hant";$("lang").textContent=l==="en"?"中文":"EN";try{localStorage.setItem("shk_lang",l);}catch(e){}panel();}
 $("lang").onclick=()=>setLang(EN()?"zh":"en");
-const q=new URLSearchParams(location.search);if(q.get("f")){const f=FILL.find(x=>x[1]===q.get("f"));if(f){S.id=f[0];S.fill=f[1];}}if(q.get("toast")==="1")S.toast=true;
-resize();build(true);setLang(lang);$("load").remove();requestAnimationFrame(loop);
-if(q.get("cut")==="1")setTimeout(cut,1300);
-if(q.get("still")==="1")ctl.autoRotate=false;
+const q=new URLSearchParams(location.search);if(q.get("f")){const f=FILL.find(x=>x[1]===q.get("f"));if(f)S.id=f[0];}if(q.get("toast")==="1")S.toast=true;
+[..."white toast egg ham luncheon corned satay".split(" ")].forEach(n=>{const i=new Image();i.src=IMG(n);});
+build();setLang(lang);
 fetch(Y.FIREBASE.databaseURL+"/ordering/public.json").then(r=>r.json()).then(p=>{S.P=p||{};panel();}).catch(()=>{});
+})();
 </script>
 </body>
 </html>
