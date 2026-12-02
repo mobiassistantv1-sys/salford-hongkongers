@@ -143,12 +143,11 @@ const T=ms=>RM.matches?0:ms,sleep=ms=>new Promise(r=>setTimeout(r,T(ms)));
 /* ---------- data ----------
    bread: id, zh, en, bottom img, top img, width %, seat (fraction of the bottom image's height where the next layer sits)
    fillings (stacking order, bottom → top): id, zh, en, img, width %, seat */
-/* square bread: ONE slice per layer (white1/toast1 are single-slice cut-outs) */
-const BREAD=[["white","白方包","White bread","white1","white1",86,.2],["toast","白方包多士","Toasted bread","toast1","toast1",86,.2],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",84,.42]];
-const FILL=[["egg","炒蛋","Scrambled egg","egg",80,.4],["corned","咸牛肉炒蛋","Corned beef & egg","corned",78,.4],["ham","火腿","Ham","ham",76,.4],
-  ["luncheon","午餐肉","Luncheon meat","luncheon",74,.4],["satay","沙嗲牛肉","Satay beef","satay",80,.4],["charsiu","叉燒","Char siu","charsiu",78,.4]];
-/* on square bread, fillings use the "_v" cut-out whose lower edge follows the slice's angled front edges */
-const FI=(f,bread)=>F(f)[3]+(bread==="pine"?"":"_v");
+/* every bread = separate top and bottom slice from ONE front-view photo, same angle as the fillings */
+const BREAD=[["white","白方包","White bread","sqbot","sqtop",80,.5],["toast","白方包多士","Toasted bread","tsbot","tstop",80,.5],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",80,.42]];
+const FILL=[["egg","炒蛋","Scrambled egg","egg",74,.4],["corned","咸牛肉炒蛋","Corned beef & egg","corned",72,.4],["ham","火腿","Ham","ham",70,.4],
+  ["luncheon","午餐肉","Luncheon meat","luncheon",66,.4],["satay","沙嗲牛肉","Satay beef","satay",74,.4],["charsiu","叉燒","Char siu","charsiu",72,.4]];
+const FI=f=>F(f)[3];
 const B=id=>BREAD.find(b=>b[0]===id),F=id=>FILL.find(f=>f[0]===id);
 /* combos on the real menu → menu id; price + allergens always come from menu.js */
 const MENU={"egg":"sw_egg","egg+ham":"sw_hamegg","egg+luncheon":"sw_luncheon","corned":"sw_corned","egg+satay":"sw_satay"};
@@ -265,7 +264,7 @@ $("lang").onclick=()=>setLang(EN()?"zh":"en");
 /* ---------- boot: preload + decode every layer before the first animation ---------- */
 const q=new URLSearchParams(location.search);if(q.get("b")&&B(q.get("b")))S.bread=q.get("b");if(q.get("f")!==null)S.fill=(q.get("f")||"").split(",").filter(F);
 setLang(lang);
-const names=[...new Set(BREAD.flatMap(b=>[b[3],b[4]]).concat(FILL.flatMap(f=>[f[3],f[3]+"_v"])))];
+const names=[...new Set(BREAD.flatMap(b=>[b[3],b[4]]).concat(FILL.map(f=>f[3])))];
 Promise.all(names.map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{AR[n]=i.naturalHeight/i.naturalWidth;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(r);};i.onerror=()=>{AR[n]=.5;r();};i.src=IMG(n);})))
   .then(()=>{$("load").style.opacity=0;setTimeout(()=>$("load").remove(),300);reconcile();});
 fetch(Y.FIREBASE.databaseURL+"/ordering/public.json").then(r=>r.json()).then(p=>{S.P=p||{};summary();}).catch(()=>{});
