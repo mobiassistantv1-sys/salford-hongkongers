@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>友愛冰室 · 砌三文治（試玩）</title>
+<title>友愛冰室 · 自選三文治（試玩）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@500;700;900&display=swap">
 <style>
@@ -12,7 +12,7 @@
 :root{--green:#0F6B3A;--deep:#0A4F2A;--red:#D62828;--gold:#FFC83D;--paper:#FFF7E1;--ink:#1F1A17;--muted:#5E554D;--line:#EADFC8;
   --body:"Noto Sans HK","PingFang HK",system-ui,sans-serif;--sign:"YO Sign","Noto Serif HK",serif}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
+html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
 .top{background:var(--green);color:var(--paper)}
 .top .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
@@ -20,58 +20,58 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
 .top h1{margin:0;font:900 20px/1.2 var(--sign)}
 .lang{margin-left:auto;border:2px solid currentColor;background:transparent;color:inherit;font:700 15px var(--body);border-radius:10px;padding:6px 12px;min-height:40px}
 .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr}
-.stage{position:relative;height:58vh;min-height:360px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#FFFDF5 0%,#EFE3C6 70%,#D9C7A0 100%);display:grid;place-items:end center}
-.sw{position:relative;width:min(84%,420px);aspect-ratio:1/1;margin-bottom:4%}
-.plate{position:absolute;left:-9%;right:-9%;bottom:0;height:30%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
-.ly{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 6px 5px rgba(60,35,10,.28));will-change:transform}
-.ly.f{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 99%);mask-image:linear-gradient(to bottom,#000 70%,transparent 99%)}
-.ly.in{animation:drop .62s cubic-bezier(.3,.75,.4,1.35) both}
-@keyframes drop{0%{transform:translate(-50%,-160%) rotate(-6deg);opacity:0}55%{opacity:1}100%{transform:translate(-50%,0) rotate(0)}}
-.ly.flip{animation:flip .45s ease both}@keyframes flip{50%{transform:translateX(-50%) scale(1.06,.9)}}
-.squash{animation:sq .5s ease}@keyframes sq{40%{transform:scale(1.04,.93)}}
+.stage{position:relative;height:60vh;min-height:380px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#FFFDF5 0%,#EFE3C6 70%,#D9C7A0 100%);display:grid;place-items:end center}
+.sw{position:relative;width:min(80%,400px);aspect-ratio:1/1.15;margin-bottom:3%}
+.plate{position:absolute;left:-10%;right:-10%;bottom:0;height:26%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
+.ly{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 5px 4px rgba(60,35,10,.3));transition:bottom .55s cubic-bezier(.5,0,.3,1.25)}
+.ly.in{animation:drop .6s cubic-bezier(.3,.75,.4,1.3) both}
+@keyframes drop{0%{transform:translate(-50%,-140%);opacity:0}50%{opacity:1}100%{transform:translate(-50%,0)}}
 .price{position:absolute;right:12px;top:12px;z-index:30;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2)}
+.price.no{font-size:15px;background:#fff}
 .tag{position:absolute;left:12px;top:12px;z-index:30;font-size:12.5px;color:#6b5a3f;background:rgba(255,247,225,.9);border-radius:999px;padding:4px 10px}
-@media (prefers-reduced-motion:reduce){.ly.in,.ly.flip,.squash{animation:none}}
 .panel{padding:16px 16px 40px}
-h2{font:900 clamp(24px,6vw,32px)/1.2 var(--sign);color:var(--green);margin:0 0 6px}
-.hintp{margin:0 0 12px;color:var(--muted);font-size:15px}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
-.opt{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:2.5px solid #E2D6BD;background:#fff;border-radius:14px;padding:10px 12px;min-height:58px;font:900 17px/1.25 var(--body);color:var(--ink)}
-.opt small{display:block;font-weight:500;font-size:13px;color:var(--muted)}
-.opt[aria-pressed="true"]{border-color:var(--green);background:#E6F2EA}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
-.btn{border:0;border-radius:14px;font:900 17px var(--body);padding:13px 18px;min-height:52px}
-.btn.cut{background:var(--red);color:#fff;box-shadow:0 4px 0 #9E1B1B}
-.btn.ghost{background:#EADFC8;color:var(--ink)}
+h2{display:flex;align-items:center;gap:8px;font:900 clamp(22px,5.5vw,28px)/1.2 var(--sign);color:var(--green);margin:0 0 10px}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:900 17px var(--body)}
+h2 small{font:500 14px var(--body);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.card{position:relative;border:2.5px solid #E2D6BD;background:#fff;border-radius:14px;padding:8px 6px;font:900 15.5px/1.25 var(--body);color:var(--ink);display:grid;justify-items:center;gap:4px;min-height:44px}
+.card img{width:100%;height:64px;object-fit:contain}
+.card[aria-pressed="true"]{border-color:var(--green);background:#E6F2EA}
+.card[aria-pressed="true"]::after{content:"✓";position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font:900 15px/26px var(--body);text-align:center}
 .sum{background:#fff;border:2.5px solid var(--green);border-radius:14px;padding:14px 16px}
-.sum b{font-size:19px}.sum .al{display:block;margin-top:6px;color:var(--red);font-weight:700;font-size:14px}
+.sum h3{margin:0 0 6px;font:900 18px var(--body);color:var(--green)}
+.sum .nm{display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:18px}
+.sum .al{display:block;margin-top:6px;color:var(--red);font-weight:700;font-size:14px}
+.sum .off{display:block;margin-top:6px;color:var(--muted);font-size:14.5px}
+.row{display:flex;gap:10px;margin:14px 0 0}
+.btn{border:0;border-radius:14px;font:900 17px var(--body);padding:13px 18px;min-height:52px;background:var(--red);color:#fff;box-shadow:0 4px 0 #9E1B1B}
 .note{margin:12px 0 0;font-size:14px;color:var(--muted)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(min-width:900px){.wrap{grid-template-columns:1.35fr 1fr;align-items:stretch}.stage{height:calc(100vh - 60px)}.sw{width:min(60%,440px)}.panel{padding:28px}}
+@media(min-width:900px){.wrap{grid-template-columns:1.25fr 1fr;align-items:start}.stage{height:calc(100vh - 60px);position:sticky;top:0}.sw{width:min(58%,420px)}.panel{padding:24px 28px}}
+@media (prefers-reduced-motion:reduce){.ly.in{animation:none}.ly{transition:none}}
 html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a href="/yauoicafe/"><img src="/yauoicafe/assets/yau-oi-logo-320.jpg" alt="友愛冰室 Yau Oi Cafe" width="112" height="55"></a>
-  <h1><span data-l="zh">砌三文治</span><span data-l="en">Build a sandwich</span></h1>
+  <h1><span data-l="zh">自選三文治</span><span data-l="en">Build your own sandwich</span></h1>
   <button class="lang" id="lang" type="button">EN</button>
 </div></header>
 <div class="wrap">
-  <div class="stage" id="stage" aria-label="三文治 sandwich">
+  <div class="stage" aria-label="三文治 sandwich">
     <span class="price" id="price">£4.50</span>
     <span class="tag"><span data-l="zh">示意圖</span><span data-l="en">Illustration</span></span>
     <div class="sw" id="sw"><div class="plate"></div></div>
   </div>
   <section class="panel">
-    <h2><span data-l="zh">揀餡料</span><span data-l="en">Choose the filling</span></h2>
-    <p class="hintp"><span data-l="zh">全部三文治都有我哋嘅炒蛋。</span><span data-l="en">Every sandwich comes with our scrambled egg.</span></p>
-    <div class="opts" id="fill"></div>
-    <h2><span data-l="zh">麵包</span><span data-l="en">Bread</span></h2>
-    <div class="opts" id="bread"></div>
-    <div class="row"><button class="btn cut" id="again" type="button"><span data-l="zh">再砌一次</span><span data-l="en">Build again</span></button></div>
+    <h2><span class="n">1</span><span data-l="zh">揀麵包</span><span data-l="en">Choose bread</span></h2>
+    <div class="cards" id="bread"></div>
+    <h2><span class="n">2</span><span data-l="zh">揀配料</span><span data-l="en">Choose fillings</span> <small data-l="zh">（可多選）</small><small data-l="en">(pick any)</small></h2>
+    <div class="cards" id="fill"></div>
     <div class="sum" id="sum"></div>
-    <p class="note"><span data-l="zh">呢個係試玩版，圖片只供參考。想食請坐低掃枱上 QR code，喺「三文治」揀返同一樣。</span><span data-l="en">Preview only; pictures are for illustration. To order, scan the QR code on your table and choose the same under Sandwiches.</span></p>
+    <div class="row"><button class="btn" id="again" type="button"><span data-l="zh">再砌一次</span><span data-l="en">Build again</span></button></div>
+    <p class="note"><span data-l="zh">呢個係試玩版，圖片只供參考。想食請坐低掃枱上 QR code 落單。</span><span data-l="en">Preview only; pictures are for illustration. To order, scan the QR code on your table.</span></p>
   </section>
 </div>
 <script src="/yauoicafe/order/menu.js"></script>
@@ -79,39 +79,43 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
 (function(){
 const Y=window.YO,h=document.documentElement,$=id=>document.getElementById(id);
 let lang="zh";try{lang=localStorage.getItem("shk_lang")==="en"?"en":"zh";}catch(e){}
-const EN=()=>lang==="en",money=p=>"£"+(p/100).toFixed(2);
-const IMG=n=>"/yauoicafe/demo/sandwich/img/"+n+".webp";
-/* filling layers (bottom → top), each [image, width %, gap above previous layer as % of stage] */
-const FILL=[["sw_egg","egg",[["egg",96]]],["sw_hamegg","ham",[["egg",96],["ham",92]]],["sw_luncheon","luncheon",[["egg",96],["luncheon",86]]],
-  ["sw_corned","corned",[["corned",98]]],["sw_satay","satay",[["egg",96],["satay",94]]]];
-const S={id:"sw_hamegg",toast:false,P:{}};
-const sw=$("sw");
-function build(){sw.querySelectorAll(".ly").forEach(e=>e.remove());
-  const f=FILL.find(x=>x[0]===S.id),bread=S.toast?"toast":"white";
-  const L=[[bread,90,"b"]].concat(f[2]).concat([[bread,90,"b"]]);
-  let y=9;L.forEach((l,i)=>{const im=new Image();im.src=IMG(l[0]);im.alt="";im.className="ly in"+(i?" f":"");if(l[2])im.dataset.bread="1";
-    im.style.width=l[1]+"%";im.style.bottom=y+"%";im.style.zIndex=i+1;im.style.animationDelay=(i*.22)+"s";sw.appendChild(im);
-    y+=i===0?17:(i===L.length-2?17:13);});
-  setTimeout(()=>{sw.classList.remove("squash");void sw.offsetWidth;sw.classList.add("squash");},L.length*220+520);}
-function setToast(on){if(S.toast===on)return;S.toast=on;sw.querySelectorAll("[data-bread]").forEach(im=>{im.src=IMG(on?"toast":"white");im.classList.remove("in","flip");void im.offsetWidth;im.classList.add("flip");});}
-function opt(act,v,label,sub,on){return `<button class="opt" type="button" data-a="${act}" data-v="${v}" aria-pressed="${on}"><span>${label}${sub?`<small>${sub}</small>`:""}</span></button>`;}
-function panel(){const P=S.P;
-  const LBL={egg:["淨蛋","Egg only"],ham:["火腿","Ham"],luncheon:["午餐肉","Luncheon meat"],corned:["咸牛肉","Corned beef"],satay:["沙嗲牛肉","Satay beef"]};
-  $("fill").innerHTML=FILL.map(([id,f])=>{const m=Y.byId[id];return opt("fill",id,LBL[f][EN()?1:0],money(Y.itemPrice(m,P,false)),S.id===id);}).join("");
-  const m=Y.byId[S.id],tp=Y.itemPrice(m,P,true)-Y.itemPrice(m,P,false);
-  $("bread").innerHTML=opt("toast","0",EN()?"Plain":"不烘底","",!S.toast)+opt("toast","1",EN()?"Toasted":"烘底","+"+money(tp),S.toast);
-  const sel={toastsw:[S.toast?"toasted":"plain"]},ln=Y.mkLine(S.id,1,sel,P),al=Y.lineAllergens(S.id,sel);
-  $("price").textContent=money(ln.unit);
-  $("sum").innerHTML=`<b>${Y.itemName(m,P,lang)}${S.toast?(EN()?" · toasted":"（烘底）"):""}</b> · <b>${money(ln.unit)}</b>`+(al.length?`<span class="al">${EN()?"Contains: ":"含："}${al.map(c=>Y.alName(c,lang)).join(EN()?", ":"、")}</span>`:"");}
-document.querySelector(".panel").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;
-  if(b.dataset.a==="fill"&&b.dataset.v!==S.id){S.id=b.dataset.v;build();}
-  if(b.dataset.a==="toast")setToast(b.dataset.v==="1");
-  panel();});
+const EN=()=>lang==="en",money=p=>"£"+(p/100).toFixed(2),IMG=n=>"/yauoicafe/demo/sandwich/img/"+n+".webp";
+/* bread: [id, zh, en, bottom img, top img, width %] */
+const BREAD=[["white","白方包","White bread","white","white",88],["toast","白方包多士","Toasted bread","toast","toast",88],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",84]];
+/* fillings in stacking order (bottom → top): [id, zh, en, img, width %] */
+const FILL=[["egg","炒蛋","Scrambled egg","egg",80],["corned","咸牛肉炒蛋","Corned beef & egg","corned",80],["ham","火腿","Ham","ham",80],
+  ["luncheon","午餐肉","Luncheon meat","luncheon",72],["satay","沙嗲牛肉","Satay beef","satay",80],["charsiu","叉燒","Char siu","charsiu",76]];
+/* combos on the real menu → menu id (price + allergens come from menu.js) */
+const MENU={"egg":"sw_egg","egg+ham":"sw_hamegg","egg+luncheon":"sw_luncheon","corned":"sw_corned","egg+satay":"sw_satay"};
+const S={bread:"toast",fill:["egg","ham"],P:{}};
+const sw=$("sw");let timer=0;
+function layers(){const b=BREAD.find(x=>x[0]===S.bread);
+  return [[b[3],b[5]]].concat(FILL.filter(f=>S.fill.includes(f[0])).map(f=>[f[3],f[4]])).concat([[b[4],b[5]+(S.bread==="pine"?4:0)]]);}
+function pos(L,open){const n=L.length-2,fs=n?Math.min(9,24/n):0,gap=open?Math.min(10,40/(n+1)):0;let y=7;
+  return L.map((l,i)=>{const v=y;y+=(i===0?14:(i===L.length-2?10:fs))+gap;return v;});}
+function build(){clearTimeout(timer);sw.querySelectorAll(".ly").forEach(e=>e.remove());
+  const L=layers(),open=pos(L,true),shut=pos(L,false),els=[];
+  L.forEach((l,i)=>{const im=new Image();im.src=IMG(l[0]);im.alt="";im.className="ly in";im.style.width=l[1]+"%";im.style.bottom=open[i]+"%";im.style.zIndex=i+1;im.style.animationDelay=(i*.2)+"s";sw.appendChild(im);els.push(im);});
+  timer=setTimeout(()=>els.forEach((im,i)=>{im.classList.remove("in");im.style.bottom=shut[i]+"%";}),L.length*200+900);}
+function card(act,id,zh,en,img,on){return `<button class="card" type="button" data-a="${act}" data-v="${id}" aria-pressed="${on}"><img src="${IMG(img)}" alt="" loading="lazy">${EN()?en:zh}</button>`;}
+function panel(){const P=S.P,key=FILL.filter(f=>S.fill.includes(f[0])).map(f=>f[0]).join("+"),id=S.bread!=="pine"&&MENU[key],toast=S.bread==="toast";
+  $("bread").innerHTML=BREAD.map(b=>card("bread",b[0],b[1],b[2],b[4],S.bread===b[0])).join("");
+  $("fill").innerHTML=FILL.map(f=>card("fill",f[0],f[1],f[2],f[3],S.fill.includes(f[0]))).join("");
+  const pr=$("price"),t=`<h3>${EN()?"Your sandwich":"你的三文治"}</h3>`;
+  if(id){const m=Y.byId[id],sel={toastsw:[toast?"toasted":"plain"]},ln=Y.mkLine(id,1,sel,P),al=Y.lineAllergens(id,sel);
+    pr.className="price";pr.textContent=money(ln.unit);
+    $("sum").innerHTML=t+`<div class="nm"><span>${Y.itemName(m,P,lang)}${toast?(EN()?" · toasted":"（烘底）"):""}</span><span>${money(ln.unit)}</span></div>`+(al.length?`<span class="al">${EN()?"Contains: ":"含："}${al.map(c=>Y.alName(c,lang)).join(EN()?", ":"、")}</span>`:"");}
+  else{pr.className="price no";pr.textContent=EN()?"Not on menu":"未上餐牌";
+    $("sum").innerHTML=t+`<span class="off">${EN()?"This combination isn't on our menu yet, so there's no price. Ask our staff.":"呢個配搭未上餐牌，所以未有價錢。想食可以問吓店員。"}</span>`;}}
+document.querySelector(".panel").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const v=b.dataset.v;
+  if(b.dataset.a==="bread"){if(S.bread===v)return;S.bread=v;}
+  if(b.dataset.a==="fill"){S.fill=S.fill.includes(v)?S.fill.filter(x=>x!==v):S.fill.concat(v);}
+  build();panel();});
 $("again").onclick=build;
 function setLang(l){lang=l;h.lang=l==="en"?"en":"zh-Hant";$("lang").textContent=l==="en"?"中文":"EN";try{localStorage.setItem("shk_lang",l);}catch(e){}panel();}
 $("lang").onclick=()=>setLang(EN()?"zh":"en");
-const q=new URLSearchParams(location.search);if(q.get("f")){const f=FILL.find(x=>x[1]===q.get("f"));if(f)S.id=f[0];}if(q.get("toast")==="1")S.toast=true;
-[..."white toast egg ham luncheon corned satay".split(" ")].forEach(n=>{const i=new Image();i.src=IMG(n);});
+const q=new URLSearchParams(location.search);if(q.get("b"))S.bread=q.get("b");if(q.get("f")!==null)S.fill=q.get("f")?q.get("f").split(","):[];
+"white toast pbtop pbbot egg corned ham luncheon satay charsiu".split(" ").forEach(n=>{const i=new Image();i.src=IMG(n);});
 build();setLang(lang);
 fetch(Y.FIREBASE.databaseURL+"/ordering/public.json").then(r=>r.json()).then(p=>{S.P=p||{};panel();}).catch(()=>{});
 })();
