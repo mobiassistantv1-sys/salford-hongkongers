@@ -15,20 +15,40 @@
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
 button{-webkit-tap-highlight-color:transparent}
-.top{background:var(--green);color:var(--paper)}
-.top .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.top img{height:40px;border-radius:4px;display:block}
-.top h1{margin:0;font:900 20px/1.2 var(--sign)}
-.lang{margin-left:auto;border:2px solid currentColor;background:transparent;color:inherit;font:700 15px var(--body);border-radius:10px;padding:6px 12px;min-height:40px}
-.wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr}
+/* ---------- Hong Kong cha chaan teng theme (all CSS, no background images) ---------- */
+:root{--tile:#1E6B45;--tile2:#F7F2E6;--cream:#FBF4E2;--cream2:#F3E8CC}
+body{background:var(--cream)}
+.mosaic{--t:7px;background:
+  linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px) 0 0/var(--t) var(--t),
+  linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px) 0 0/var(--t) var(--t),
+  conic-gradient(var(--tile) 25%,var(--tile2) 0 50%,var(--tile) 0 75%,var(--tile2) 0) 0 0/calc(var(--t)*2) calc(var(--t)*2)}
+.strip{height:14px}
+.top{background:var(--cream);color:var(--ink);border-bottom:2px solid #E3D3AE}
+.top .in{max-width:1200px;margin:0 auto;padding:10px 16px 12px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
+.top .logo img{height:42px;border-radius:4px;display:block;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.sign{justify-self:center;position:relative;background:linear-gradient(#167A4A,#0B5530);color:#FFF7E1;border-radius:14px;padding:7px 18px 8px;text-align:center;
+  box-shadow:0 0 0 3px #C9A24A,0 0 0 7px #0B5530,0 0 18px 6px rgba(255,214,120,.45),0 6px 14px rgba(0,0,0,.25)}
+.sign::before{content:"";position:absolute;inset:-6px;border-radius:18px;border:3px dotted #FFE7A0;filter:drop-shadow(0 0 2px #FFD36A);pointer-events:none}
+.sign h1{margin:0;font:900 clamp(20px,5.6vw,34px)/1.1 var(--sign);letter-spacing:.06em;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sign small{display:block;font:italic 700 clamp(11px,2.6vw,14px)/1.2 Georgia,serif;color:#F6E3B0;letter-spacing:.04em}
+.lang{border:2px solid var(--green);background:var(--green);color:#fff;font:700 15px var(--body);border-radius:10px;padding:6px 12px;min-height:40px}
+.wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:0}
+.foot{margin-top:8px}
+.stamp{display:none;position:absolute;right:22px;top:76px;z-index:29;width:76px;height:76px;border-radius:50%;border:3px solid #B5261E;color:#B5261E;background:rgba(255,250,238,.85);
+  font:900 15px/1.15 var(--sign);text-align:center;place-items:center;transform:rotate(-10deg);box-shadow:inset 0 0 0 3px rgba(255,250,238,.85),inset 0 0 0 5px #B5261E}
+.foot .name{background:var(--cream);text-align:center;padding:12px 16px;color:var(--red);font:900 15px var(--body);letter-spacing:.12em;display:flex;align-items:center;justify-content:center;gap:12px}
+.foot .name::before,.foot .name::after{content:"";height:2px;width:min(18vw,120px);background:var(--red)}
 
 /* ---------- food stage ---------- */
-.stage{position:relative;height:58vh;min-height:380px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#FFFDF5 0%,#F2E7CD 62%,#DCCAA3 100%);display:grid;place-items:end center}
-.sw{position:relative;width:min(80%,400px);aspect-ratio:1/1.15;margin-bottom:3%}
-.plate{position:absolute;left:-10%;right:-10%;bottom:0;height:26%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
-.shadow{position:absolute;left:8%;right:8%;bottom:6%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,10,.42),rgba(70,40,10,0));opacity:.45;transform:scale(.85);transition:opacity .6s ease,transform .6s ease}
-.stack{position:absolute;inset:0;transform-origin:50% 92%;transition:transform .6s cubic-bezier(.4,0,.2,1);will-change:transform}
-.ly{position:absolute;left:50%;bottom:0;height:auto;filter:drop-shadow(0 4px 3px rgba(60,35,10,.28));will-change:transform,opacity;opacity:0;pointer-events:none;user-select:none}
+.stagebox{padding:10px 10px 0}
+.stage{position:relative;height:56vh;min-height:360px;overflow:hidden;border-radius:16px;background:radial-gradient(110% 85% at 50% 8%,#FFFBF0 0%,#F5EAD0 55%,#E3D0A8 100%);display:grid;place-items:center;padding-top:4%;box-shadow:inset 0 0 0 3px #FFF8E8,inset 0 -30px 40px -30px rgba(90,60,20,.25)}
+.stagebox .frame{--t:6px;border-radius:20px;padding:6px;box-shadow:0 6px 16px -8px rgba(40,30,10,.35)}
+.sw{position:relative;width:min(96%,470px,calc(56vh - 30px));aspect-ratio:1/1.02}
+.plate{position:absolute;left:-1.5%;right:-1.5%;bottom:1%;height:25%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
+.shadow{position:absolute;left:10%;right:6%;bottom:6.5%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(55,30,8,.5),rgba(55,30,8,.18) 60%,rgba(55,30,8,0));opacity:.45;transform:scale(.85);transition:opacity .6s ease,transform .6s ease}
+.grain{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27140%27 height=%27140%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
+.stack{position:absolute;inset:0;transform-origin:50% 88%;transition:transform .85s cubic-bezier(.33,0,.2,1);will-change:transform}
+.ly{position:absolute;left:50%;bottom:0;height:auto;filter:saturate(.9) contrast(1.04) brightness(.99) drop-shadow(0 1.5px 1px rgba(45,25,8,.38)) drop-shadow(0 7px 9px rgba(45,25,8,.16));will-change:transform,opacity;opacity:0;pointer-events:none;user-select:none}
 .done .shadow{opacity:1;transform:scale(1)}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700;z-index:40;transition:opacity .3s}
 .price{position:absolute;right:12px;top:12px;z-index:30;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
@@ -36,11 +56,12 @@ button{-webkit-tap-highlight-color:transparent}
 .tag{position:absolute;left:12px;top:12px;z-index:30;font-size:12.5px;color:#6b5a3f;background:rgba(255,247,225,.9);border-radius:999px;padding:4px 10px}
 
 /* ---------- panel ---------- */
-.panel{padding:16px 16px 40px}
-h2{display:flex;align-items:center;gap:8px;font:900 clamp(22px,5.5vw,28px)/1.2 var(--sign);color:var(--green);margin:0 0 10px}
-h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:900 17px var(--body)}
-h2 small{font:500 14px var(--body);color:var(--muted)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.panel{padding:16px 12px 32px}
+.box{background:#FFFCF3;border:2px solid #CFE0D3;border-radius:16px;padding:0 12px 12px;margin-bottom:16px;box-shadow:0 3px 0 #E6D9BA}
+h2{display:flex;align-items:center;gap:8px;font:900 clamp(20px,5vw,25px)/1.2 var(--sign);color:#fff;background:var(--green);margin:0 -12px 12px;padding:9px 14px;border-radius:14px 14px 0 0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
+h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--green);font:900 17px var(--body)}
+h2 small{font:500 14px var(--body);color:#DDEFE3}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 2px}
 .card{position:relative;border:2.5px solid #E2D6BD;background:#fff;border-radius:14px;padding:8px 6px;font:900 15.5px/1.25 var(--body);color:var(--ink);display:grid;justify-items:center;gap:4px;min-height:44px;cursor:pointer;transition:transform .16s ease,border-color .2s,background-color .2s,box-shadow .2s}
 .card img{width:100%;height:64px;object-fit:contain}
 @media (hover:hover){.card:hover{transform:scale(1.035);box-shadow:0 6px 14px -8px rgba(60,40,10,.4)}}
@@ -69,29 +90,35 @@ h2 small{font:500 14px var(--body);color:var(--muted)}
 .toast.on{transform:translate(-50%,0);opacity:1}
 .note{margin:14px 0 0;font-size:14px;color:var(--muted)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(min-width:900px){.wrap{grid-template-columns:1.25fr 1fr;align-items:start}.stage{height:calc(100vh - 60px);position:sticky;top:0}.sw{width:min(58%,420px)}.panel{padding:24px 28px}}
+@media(min-width:900px){.stamp{display:grid}.strip{height:22px}.mosaic{--t:10px}.wrap{grid-template-columns:1.25fr 1fr;align-items:start;padding:0 12px}
+  .stagebox{position:sticky;top:12px;padding:18px 6px 0}.stagebox .frame{--t:8px;padding:9px;border-radius:24px}
+  .stage{height:calc(100vh - 200px);min-height:460px}.sw{width:min(70%,500px,calc(100vh - 250px))}.plate{left:-9%;right:-9%}.panel{padding:18px 6px 28px 18px}.top .logo img{height:54px}}
+@media(max-width:420px){.top .in{grid-template-columns:auto auto;row-gap:12px}.sign{grid-column:1/-1;grid-row:2;width:100%}.lang{justify-self:end}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
 </style>
 </head>
 <body>
+<div class="strip mosaic" aria-hidden="true"></div>
 <header class="top"><div class="in">
-  <a href="/yauoicafe/"><img src="/yauoicafe/assets/yau-oi-logo-320.jpg" alt="友愛冰室 Yau Oi Cafe" width="112" height="55"></a>
-  <h1><span data-l="zh">自選三文治</span><span data-l="en">Build your own sandwich</span></h1>
+  <a class="logo" href="/yauoicafe/"><img src="/yauoicafe/assets/yau-oi-logo-320.jpg" alt="友愛冰室 Yau Oi Cafe" width="112" height="55"></a>
+  <div class="sign"><h1><span data-l="zh">自選三文治</span><span data-l="en">Build a Sandwich</span></h1><small>Build Your Own Sandwich</small></div>
   <button class="lang" id="lang" type="button">EN</button>
 </div></header>
 <div class="wrap">
-  <div class="stage" id="stage" aria-label="三文治 sandwich">
+  <div class="stagebox"><div class="frame mosaic"><div class="stage" id="stage" aria-label="三文治 sandwich">
     <span class="price" id="price">—</span>
+    <span class="stamp" aria-hidden="true">經典<br>港式風味</span>
     <span class="tag"><span data-l="zh">示意圖</span><span data-l="en">Illustration</span></span>
     <div class="sw" id="sw"><div class="plate"></div><div class="shadow"></div><div class="stack" id="stack"></div></div>
+    <div class="grain" aria-hidden="true"></div>
     <div class="load" id="load">載入緊… Loading…</div>
-  </div>
+  </div></div></div>
   <section class="panel">
-    <h2><span class="n">1</span><span data-l="zh">揀麵包</span><span data-l="en">Choose bread</span></h2>
-    <div class="cards" id="bread"></div>
-    <h2><span class="n">2</span><span data-l="zh">揀配料</span><span data-l="en">Choose fillings</span> <small data-l="zh">（可多選）</small><small data-l="en">(pick any)</small></h2>
-    <div class="cards" id="fill"></div>
+    <div class="box"><h2><span class="n">1</span><span data-l="zh">揀麵包</span><span data-l="en">Choose bread</span></h2>
+    <div class="cards" id="bread"></div></div>
+    <div class="box"><h2><span class="n">2</span><span data-l="zh">揀配料</span><span data-l="en">Choose fillings</span> <small data-l="zh">（可多選）</small><small data-l="en">(pick any)</small></h2>
+    <div class="cards" id="fill"></div></div>
     <div class="sum" id="sum"></div>
     <div class="buy">
       <div class="qty"><button type="button" id="minus" aria-label="−">−</button><span id="qty">1</span><button type="button" id="plus" aria-label="+">+</button></div>
@@ -102,6 +129,7 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
     <p class="note"><span data-l="zh">呢個係試玩版，圖片只供參考，購物車唔會真係落單。想食請坐低掃枱上 QR code 落單。</span><span data-l="en">Preview only: pictures are illustrations and this cart does not place a real order. To order, scan the QR code on your table.</span></p>
   </section>
 </div>
+<footer class="foot" aria-hidden="true"><div class="name">YAU OI CAFE 友愛冰室</div><div class="strip mosaic"></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script src="/yauoicafe/order/menu.js"></script>
 <script>
@@ -115,9 +143,11 @@ const T=ms=>RM.matches?0:ms,sleep=ms=>new Promise(r=>setTimeout(r,T(ms)));
 /* ---------- data ----------
    bread: id, zh, en, bottom img, top img, width %, seat (fraction of the bottom image's height where the next layer sits)
    fillings (stacking order, bottom → top): id, zh, en, img, width %, seat */
-const BREAD=[["white","白方包","White bread","white","white",88,.31],["toast","白方包多士","Toasted bread","toast","toast",88,.31],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",84,.42]];
-const FILL=[["egg","炒蛋","Scrambled egg","egg",80,.3],["corned","咸牛肉炒蛋","Corned beef & egg","corned",80,.3],["ham","火腿","Ham","ham",80,.3],
-  ["luncheon","午餐肉","Luncheon meat","luncheon",72,.3],["satay","沙嗲牛肉","Satay beef","satay",80,.3],["charsiu","叉燒","Char siu","charsiu",76,.3]];
+/* every bread = separate top and bottom slice from ONE front-view photo, same angle as the fillings */
+const BREAD=[["white","白方包","White bread","sqbot","sqtop",80,.5],["toast","白方包多士","Toasted bread","tsbot","tstop",80,.5],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",80,.42]];
+const FILL=[["egg","炒蛋","Scrambled egg","egg",74,.4],["corned","咸牛肉炒蛋","Corned beef & egg","corned",72,.4],["ham","火腿","Ham","ham",70,.4],
+  ["luncheon","午餐肉","Luncheon meat","luncheon",66,.4],["satay","沙嗲牛肉","Satay beef","satay",74,.4],["charsiu","叉燒","Char siu","charsiu",72,.4]];
+const FI=f=>F(f)[3];
 const B=id=>BREAD.find(b=>b[0]===id),F=id=>FILL.find(f=>f[0]===id);
 /* combos on the real menu → menu id; price + allergens always come from menu.js */
 const MENU={"egg":"sw_egg","egg+ham":"sw_hamegg","egg+luncheon":"sw_luncheon","corned":"sw_corned","egg+satay":"sw_satay"};
@@ -134,16 +164,21 @@ const sw=$("sw"),stack=$("stack");
 const V={bread:null,fill:[],els:new Map(),fit:1,done:false};  /* what is on screen */
 function layout(bread,fills,open){       /* → {key: y px from bottom}, plus fit scale */
   const W=sw.clientWidth,H=sw.clientHeight,b=B(bread),pos={};let y=H*.07;
-  const L=[["b",b[3],b[5],b[6]]].concat(fills.map(f=>{const x=F(f);return [f,x[3],x[4],x[5]];})).concat([["t",b[4],b[5]+(bread==="pine"?4:0),0]]);
+  const L=[["b",b[3],b[5],b[6]]].concat(fills.map(f=>{const x=F(f);return [f,FI(f,bread),x[4],x[5]];})).concat([["t",b[4],b[5]+(bread==="pine"?4:0),0]]);
   const gap=open?H*Math.min(.06,.2/(fills.length+1)):0;
-  L.forEach((l,i)=>{if(i===L.length-1&&open)y+=H*(bread==="pine"?.12:.07);pos[l[0]]=y;const hh=W*l[2]/100*AR[l[1]];y+=hh*l[3]+gap;if(i===L.length-1)pos._top=pos.t+hh;});
+  L.forEach((l,i)=>{if(i===L.length-1&&open)y+=H*(bread==="pine"?.12:.07);pos[l[0]]=y;const hh=W*l[2]/100*AR[l[1]];y+=hh*(i&&i===L.length-2?l[3]*.8:l[3])+gap;   /* top bread sinks onto the last filling */if(i===L.length-1)pos._top=pos.t+hh;});
   pos._fit=Math.min(1,H*.97/pos._top);return pos;}
 function z(){V.els.forEach((el,k)=>{el.style.zIndex=k==="b"?1:k==="t"?60:2+V.fill.indexOf(k);});}
 const EASE={move:"cubic-bezier(.4,0,.2,1)",drop:"cubic-bezier(.3,1.45,.55,1)",out:"cubic-bezier(.5,0,.75,0)"};
-function place(el,y,dur,ease,op){el.style.transition=`transform ${T(dur)}ms ${EASE[ease]},opacity ${T(Math.min(dur,320))}ms linear`;el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=op;}
+function place(el,y,dur,ease,op){if(el._a){el._a.cancel();el._a=null;}el._y=y;el.style.transition=`transform ${T(dur)}ms ${EASE[ease]},opacity ${T(Math.min(dur,320))}ms linear`;el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=op;}
 function spawn(key,img,pct,y){const el=new Image();el.className="ly";el.alt="";el.src=IMG(img);el.dataset.k=key;el.dataset.img=img;el.style.width=pct+"%";
   el.style.transition="none";el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=0;stack.appendChild(el);void el.offsetWidth;V.els.set(key,el);return el;}
-function setStack(fit,done){V.fit=fit;V.done=done;stack.style.transform=`scale(${fit*(done?1.04:.97)})`;sw.classList.toggle("done",done);}
+/* gravity: accelerate down, touch, tiny rebound, rest (transform + opacity only) */
+function fall(el,y,from,dur,fade){if(el._a){el._a.cancel();el._a=null;}el._y=y;el.style.transition="none";el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=1;
+  if(!T(dur)||!el.animate)return;const b=Math.max(2,H()*.01),tr=v=>`translate3d(-50%,${-v}px,0)`;
+  el._a=el.animate([{transform:tr(from),opacity:fade?0:1,easing:"cubic-bezier(.5,0,.85,.45)"},{opacity:1,offset:.3},{transform:tr(y),offset:.74,easing:"cubic-bezier(.15,.6,.35,1)"},{transform:tr(y+b),offset:.87,easing:"cubic-bezier(.6,0,.85,.4)"},{transform:tr(y),offset:1}],{duration:dur});
+  el._a.onfinish=()=>{el._a=null;};}
+function setStack(fit,done){V.fit=fit;V.done=done;stack.style.transform=`scale(${fit*(done?1.07:.97)})`;sw.classList.toggle("done",done);}
 
 /* ---------- reconcile: animate the screen towards S, one pass at a time ---------- */
 let busy=false,pending=false,doneT=0,gen=0;
@@ -171,16 +206,17 @@ async function reconcile(){
     V.bread=want.bread;
     const add=want.fill.filter(f=>!V.fill.includes(f));V.fill=want.fill.slice();
     V.fill.filter(f=>!add.includes(f)).forEach(f=>place(V.els.get(f),pos[f],450,"move",1));
-    add.forEach(f=>{const x=F(f);spawn(f,x[3],x[4],pos[f]+H()*.32);});z();
-    for(let i=0;i<add.length;i++){if(i)await sleep(110);place(V.els.get(add[i]),pos[add[i]],620,"drop",1);}
+    V.fill.forEach(f=>{const el=V.els.get(f),n=FI(f,want.bread);if(el&&el.dataset.img!==n){el.src=IMG(n);el.dataset.img=n;}});
+    add.forEach(f=>{const x=F(f);spawn(f,FI(f,want.bread),x[4],pos[f]+H()*.32);});z();
+    for(let i=0;i<add.length;i++){if(i)await sleep(120);fall(V.els.get(add[i]),pos[add[i]],pos[add[i]]+H()*.32,660,true);}
     await sleep(add.length?640:460);
   }while(pending);
   busy=false;doneT=setTimeout(finish,T(650));}
 function H(){return sw.clientHeight;}
 /* ---------- finish: re-align, close, lift slightly, shadow settles; then stay still ---------- */
 function finish(){if(busy||!V.bread)return;const pos=layout(V.bread,V.fill,false);
-  V.els.forEach((el,k)=>place(el,pos[k],k==="t"?560:480,"move",1));
-  setTimeout(()=>{if(!busy){setStack(pos._fit,true);$("sum").classList.add("flash");setTimeout(()=>$("sum").classList.remove("flash"),700);}},T(260));}
+  V.els.forEach((el,k)=>k==="t"?setTimeout(()=>{if(!busy)fall(el,pos.t,el._y==null?pos.t:el._y,520,false);},T(140)):place(el,pos[k],480,"move",1));
+  setTimeout(()=>{if(!busy){setStack(pos._fit,true);/* camera push-in */$("sum").classList.add("flash");setTimeout(()=>$("sum").classList.remove("flash"),700);}},T(560));}
 function rebuild(){gen++;clearTimeout(doneT);V.els.forEach(el=>{el.style.transition=`opacity ${T(200)}ms`;el.style.opacity=0;});
   setTimeout(()=>{if(busy){pending=true;return;}V.els.forEach(el=>el.remove());V.els.clear();V.bread=null;V.fill=[];reconcile();},T(220));}
 new ResizeObserver(()=>{if(!V.bread||busy)return;const pos=layout(V.bread,V.fill,!V.done);V.els.forEach((el,k)=>place(el,pos[k],0,"move",1));setStack(pos._fit,V.done);}).observe(sw);
