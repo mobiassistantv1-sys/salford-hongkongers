@@ -41,13 +41,14 @@ body{background:var(--cream)}
 
 /* ---------- food stage ---------- */
 .stagebox{padding:10px 10px 0}
-.stage{position:relative;height:56vh;min-height:360px;overflow:hidden;border-radius:16px;background:radial-gradient(110% 85% at 50% 8%,#FFFBF0 0%,#F5EAD0 55%,#E3D0A8 100%);display:grid;place-items:end center;box-shadow:inset 0 0 0 3px #FFF8E8,inset 0 -30px 40px -30px rgba(90,60,20,.25)}
+.stage{position:relative;height:56vh;min-height:360px;overflow:hidden;border-radius:16px;background:radial-gradient(110% 85% at 50% 8%,#FFFBF0 0%,#F5EAD0 55%,#E3D0A8 100%);display:grid;place-items:center;padding-top:4%;box-shadow:inset 0 0 0 3px #FFF8E8,inset 0 -30px 40px -30px rgba(90,60,20,.25)}
 .stagebox .frame{--t:6px;border-radius:20px;padding:6px;box-shadow:0 6px 16px -8px rgba(40,30,10,.35)}
-.sw{position:relative;width:min(80%,400px);aspect-ratio:1/1.15;margin-bottom:3%}
-.plate{position:absolute;left:-10%;right:-10%;bottom:0;height:26%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
-.shadow{position:absolute;left:8%;right:8%;bottom:6%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,10,.42),rgba(70,40,10,0));opacity:.45;transform:scale(.85);transition:opacity .6s ease,transform .6s ease}
-.stack{position:absolute;inset:0;transform-origin:50% 92%;transition:transform .6s cubic-bezier(.4,0,.2,1);will-change:transform}
-.ly{position:absolute;left:50%;bottom:0;height:auto;filter:drop-shadow(0 4px 3px rgba(60,35,10,.28));will-change:transform,opacity;opacity:0;pointer-events:none;user-select:none}
+.sw{position:relative;width:min(96%,470px,calc(56vh - 30px));aspect-ratio:1/1.02}
+.plate{position:absolute;left:-1.5%;right:-1.5%;bottom:1%;height:25%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
+.shadow{position:absolute;left:10%;right:6%;bottom:6.5%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(55,30,8,.5),rgba(55,30,8,.18) 60%,rgba(55,30,8,0));opacity:.45;transform:scale(.85);transition:opacity .6s ease,transform .6s ease}
+.grain{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27140%27 height=%27140%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
+.stack{position:absolute;inset:0;transform-origin:50% 88%;transition:transform .85s cubic-bezier(.33,0,.2,1);will-change:transform}
+.ly{position:absolute;left:50%;bottom:0;height:auto;filter:saturate(.9) contrast(1.04) brightness(.99) drop-shadow(0 1.5px 1px rgba(45,25,8,.38)) drop-shadow(0 7px 9px rgba(45,25,8,.16));will-change:transform,opacity;opacity:0;pointer-events:none;user-select:none}
 .done .shadow{opacity:1;transform:scale(1)}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700;z-index:40;transition:opacity .3s}
 .price{position:absolute;right:12px;top:12px;z-index:30;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
@@ -91,7 +92,7 @@ h2 small{font:500 14px var(--body);color:#DDEFE3}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(min-width:900px){.stamp{display:grid}.strip{height:22px}.mosaic{--t:10px}.wrap{grid-template-columns:1.25fr 1fr;align-items:start;padding:0 12px}
   .stagebox{position:sticky;top:12px;padding:18px 6px 0}.stagebox .frame{--t:8px;padding:9px;border-radius:24px}
-  .stage{height:calc(100vh - 200px);min-height:460px}.sw{width:min(58%,420px)}.panel{padding:18px 6px 28px 18px}.top .logo img{height:54px}}
+  .stage{height:calc(100vh - 200px);min-height:460px}.sw{width:min(70%,500px,calc(100vh - 250px))}.plate{left:-9%;right:-9%}.panel{padding:18px 6px 28px 18px}.top .logo img{height:54px}}
 @media(max-width:420px){.top .in{grid-template-columns:auto auto;row-gap:12px}.sign{grid-column:1/-1;grid-row:2;width:100%}.lang{justify-self:end}}
 @media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
@@ -110,6 +111,7 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
     <span class="stamp" aria-hidden="true">經典<br>港式風味</span>
     <span class="tag"><span data-l="zh">示意圖</span><span data-l="en">Illustration</span></span>
     <div class="sw" id="sw"><div class="plate"></div><div class="shadow"></div><div class="stack" id="stack"></div></div>
+    <div class="grain" aria-hidden="true"></div>
     <div class="load" id="load">載入緊… Loading…</div>
   </div></div></div>
   <section class="panel">
@@ -166,10 +168,15 @@ function layout(bread,fills,open){       /* → {key: y px from bottom}, plus fi
   pos._fit=Math.min(1,H*.97/pos._top);return pos;}
 function z(){V.els.forEach((el,k)=>{el.style.zIndex=k==="b"?1:k==="t"?60:2+V.fill.indexOf(k);});}
 const EASE={move:"cubic-bezier(.4,0,.2,1)",drop:"cubic-bezier(.3,1.45,.55,1)",out:"cubic-bezier(.5,0,.75,0)"};
-function place(el,y,dur,ease,op){el.style.transition=`transform ${T(dur)}ms ${EASE[ease]},opacity ${T(Math.min(dur,320))}ms linear`;el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=op;}
+function place(el,y,dur,ease,op){if(el._a){el._a.cancel();el._a=null;}el._y=y;el.style.transition=`transform ${T(dur)}ms ${EASE[ease]},opacity ${T(Math.min(dur,320))}ms linear`;el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=op;}
 function spawn(key,img,pct,y){const el=new Image();el.className="ly";el.alt="";el.src=IMG(img);el.dataset.k=key;el.dataset.img=img;el.style.width=pct+"%";
   el.style.transition="none";el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=0;stack.appendChild(el);void el.offsetWidth;V.els.set(key,el);return el;}
-function setStack(fit,done){V.fit=fit;V.done=done;stack.style.transform=`scale(${fit*(done?1.04:.97)})`;sw.classList.toggle("done",done);}
+/* gravity: accelerate down, touch, tiny rebound, rest (transform + opacity only) */
+function fall(el,y,from,dur,fade){if(el._a){el._a.cancel();el._a=null;}el._y=y;el.style.transition="none";el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=1;
+  if(!T(dur)||!el.animate)return;const b=Math.max(2,H()*.01),tr=v=>`translate3d(-50%,${-v}px,0)`;
+  el._a=el.animate([{transform:tr(from),opacity:fade?0:1,easing:"cubic-bezier(.5,0,.85,.45)"},{opacity:1,offset:.3},{transform:tr(y),offset:.74,easing:"cubic-bezier(.15,.6,.35,1)"},{transform:tr(y+b),offset:.87,easing:"cubic-bezier(.6,0,.85,.4)"},{transform:tr(y),offset:1}],{duration:dur});
+  el._a.onfinish=()=>{el._a=null;};}
+function setStack(fit,done){V.fit=fit;V.done=done;stack.style.transform=`scale(${fit*(done?1.07:.97)})`;sw.classList.toggle("done",done);}
 
 /* ---------- reconcile: animate the screen towards S, one pass at a time ---------- */
 let busy=false,pending=false,doneT=0,gen=0;
@@ -198,15 +205,15 @@ async function reconcile(){
     const add=want.fill.filter(f=>!V.fill.includes(f));V.fill=want.fill.slice();
     V.fill.filter(f=>!add.includes(f)).forEach(f=>place(V.els.get(f),pos[f],450,"move",1));
     add.forEach(f=>{const x=F(f);spawn(f,x[3],x[4],pos[f]+H()*.32);});z();
-    for(let i=0;i<add.length;i++){if(i)await sleep(110);place(V.els.get(add[i]),pos[add[i]],620,"drop",1);}
+    for(let i=0;i<add.length;i++){if(i)await sleep(120);fall(V.els.get(add[i]),pos[add[i]],pos[add[i]]+H()*.32,660,true);}
     await sleep(add.length?640:460);
   }while(pending);
   busy=false;doneT=setTimeout(finish,T(650));}
 function H(){return sw.clientHeight;}
 /* ---------- finish: re-align, close, lift slightly, shadow settles; then stay still ---------- */
 function finish(){if(busy||!V.bread)return;const pos=layout(V.bread,V.fill,false);
-  V.els.forEach((el,k)=>place(el,pos[k],k==="t"?560:480,"move",1));
-  setTimeout(()=>{if(!busy){setStack(pos._fit,true);$("sum").classList.add("flash");setTimeout(()=>$("sum").classList.remove("flash"),700);}},T(260));}
+  V.els.forEach((el,k)=>k==="t"?setTimeout(()=>{if(!busy)fall(el,pos.t,el._y==null?pos.t:el._y,520,false);},T(140)):place(el,pos[k],480,"move",1));
+  setTimeout(()=>{if(!busy){setStack(pos._fit,true);/* camera push-in */$("sum").classList.add("flash");setTimeout(()=>$("sum").classList.remove("flash"),700);}},T(560));}
 function rebuild(){gen++;clearTimeout(doneT);V.els.forEach(el=>{el.style.transition=`opacity ${T(200)}ms`;el.style.opacity=0;});
   setTimeout(()=>{if(busy){pending=true;return;}V.els.forEach(el=>el.remove());V.els.clear();V.bread=null;V.fill=[];reconcile();},T(220));}
 new ResizeObserver(()=>{if(!V.bread||busy)return;const pos=layout(V.bread,V.fill,!V.done);V.els.forEach((el,k)=>place(el,pos[k],0,"move",1));setStack(pos._fit,V.done);}).observe(sw);
