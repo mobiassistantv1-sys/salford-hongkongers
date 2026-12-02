@@ -14,41 +14,63 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+button{-webkit-tap-highlight-color:transparent}
 .top{background:var(--green);color:var(--paper)}
 .top .in{max-width:1200px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
 .top img{height:40px;border-radius:4px;display:block}
 .top h1{margin:0;font:900 20px/1.2 var(--sign)}
 .lang{margin-left:auto;border:2px solid currentColor;background:transparent;color:inherit;font:700 15px var(--body);border-radius:10px;padding:6px 12px;min-height:40px}
 .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr}
-.stage{position:relative;height:60vh;min-height:380px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#FFFDF5 0%,#EFE3C6 70%,#D9C7A0 100%);display:grid;place-items:end center}
+
+/* ---------- food stage ---------- */
+.stage{position:relative;height:58vh;min-height:380px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#FFFDF5 0%,#F2E7CD 62%,#DCCAA3 100%);display:grid;place-items:end center}
 .sw{position:relative;width:min(80%,400px);aspect-ratio:1/1.15;margin-bottom:3%}
 .plate{position:absolute;left:-10%;right:-10%;bottom:0;height:26%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
-.ly{position:absolute;left:50%;transform:translateX(-50%);filter:drop-shadow(0 5px 4px rgba(60,35,10,.3));transition:bottom .55s cubic-bezier(.5,0,.3,1.25)}
-.ly.in{animation:drop .6s cubic-bezier(.3,.75,.4,1.3) both}
-@keyframes drop{0%{transform:translate(-50%,-140%);opacity:0}50%{opacity:1}100%{transform:translate(-50%,0)}}
-.price{position:absolute;right:12px;top:12px;z-index:30;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2)}
+.shadow{position:absolute;left:8%;right:8%;bottom:6%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(70,40,10,.42),rgba(70,40,10,0));opacity:.45;transform:scale(.85);transition:opacity .6s ease,transform .6s ease}
+.stack{position:absolute;inset:0;transform-origin:50% 92%;transition:transform .6s cubic-bezier(.4,0,.2,1);will-change:transform}
+.ly{position:absolute;left:50%;bottom:0;height:auto;filter:drop-shadow(0 4px 3px rgba(60,35,10,.28));will-change:transform,opacity;opacity:0;pointer-events:none;user-select:none}
+.done .shadow{opacity:1;transform:scale(1)}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700;z-index:40;transition:opacity .3s}
+.price{position:absolute;right:12px;top:12px;z-index:30;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
 .price.no{font-size:15px;background:#fff}
 .tag{position:absolute;left:12px;top:12px;z-index:30;font-size:12.5px;color:#6b5a3f;background:rgba(255,247,225,.9);border-radius:999px;padding:4px 10px}
+
+/* ---------- panel ---------- */
 .panel{padding:16px 16px 40px}
 h2{display:flex;align-items:center;gap:8px;font:900 clamp(22px,5.5vw,28px)/1.2 var(--sign);color:var(--green);margin:0 0 10px}
 h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font:900 17px var(--body)}
 h2 small{font:500 14px var(--body);color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
-.card{position:relative;border:2.5px solid #E2D6BD;background:#fff;border-radius:14px;padding:8px 6px;font:900 15.5px/1.25 var(--body);color:var(--ink);display:grid;justify-items:center;gap:4px;min-height:44px}
+.card{position:relative;border:2.5px solid #E2D6BD;background:#fff;border-radius:14px;padding:8px 6px;font:900 15.5px/1.25 var(--body);color:var(--ink);display:grid;justify-items:center;gap:4px;min-height:44px;cursor:pointer;transition:transform .16s ease,border-color .2s,background-color .2s,box-shadow .2s}
 .card img{width:100%;height:64px;object-fit:contain}
+@media (hover:hover){.card:hover{transform:scale(1.035);box-shadow:0 6px 14px -8px rgba(60,40,10,.4)}}
+.card:active{transform:scale(.95)}
 .card[aria-pressed="true"]{border-color:var(--green);background:#E6F2EA}
-.card[aria-pressed="true"]::after{content:"✓";position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font:900 15px/26px var(--body);text-align:center}
-.sum{background:#fff;border:2.5px solid var(--green);border-radius:14px;padding:14px 16px}
+.card::after{content:"✓";position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font:900 15px/26px var(--body);text-align:center;transform:scale(0);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
+.card[aria-pressed="true"]::after{transform:scale(1)}
+.sum{background:#fff;border:2.5px solid var(--green);border-radius:14px;padding:14px 16px;transition:box-shadow .4s}
+.sum.flash{box-shadow:0 0 0 5px rgba(15,107,58,.18)}
 .sum h3{margin:0 0 6px;font:900 18px var(--body);color:var(--green)}
 .sum .nm{display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:18px}
+.sum .sub{display:block;color:var(--muted);font-size:14px}
 .sum .al{display:block;margin-top:6px;color:var(--red);font-weight:700;font-size:14px}
 .sum .off{display:block;margin-top:6px;color:var(--muted);font-size:14.5px}
-.row{display:flex;gap:10px;margin:14px 0 0}
-.btn{border:0;border-radius:14px;font:900 17px var(--body);padding:13px 18px;min-height:52px;background:var(--red);color:#fff;box-shadow:0 4px 0 #9E1B1B}
-.note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.buy{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:2px solid #E2D6BD;border-radius:12px;background:#fff}
+.qty button{width:46px;height:48px;border:0;background:none;font:900 22px var(--body);color:var(--ink)}
+.qty span{min-width:28px;text-align:center;font:900 18px var(--body)}
+.add{flex:1;min-width:180px;border:0;border-radius:14px;font:900 17px var(--body);padding:13px 18px;min-height:52px;background:var(--red);color:#fff;box-shadow:0 4px 0 #9E1B1B;transition:transform .15s,background-color .25s}
+.add:active{transform:translateY(2px) scale(.98)}
+.add:disabled{background:#CFC4AE;box-shadow:none;color:#fff}
+.add.ok{background:var(--green);box-shadow:0 4px 0 var(--deep)}
+.cart{margin-top:10px;font-weight:700;color:var(--green);min-height:24px}
+.again{margin-top:10px;border:0;background:#EADFC8;color:var(--ink);border-radius:12px;font:900 15px var(--body);padding:10px 14px;min-height:44px}
+.toast{position:fixed;left:50%;bottom:22px;z-index:99;background:var(--deep);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:translate(-50%,30px);opacity:0;transition:transform .3s cubic-bezier(.34,1.4,.64,1),opacity .25s;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.note{margin:14px 0 0;font-size:14px;color:var(--muted)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media(min-width:900px){.wrap{grid-template-columns:1.25fr 1fr;align-items:start}.stage{height:calc(100vh - 60px);position:sticky;top:0}.sw{width:min(58%,420px)}.panel{padding:24px 28px}}
-@media (prefers-reduced-motion:reduce){.ly.in{animation:none}.ly{transition:none}}
+@media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
 </style>
 </head>
@@ -59,10 +81,11 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
   <button class="lang" id="lang" type="button">EN</button>
 </div></header>
 <div class="wrap">
-  <div class="stage" aria-label="三文治 sandwich">
-    <span class="price" id="price">£4.50</span>
+  <div class="stage" id="stage" aria-label="三文治 sandwich">
+    <span class="price" id="price">—</span>
     <span class="tag"><span data-l="zh">示意圖</span><span data-l="en">Illustration</span></span>
-    <div class="sw" id="sw"><div class="plate"></div></div>
+    <div class="sw" id="sw"><div class="plate"></div><div class="shadow"></div><div class="stack" id="stack"></div></div>
+    <div class="load" id="load">載入緊… Loading…</div>
   </div>
   <section class="panel">
     <h2><span class="n">1</span><span data-l="zh">揀麵包</span><span data-l="en">Choose bread</span></h2>
@@ -70,54 +93,146 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
     <h2><span class="n">2</span><span data-l="zh">揀配料</span><span data-l="en">Choose fillings</span> <small data-l="zh">（可多選）</small><small data-l="en">(pick any)</small></h2>
     <div class="cards" id="fill"></div>
     <div class="sum" id="sum"></div>
-    <div class="row"><button class="btn" id="again" type="button"><span data-l="zh">再砌一次</span><span data-l="en">Build again</span></button></div>
-    <p class="note"><span data-l="zh">呢個係試玩版，圖片只供參考。想食請坐低掃枱上 QR code 落單。</span><span data-l="en">Preview only; pictures are for illustration. To order, scan the QR code on your table.</span></p>
+    <div class="buy">
+      <div class="qty"><button type="button" id="minus" aria-label="−">−</button><span id="qty">1</span><button type="button" id="plus" aria-label="+">+</button></div>
+      <button class="add" id="add" type="button"></button>
+    </div>
+    <div class="cart" id="cart" aria-live="polite"></div>
+    <button class="again" id="again" type="button"><span data-l="zh">↻ 再砌一次</span><span data-l="en">↻ Build again</span></button>
+    <p class="note"><span data-l="zh">呢個係試玩版，圖片只供參考，購物車唔會真係落單。想食請坐低掃枱上 QR code 落單。</span><span data-l="en">Preview only: pictures are illustrations and this cart does not place a real order. To order, scan the QR code on your table.</span></p>
   </section>
 </div>
+<div class="toast" id="toast" role="status"></div>
 <script src="/yauoicafe/order/menu.js"></script>
 <script>
 (function(){
 const Y=window.YO,h=document.documentElement,$=id=>document.getElementById(id);
 let lang="zh";try{lang=localStorage.getItem("shk_lang")==="en"?"en":"zh";}catch(e){}
 const EN=()=>lang==="en",money=p=>"£"+(p/100).toFixed(2),IMG=n=>"/yauoicafe/demo/sandwich/img/"+n+".webp";
-/* bread: [id, zh, en, bottom img, top img, width %] */
-const BREAD=[["white","白方包","White bread","white","white",88],["toast","白方包多士","Toasted bread","toast","toast",88],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",84]];
-/* fillings in stacking order (bottom → top): [id, zh, en, img, width %] */
-const FILL=[["egg","炒蛋","Scrambled egg","egg",80],["corned","咸牛肉炒蛋","Corned beef & egg","corned",80],["ham","火腿","Ham","ham",80],
-  ["luncheon","午餐肉","Luncheon meat","luncheon",72],["satay","沙嗲牛肉","Satay beef","satay",80],["charsiu","叉燒","Char siu","charsiu",76]];
-/* combos on the real menu → menu id (price + allergens come from menu.js) */
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+const T=ms=>RM.matches?0:ms,sleep=ms=>new Promise(r=>setTimeout(r,T(ms)));
+
+/* ---------- data ----------
+   bread: id, zh, en, bottom img, top img, width %, seat (fraction of the bottom image's height where the next layer sits)
+   fillings (stacking order, bottom → top): id, zh, en, img, width %, seat */
+const BREAD=[["white","白方包","White bread","white","white",88,.31],["toast","白方包多士","Toasted bread","toast","toast",88,.31],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",84,.42]];
+const FILL=[["egg","炒蛋","Scrambled egg","egg",80,.3],["corned","咸牛肉炒蛋","Corned beef & egg","corned",80,.3],["ham","火腿","Ham","ham",80,.3],
+  ["luncheon","午餐肉","Luncheon meat","luncheon",72,.3],["satay","沙嗲牛肉","Satay beef","satay",80,.3],["charsiu","叉燒","Char siu","charsiu",76,.3]];
+const B=id=>BREAD.find(b=>b[0]===id),F=id=>FILL.find(f=>f[0]===id);
+/* combos on the real menu → menu id; price + allergens always come from menu.js */
 const MENU={"egg":"sw_egg","egg+ham":"sw_hamegg","egg+luncheon":"sw_luncheon","corned":"sw_corned","egg+satay":"sw_satay"};
-const S={bread:"toast",fill:["egg","ham"],P:{}};
-const sw=$("sw");let timer=0;
-function layers(){const b=BREAD.find(x=>x[0]===S.bread);
-  return [[b[3],b[5]]].concat(FILL.filter(f=>S.fill.includes(f[0])).map(f=>[f[3],f[4]])).concat([[b[4],b[5]+(S.bread==="pine"?4:0)]]);}
-function pos(L,open){const n=L.length-2,fs=n?Math.min(9,24/n):0,gap=open?Math.min(10,40/(n+1)):0;let y=7;
-  return L.map((l,i)=>{const v=y;y+=(i===0?14:(i===L.length-2?10:fs))+gap;return v;});}
-function build(){clearTimeout(timer);sw.querySelectorAll(".ly").forEach(e=>e.remove());
-  const L=layers(),open=pos(L,true),shut=pos(L,false),els=[];
-  L.forEach((l,i)=>{const im=new Image();im.src=IMG(l[0]);im.alt="";im.className="ly in";im.style.width=l[1]+"%";im.style.bottom=open[i]+"%";im.style.zIndex=i+1;im.style.animationDelay=(i*.2)+"s";sw.appendChild(im);els.push(im);});
-  timer=setTimeout(()=>els.forEach((im,i)=>{im.classList.remove("in");im.style.bottom=shut[i]+"%";}),L.length*200+900);}
+const AR={};   /* image aspect ratio h/w, filled on preload */
+
+/* ---------- state (source of truth) ---------- */
+const S={bread:"toast",fill:["egg","ham"],qty:1,P:{},cart:[]};
+const ordered=()=>FILL.map(f=>f[0]).filter(id=>S.fill.includes(id));
+function current(){const id=S.bread!=="pine"&&MENU[ordered().join("+")];if(!id)return null;
+  const sel={toastsw:[S.bread==="toast"?"toasted":"plain"]};return {id,sel,ln:Y.mkLine(id,S.qty,sel,S.P),al:Y.lineAllergens(id,sel)};}
+
+/* ---------- stage geometry ---------- */
+const sw=$("sw"),stack=$("stack");
+const V={bread:null,fill:[],els:new Map(),fit:1,done:false};  /* what is on screen */
+function layout(bread,fills,open){       /* → {key: y px from bottom}, plus fit scale */
+  const W=sw.clientWidth,H=sw.clientHeight,b=B(bread),pos={};let y=H*.07;
+  const L=[["b",b[3],b[5],b[6]]].concat(fills.map(f=>{const x=F(f);return [f,x[3],x[4],x[5]];})).concat([["t",b[4],b[5]+(bread==="pine"?4:0),0]]);
+  const gap=open?H*Math.min(.06,.2/(fills.length+1)):0;
+  L.forEach((l,i)=>{if(i===L.length-1&&open)y+=H*(bread==="pine"?.12:.07);pos[l[0]]=y;const hh=W*l[2]/100*AR[l[1]];y+=hh*l[3]+gap;if(i===L.length-1)pos._top=pos.t+hh;});
+  pos._fit=Math.min(1,H*.97/pos._top);return pos;}
+function z(){V.els.forEach((el,k)=>{el.style.zIndex=k==="b"?1:k==="t"?60:2+V.fill.indexOf(k);});}
+const EASE={move:"cubic-bezier(.4,0,.2,1)",drop:"cubic-bezier(.3,1.45,.55,1)",out:"cubic-bezier(.5,0,.75,0)"};
+function place(el,y,dur,ease,op){el.style.transition=`transform ${T(dur)}ms ${EASE[ease]},opacity ${T(Math.min(dur,320))}ms linear`;el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=op;}
+function spawn(key,img,pct,y){const el=new Image();el.className="ly";el.alt="";el.src=IMG(img);el.dataset.k=key;el.dataset.img=img;el.style.width=pct+"%";
+  el.style.transition="none";el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=0;stack.appendChild(el);void el.offsetWidth;V.els.set(key,el);return el;}
+function setStack(fit,done){V.fit=fit;V.done=done;stack.style.transform=`scale(${fit*(done?1.04:.97)})`;sw.classList.toggle("done",done);}
+
+/* ---------- reconcile: animate the screen towards S, one pass at a time ---------- */
+let busy=false,pending=false,doneT=0,gen=0;
+async function reconcile(){
+  if(busy){pending=true;return;}
+  busy=true;clearTimeout(doneT);
+  do{pending=false;const my=gen;
+    const want={bread:S.bread,fill:ordered()},openNow=V.bread?layout(V.bread,V.fill,true):null;
+    if(V.done||!V.bread){if(openNow){setStack(openNow._fit,false);V.els.forEach((el,k)=>place(el,openNow[k],420,"move",1));await sleep(380);}}
+    const out=V.fill.filter(f=>!want.fill.includes(f));
+    const swap=V.bread===want.bread?null:(V.bread&&V.bread!=="pine"&&want.bread!=="pine")?"fade":"shape";
+    /* 1 ── exits: old fillings rise and fade; a changed bread fades (shape change also sinks a little) */
+    out.forEach(f=>place(V.els.get(f),openNow[f]+H()*.18,320,"out",0));
+    if(swap&&V.bread)["b","t"].forEach(k=>{const el=V.els.get(k);place(el,openNow[k]-(swap==="shape"?H()*.04:0),swap==="shape"?260:180,"move",0);});
+    if(out.length||(swap&&V.bread))await sleep(out.length?330:200);
+    if(my!==gen)continue;
+    out.forEach(f=>{V.els.get(f).remove();V.els.delete(f);});V.fill=V.fill.filter(f=>!out.includes(f));
+    /* 2 ── new layout with the space open; existing layers glide, new ones enter */
+    const pos=layout(want.bread,want.fill,true),b=B(want.bread);setStack(pos._fit,false);
+    if(swap||!V.bread){["b","t"].forEach(k=>{const old=V.els.get(k);if(old)old.remove();V.els.delete(k);});
+      const eb=spawn("b",b[3],b[5],pos.b-H()*.05),et=spawn("t",b[4],b[5]+(want.bread==="pine"?4:0),pos.t-(swap==="fade"?0:H()*.05));
+      if(swap==="fade"){eb.style.transform=`translate3d(-50%,${-pos.b}px,0)`;place(eb,pos.b,220,"move",1);place(et,pos.t,220,"move",1);}
+      else{place(eb,pos.b,520,"move",1);setTimeout(()=>place(et,pos.t,520,"move",1),T(90));}}
+    else["b","t"].forEach(k=>place(V.els.get(k),pos[k],450,"move",1));
+    V.bread=want.bread;
+    const add=want.fill.filter(f=>!V.fill.includes(f));V.fill=want.fill.slice();
+    V.fill.filter(f=>!add.includes(f)).forEach(f=>place(V.els.get(f),pos[f],450,"move",1));
+    add.forEach(f=>{const x=F(f);spawn(f,x[3],x[4],pos[f]+H()*.32);});z();
+    for(let i=0;i<add.length;i++){if(i)await sleep(110);place(V.els.get(add[i]),pos[add[i]],620,"drop",1);}
+    await sleep(add.length?640:460);
+  }while(pending);
+  busy=false;doneT=setTimeout(finish,T(650));}
+function H(){return sw.clientHeight;}
+/* ---------- finish: re-align, close, lift slightly, shadow settles; then stay still ---------- */
+function finish(){if(busy||!V.bread)return;const pos=layout(V.bread,V.fill,false);
+  V.els.forEach((el,k)=>place(el,pos[k],k==="t"?560:480,"move",1));
+  setTimeout(()=>{if(!busy){setStack(pos._fit,true);$("sum").classList.add("flash");setTimeout(()=>$("sum").classList.remove("flash"),700);}},T(260));}
+function rebuild(){gen++;clearTimeout(doneT);V.els.forEach(el=>{el.style.transition=`opacity ${T(200)}ms`;el.style.opacity=0;});
+  setTimeout(()=>{if(busy){pending=true;return;}V.els.forEach(el=>el.remove());V.els.clear();V.bread=null;V.fill=[];reconcile();},T(220));}
+new ResizeObserver(()=>{if(!V.bread||busy)return;const pos=layout(V.bread,V.fill,!V.done);V.els.forEach((el,k)=>place(el,pos[k],0,"move",1));setStack(pos._fit,V.done);}).observe(sw);
+
+/* ---------- price tween ---------- */
+let shown=null,raf=0;
+function setPrice(c){const el=$("price");cancelAnimationFrame(raf);
+  if(c==null){el.className="price no";el.textContent=EN()?"Not on menu":"未上餐牌";shown=null;return;}
+  el.className="price";const from=shown==null?c:shown,t0=performance.now(),d=T(380);
+  const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-k,3);shown=Math.round(from+(c-from)*e);el.textContent=money(shown);if(k<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
+
+/* ---------- panel ---------- */
 function card(act,id,zh,en,img,on){return `<button class="card" type="button" data-a="${act}" data-v="${id}" aria-pressed="${on}"><img src="${IMG(img)}" alt="" loading="lazy">${EN()?en:zh}</button>`;}
-function panel(){const P=S.P,key=FILL.filter(f=>S.fill.includes(f[0])).map(f=>f[0]).join("+"),id=S.bread!=="pine"&&MENU[key],toast=S.bread==="toast";
-  $("bread").innerHTML=BREAD.map(b=>card("bread",b[0],b[1],b[2],b[4],S.bread===b[0])).join("");
-  $("fill").innerHTML=FILL.map(f=>card("fill",f[0],f[1],f[2],f[3],S.fill.includes(f[0]))).join("");
-  const pr=$("price"),t=`<h3>${EN()?"Your sandwich":"你的三文治"}</h3>`;
-  if(id){const m=Y.byId[id],sel={toastsw:[toast?"toasted":"plain"]},ln=Y.mkLine(id,1,sel,P),al=Y.lineAllergens(id,sel);
-    pr.className="price";pr.textContent=money(ln.unit);
-    $("sum").innerHTML=t+`<div class="nm"><span>${Y.itemName(m,P,lang)}${toast?(EN()?" · toasted":"（烘底）"):""}</span><span>${money(ln.unit)}</span></div>`+(al.length?`<span class="al">${EN()?"Contains: ":"含："}${al.map(c=>Y.alName(c,lang)).join(EN()?", ":"、")}</span>`:"");}
-  else{pr.className="price no";pr.textContent=EN()?"Not on menu":"未上餐牌";
-    $("sum").innerHTML=t+`<span class="off">${EN()?"This combination isn't on our menu yet, so there's no price. Ask our staff.":"呢個配搭未上餐牌，所以未有價錢。想食可以問吓店員。"}</span>`;}}
+function renderCards(){$("bread").innerHTML=BREAD.map(b=>card("bread",b[0],b[1],b[2],b[4],S.bread===b[0])).join("");
+  $("fill").innerHTML=FILL.map(f=>card("fill",f[0],f[1],f[2],f[3],S.fill.includes(f[0]))).join("");}
+function syncCards(){document.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-pressed",c.dataset.a==="bread"?S.bread===c.dataset.v:S.fill.includes(c.dataset.v)));}
+function summary(){const c=current(),t=`<h3>${EN()?"Your sandwich":"你的三文治"}</h3>`,b=B(S.bread);
+  const parts=`<span class="sub">${EN()?"Bread":"麵包"}：${EN()?b[2]:b[1]} · ${EN()?"Fillings":"配料"}：${ordered().map(f=>EN()?F(f)[2]:F(f)[1]).join(EN()?", ":"、")||"—"}</span>`;
+  $("qty").textContent=S.qty;
+  if(c){const m=Y.byId[c.id];setPrice(c.ln.unit*S.qty);
+    $("sum").innerHTML=t+`<div class="nm"><span>${Y.itemName(m,S.P,lang)}${S.bread==="toast"?(EN()?" · toasted":"（烘底）"):""}</span><span>${money(c.ln.unit)}</span></div>`+parts+
+      (c.al.length?`<span class="al">${EN()?"Contains: ":"含："}${c.al.map(a=>Y.alName(a,lang)).join(EN()?", ":"、")}</span>`:"");
+    $("add").disabled=false;if(!$("add").classList.contains("ok"))$("add").textContent=(EN()?"Add to cart · ":"加入購物車 · ")+money(c.ln.unit*S.qty);}
+  else{setPrice(null);$("sum").innerHTML=t+parts+`<span class="off">${EN()?"This combination isn't on our menu yet, so there's no price. Ask our staff.":"呢個配搭未上餐牌，所以未有價錢。想食可以問吓店員。"}</span>`;
+    $("add").classList.remove("ok");$("add").disabled=true;$("add").textContent=EN()?"Not on menu":"未上餐牌";}
+  const n=S.cart.reduce((a,l)=>a+l.qty,0),tot=S.cart.reduce((a,l)=>a+l.unit*l.qty,0);
+  $("cart").textContent=n?(EN()?`Cart (demo): ${n} item${n>1?"s":""} · ${money(tot)}`:`購物車（試玩）：${n} 件 · ${money(tot)}`):"";}
 document.querySelector(".panel").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const v=b.dataset.v;
   if(b.dataset.a==="bread"){if(S.bread===v)return;S.bread=v;}
-  if(b.dataset.a==="fill"){S.fill=S.fill.includes(v)?S.fill.filter(x=>x!==v):S.fill.concat(v);}
-  build();panel();});
-$("again").onclick=build;
-function setLang(l){lang=l;h.lang=l==="en"?"en":"zh-Hant";$("lang").textContent=l==="en"?"中文":"EN";try{localStorage.setItem("shk_lang",l);}catch(e){}panel();}
+  else S.fill=S.fill.includes(v)?S.fill.filter(x=>x!==v):S.fill.concat(v);
+  syncCards();summary();reconcile();});
+$("minus").onclick=()=>{if(S.qty>1){S.qty--;summary();}};
+$("plus").onclick=()=>{if(S.qty<20){S.qty++;summary();}};
+let toastT=0;
+$("add").onclick=()=>{const c=current();if(!c)return;
+  const ex=S.cart.find(l=>l.id===c.id&&l.sel.toastsw[0]===c.sel.toastsw[0]);if(ex)ex.qty+=S.qty;else S.cart.push({id:c.id,sel:c.sel,unit:c.ln.unit,qty:S.qty});
+  const a=$("add");a.classList.add("ok");a.textContent=EN()?"✓ Added":"✓ 已加入";setTimeout(()=>{a.classList.remove("ok");summary();},T(1100)||300);
+  if(!busy)finish();
+  const t=$("toast");t.textContent=EN()?"Added to cart (demo only)":"已加入購物車（試玩，唔會真係落單）";t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),1800);
+  S.qty=1;summary();};
+$("again").onclick=rebuild;
+function setLang(l){lang=l;h.lang=l==="en"?"en":"zh-Hant";$("lang").textContent=l==="en"?"中文":"EN";try{localStorage.setItem("shk_lang",l);}catch(e){}renderCards();summary();}
 $("lang").onclick=()=>setLang(EN()?"zh":"en");
-const q=new URLSearchParams(location.search);if(q.get("b"))S.bread=q.get("b");if(q.get("f")!==null)S.fill=q.get("f")?q.get("f").split(","):[];
-"white toast pbtop pbbot egg corned ham luncheon satay charsiu".split(" ").forEach(n=>{const i=new Image();i.src=IMG(n);});
-build();setLang(lang);
-fetch(Y.FIREBASE.databaseURL+"/ordering/public.json").then(r=>r.json()).then(p=>{S.P=p||{};panel();}).catch(()=>{});
+
+/* ---------- boot: preload + decode every layer before the first animation ---------- */
+const q=new URLSearchParams(location.search);if(q.get("b")&&B(q.get("b")))S.bread=q.get("b");if(q.get("f")!==null)S.fill=(q.get("f")||"").split(",").filter(F);
+setLang(lang);
+const names=[...new Set(BREAD.flatMap(b=>[b[3],b[4]]).concat(FILL.map(f=>f[3])))];
+Promise.all(names.map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{AR[n]=i.naturalHeight/i.naturalWidth;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(r);};i.onerror=()=>{AR[n]=.5;r();};i.src=IMG(n);})))
+  .then(()=>{$("load").style.opacity=0;setTimeout(()=>$("load").remove(),300);reconcile();});
+fetch(Y.FIREBASE.databaseURL+"/ordering/public.json").then(r=>r.json()).then(p=>{S.P=p||{};summary();}).catch(()=>{});
+window.__SB={S,V,get busy(){return busy;},current};   /* test hook */
 })();
 </script>
 </body>
