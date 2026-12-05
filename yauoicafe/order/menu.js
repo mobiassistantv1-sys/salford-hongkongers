@@ -26,7 +26,11 @@
     noodle: { id:"noodle", zh:"麵類", en:"Noodles", min:1, max:1, station:"kitchen", choices:[["instant","公仔麵","Instant noodles"],["macaroni","通心粉","Macaroni"],["rice","米粉","Rice noodles"],["spag","意粉","Spaghetti"]].map(c=>({id:c[0],zh:c[1],en:c[2],p:0,al:["G"]})) },
     sides: { id:"sides", zh:"跟配（揀 2 款）", en:"Sides (pick 2)", min:2, max:2, station:"kitchen", choices:[["sausage","腸仔","Sausage",["G","So"]],["luncheon","午餐肉","Luncheon meat",["G","So"]],["fried","煎蛋","Fried egg",["E"]],["overhard","熟蛋","Over-hard egg",["E"]],["overeasy","反蛋","Over-easy egg",["E"]],["scrambled","炒蛋","Scrambled egg (with evaporated milk)",["E","M"],2]].map(c=>({id:c[0],zh:c[1],en:c[2],p:0,al:c[3],w:c[4]||1})),
       dup:true,   /* tap the same side twice = double (e.g. two sausages) */
-      note:{zh:"同一款撳兩下＝雙份（例如兩條腸仔）。炒蛋用兩隻蛋炒，份量等於兩款跟配，所以揀炒蛋就唔可以再配其他跟配。",en:"Tap a side twice for a double (e.g. two sausages). Our scrambled egg is made with two eggs, so it counts as both sides and can't be paired with another side."} },
+      note:{zh:"同一款撳兩下＝雙份（例如兩條腸仔）。炒蛋用兩隻蛋炒，份量等於兩款跟配，所以揀炒蛋就唔可以再配其他跟配。想多一款？揀完兩款之後，可以喺下面「加配跟配」+£1 多加一款。",en:"Tap a side twice for a double (e.g. two sausages). Our scrambled egg is made with two eggs, so it counts as both sides and can't be paired with another side. Want one more? After your 2 sides, add an extra side below for +£1."} },
+    /* paid 3rd side: +£1 for one more (no scrambled egg: it is two eggs = two sides) */
+    extraside: { id:"extraside", zh:"加配跟配（+£1 多一款）", en:"Extra side (+£1 for one more)", min:0, max:1, station:"kitchen",
+      choices:[["sausage","腸仔","Sausage",["G","So"]],["luncheon","午餐肉","Luncheon meat",["G","So"]],["fried","煎蛋","Fried egg",["E"]],["overhard","熟蛋","Over-hard egg",["E"]],["overeasy","反蛋","Over-easy egg",["E"]]].map(c=>({id:c[0],zh:"＋"+c[1],en:"+ "+c[2],p:100,al:c[3]})),
+      note:{zh:"揀完上面兩款跟配，想再多一款就喺度揀，每份 +£1。",en:"Already picked your 2 sides? Add one more here for £1."} },
     toast: { id:"toast", zh:"加配多士", en:"Add toast", min:0, max:1, station:"bar",   /* toast is made at the drinks bar */ choices:[{id:"toast",zh:"牛油多士",en:"Buttered toast",p:50,sq:"ILFCGIYLXNIT3UMHFUCFFK5M",al:["G","M"]}] },
     setdrink: { id:"setdrink", zh:"跟餐飲品", en:"Set drink", min:1, max:1, station:"bar", choices: DR.map(d=>({id:"hot_"+d[0],zh:"熱"+d[1],en:"Hot "+d[2],p:0,al:DRAL[d[0]]})).concat(DR.map(d=>({id:"iced_"+d[0],zh:"凍"+d[1],en:"Iced "+d[2],p:50,sq:d[3],al:DRAL[d[0]]}))) },
     taste: { id:"taste", zh:"口味", en:"Preferences", min:0, max:3, station:"bar", choices: TASTE.map(t=>({id:t[0],zh:t[1],en:t[2],p:0,show:t[3]||undefined,al:t[4]})) },
@@ -35,8 +39,8 @@
     iced: { id:"drink", zh:"揀飲品", en:"Choose a drink", min:1, max:1, station:"bar", choices: DR.map(d=>({id:"iced_"+d[0],zh:"凍"+d[1],en:"Iced "+d[2],p:0,al:DRAL[d[0]]})) }
   };
   const CATS = [{id:"allday",zh:"全日早餐",en:"All Day Set"},{id:"bakery",zh:"麵包類",en:"Bakery"},{id:"sandwich",zh:"三文治",en:"Sandwiches & Toast"},{id:"drinks",zh:"飲品",en:"Drinks"}];
-  const SETG = ["noodle","sides","toast","setdrink","taste"];
-  const SETD = { zh:"麵 + 2 款跟配 + 飲品", en:"Noodles + 2 sides + drink" };
+  const SETG = ["noodle","sides","extraside","toast","setdrink","taste"];
+  const SETD = { zh:"麵 + 2 款跟配 + 飲品（+£1 可加多一款跟配）", en:"Noodles + 2 sides + drink (+£1 for an extra side)" };
   /* sq = Square item variation ID (price source). sqT = toasted variation. st:"bar" = slip goes to the drinks bar (toast).
      img:1 = photo at /yauoicafe/assets/menu/<id>.webp (real café photos, background removed, 480×480). */
   const MENU = [
