@@ -16,7 +16,9 @@ const order = {
 };
 const g = groups(order, {});
 assert.deepStrictEqual(Object.keys(g), STATIONS);
-assert.strictEqual(g.kitchen.length, 2);
+assert.strictEqual(g.kitchen.length, 3, "set, sandwich, 菠蘿油 (bakery shown to kitchen)");
+assert.ok(g.kitchen[0].sub.includes("＋牛油多士（水吧整）"), "kitchen sees which set has add-on toast");
+assert.ok(g.kitchen.some(r => r.name === "【麵包】菠蘿油" && r.sub === "水吧整"), "bakery item on kitchen slip");
 assert.strictEqual(g.bar.length, 4, "set drink, hot drinks, set add-on toast, 菠蘿油");
 assert.strictEqual(g.floor.length, 4, "floor = whole order, cancelled line skipped");
 assert.ok(g.floor.every(r => r.price > 0), "floor rows carry prices");
@@ -48,7 +50,7 @@ Y.applySpecial(P2);
 const g2 = groups({ table: "T1", lines: [{ itemId: "bk_special", qty: 2, sel: {} }] }, P2);
 assert.strictEqual(g2.floor[0].name, "椰撻"); assert.strictEqual(g2.floor[0].price, 360);
 assert.strictEqual(Y.lineAllergens("bk_special", {}).join(), "E,M,G");
-assert.ok(!g2.kitchen && !g2.bar, "bun is floor only");
+assert.ok(g2.kitchen && g2.kitchen[0].name === "【麵包】椰撻" && !g2.bar, "bun: kitchen (for plating) + floor, not bar");
 assert.strictEqual(Y.applySpecial({ special: { zh: "x", p: 100 } }), false, "no allergen confirmation = not ready");
 console.log("special ok");
 /* customer receipt: two orders, discount */

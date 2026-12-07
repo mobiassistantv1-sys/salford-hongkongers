@@ -38,10 +38,15 @@ function groups(o, P) {
     return ln;
   }).filter(Boolean);
   const out = {};
+  /* kitchen: sets + sandwiches, plus (for plating) which set has add-on toast and every bakery item */
   const kit = L.filter(l => ["allday", "sandwich"].includes(byId[l.itemId].cat) && byId[l.itemId].st !== "bar");
-  if (kit.length) out.kitchen = kit.map(l => { const it = byId[l.itemId];
+  const bk = L.filter(l => byId[l.itemId].cat === "bakery");
+  const kitRows = kit.map(l => { const it = byId[l.itemId];
     return { q: l.qty, name: Y.itemName(it, P, "zh") + (it.cat === "allday" ? "（全日早餐）" : ""),
-      sub: l.desc.filter(x => x.st === "kitchen").map(x => x.zh).join("、") }; });
+      sub: l.desc.filter(x => x.st === "kitchen" || (it.cat === "allday" && x.g === "toast")).map(x => x.g === "toast" ? "＋" + x.zh + "（水吧整）" : x.zh).join("、") }; })
+    .concat(bk.map(l => { const it = byId[l.itemId];
+      return { q: l.qty, name: "【麵包】" + Y.itemName(it, P, "zh"), sub: it.st === "bar" ? "水吧整" : "" }; }));
+  if (kitRows.length) out.kitchen = kitRows;
   const bar = [];
   L.forEach(l => { const it = byId[l.itemId];
     if (it.cat === "drinks") bar.push({ q: l.qty, name: l.desc.filter(x => x.g === "drink").map(x => x.zh).join(""),
