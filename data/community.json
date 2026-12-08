@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-06T19:12:24.623Z",
+  "updated": "2026-12-08T22:18:35.168Z",
   "council": [
+    {
+      "title": "Free bus travel for young people as Our Pass 11-16 applications open",
+      "text": "Applications for the Mayor of Greater Manchester’s new Our Pass 11-16 open today (8 December).",
+      "link": "https://news.salford.gov.uk/news/free-bus-travel-for-young-people-as-our-pass-11-16-applications-open/",
+      "date": "2026-12-08T11:00:00.000Z",
+      "source": "Salford City Council"
+    },
+    {
+      "title": "Salford launches new strategy to tackle domestic abuse",
+      "text": "A new strategy setting out how partners across Salford will work together to prevent domestic abuse, support victims and survivors, protect children and young people,…",
+      "link": "https://news.salford.gov.uk/news/salford-launches-new-strategy-to-tackle-domestic-abuse/",
+      "date": "2026-12-08T10:00:00.000Z",
+      "source": "Salford City Council"
+    },
     {
       "title": "Barista skills programme celebrates Salford young people’s achievements",
       "text": "Salford’s first 'Brew Your Future' programme for young people has provided them with coffee-making and employability skills.",
@@ -41,20 +55,6 @@
       "text": "Salford City Council brings back free parking at seven of its car parks throughout the city on three Saturdays in December.",
       "link": "https://news.salford.gov.uk/news/free-festive-parking-returns-to-salford-this-christmas/",
       "date": "2026-11-26T11:00:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "Children take over the council chamber for Salford's first ever Children's Council",
-      "text": "Children from across Salford attend council chamber today for the city's first ever Children's Council to talk about the issues that matter and help shape future…",
-      "link": "https://news.salford.gov.uk/news/children-take-over-the-council-chamber-for-salfords-first-ever-childrens-council/",
-      "date": "2026-11-25T01:30:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "Christmas comes early to Eccles as the town hosts first ever Christmas artisan market",
-      "text": "On Sunday 29 November, fifty artisan stalls will spring up in Eccles with everything Christmas wishes are made of.",
-      "link": "https://news.salford.gov.uk/news/christmas-comes-early-to-eccles-as-the-town-hosts-first-ever-christmas-artisan-market/",
-      "date": "2026-11-24T12:00:00.000Z",
       "source": "Salford City Council"
     }
   ],
@@ -104,6 +104,13 @@
   ],
   "cvs": [
     {
+      "title": "Help shape more accessible bus travel in Greater Manchester",
+      "text": "",
+      "link": "https://www.salfordcvs.co.uk/GM-bus-accessible",
+      "date": "2026-12-08T16:45:00.000Z",
+      "source": "Salford CVS"
+    },
+    {
       "title": "Mayor ramps up winter homelessness response with emergency £450,000 boost for councils",
       "text": "",
       "link": "https://www.salfordcvs.co.uk/450000-gm-mayor",
@@ -129,13 +136,6 @@
       "text": "",
       "link": "https://www.salfordcvs.co.uk/GM-HIV-strategy",
       "date": "2026-11-30T16:50:00.000Z",
-      "source": "Salford CVS"
-    },
-    {
-      "title": "State of the VCSE Sector 2026",
-      "text": "",
-      "link": "https://www.salfordcvs.co.uk/node/460935",
-      "date": "2026-11-26T14:45:00.000Z",
       "source": "Salford CVS"
     }
   ],
