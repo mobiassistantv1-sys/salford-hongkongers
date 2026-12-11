@@ -1,0 +1,20 @@
+name: Check pages (syntax + printer slips)
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Syntax-check every café page and shared script
+        run: node scripts/check-pages.mjs
+      - name: Printer slip tests
+        working-directory: functions
+        run: |
+          cp ../yauoicafe/order/menu.js .
+          npm ci --no-audit --no-fund
+          npm test
