@@ -34,8 +34,15 @@ public static class RawPrint {
 "@
 
 function SendTcp($ip, [byte[]]$data) {
-  $c = New-Object Net.Sockets.TcpClient; $c.SendTimeout = 20000
-  $c.Connect($ip, 9100); $st = $c.GetStream(); $st.Write($data, 0, $data.Length); $st.Flush(); Start-Sleep -Milliseconds 300; $c.Close()
+  # The printer refuses new connections while it is still busy with the last slip: wait and retry (up to ~60s).
+  for ($i = 1; $i -le 30; $i++) {
+    $c = New-Object Net.Sockets.TcpClient
+    try {
+      $c.SendTimeout = 30000; $c.Connect($ip, 9100)
+      $st = $c.GetStream(); $st.Write($data, 0, $data.Length); $st.Flush()
+      Start-Sleep -Milliseconds 500; $c.Close(); return
+    } catch { $c.Close(); if ($i -eq 30) { throw }; Start-Sleep -Seconds 2 }
+  }
 }
 if ($Printer -match "^\d+\.\d+\.\d+\.\d+$") { $Ip = $Printer; $Printer = "" }
 if (-not $Printer -and -not $Ip) {
