@@ -1,7 +1,8 @@
 # Yau Oi Cafe print bridge (USB version, Windows, no install needed)
 # Asks our CloudPRNT server for slips exactly like the printer would,
 # then sends each slip straight to the USB printer through Windows.
-param([string]$Printer = "", [string]$Key = "", [int]$PollMs = 2000)
+param([string]$Printer = "", [string]$Ip = "", [string]$Key = "", [int]$PollMs = 2000)
+# -Ip 192.168.x.x  = send to the printer over the network (port 9100), no driver needed
 
 $Server = "https://europe-west1-yauoicafequeue.cloudfunctions.net/cloudprnt"
 $Mac    = "00:11:62:37:10:DD"
@@ -32,7 +33,12 @@ public static class RawPrint {
 }
 "@
 
-if (-not $Printer) {
+function SendTcp($ip, [byte[]]$data) {
+  $c = New-Object Net.Sockets.TcpClient; $c.SendTimeout = 20000
+  $c.Connect($ip, 9100); $st = $c.GetStream(); $st.Write($data, 0, $data.Length); $st.Flush(); Start-Sleep -Milliseconds 300; $c.Close()
+}
+if ($Printer -match "^\d+\.\d+\.\d+\.\d+$") { $Ip = $Printer; $Printer = "" }
+if (-not $Printer -and -not $Ip) {
   $p = Get-Printer | Where-Object { $_.Name -match 'Star|mC-Print|MCP3' } | Select-Object -First 1
   if (-not $p) {
     Write-Host "Cannot find the Star printer in Windows. Printers found:" -ForegroundColor Red
@@ -50,7 +56,8 @@ function U($q) {
 }
 function T { (Get-Date).ToString("HH:mm:ss") }
 
-Write-Host "$(T) Yau Oi print bridge running -> printer '$Printer'. Keep this window open." -ForegroundColor Green
+$target = if ($Ip) { "$Ip`:9100 (network)" } else { "'$Printer' (USB)" }
+Write-Host "$(T) Yau Oi print bridge running -> printer $target. Keep this window open." -ForegroundColor Green
 $lastErr = ""
 while ($true) {
   try {
@@ -63,7 +70,7 @@ while ($true) {
       Invoke-WebRequest -Uri (U @{ mac = $Mac; type = $Type; token = $token }) -OutFile $tmp -UseBasicParsing -TimeoutSec 30
       $bytes = [IO.File]::ReadAllBytes($tmp); Remove-Item $tmp -ErrorAction SilentlyContinue
       $code = "200 OK"
-      try { [RawPrint]::Send($Printer, $bytes); Write-Host "$(T) printed $token ($($bytes.Length) bytes)" }
+      try { if ($Ip) { SendTcp $Ip $bytes } else { [RawPrint]::Send($Printer, $bytes) }; Write-Host "$(T) printed $token ($($bytes.Length) bytes)" }
       catch { $code = "520 Printer unreachable"; Write-Host "$(T) PRINT FAILED $token : $($_.Exception.Message)" -ForegroundColor Red }
       Invoke-WebRequest -Uri (U @{ mac = $Mac; token = $token; code = $code }) -Method Delete -UseBasicParsing -TimeoutSec 30 | Out-Null
       continue
