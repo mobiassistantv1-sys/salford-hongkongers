@@ -115,6 +115,20 @@ html[lang="en-GB"] .svc small{display:none}
 .lb p{color:#eee;font-size:14px;margin-top:10px;text-align:center}
 .lb button{position:absolute;top:12px;right:14px;background:none;border:1.5px solid #fff;color:#fff;border-radius:999px;padding:4px 14px;font:inherit;cursor:pointer}
 @media(max-width:620px){.gal{grid-template-columns:repeat(2,1fr)}}
+.cafe{background:#0F6B3A;color:#FFF7E1;width:100vw;margin-inline:calc(50% - 50vw);padding:44px max(18px,calc(50vw - 560px));display:grid;gap:18px 34px;align-items:center;position:relative;overflow:hidden}
+.cafe::before,.cafe::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,#FFC83D 0 12px,transparent 12px 18px);opacity:.55}
+.cafe::before{top:10px}.cafe::after{bottom:10px}
+.cafe .eyebrow{color:#FFC83D}
+.cafe h2{color:#FFC83D;font-size:clamp(2rem,6vw,3rem);margin:6px 0 10px}
+.cafe p{color:#FFF7E1;opacity:.92;max-width:36ch;margin:0}
+.cafe .when{margin-top:14px;font-weight:700;color:#fff}
+.cafe .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.cafe .btns a{min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #FFF7E1;color:#FFF7E1}
+.cafe .btns a.gold{background:#FFC83D;border-color:#FFC83D;color:#1F1A17}
+.cafe .btns a:focus-visible{outline:3px solid #FFC83D;outline-offset:3px}
+.cafe figure{margin:0;justify-self:center;width:min(78vw,340px)}
+.cafe figure img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
+@media(min-width:760px){.cafe{grid-template-columns:1.1fr .9fr}}
 </style>
 </head>
 <body>
@@ -122,7 +136,7 @@ html[lang="en-GB"] .svc small{display:none}
   <div class="wrap nav">
     <a class="brand" href="/"><img src="/assets/shk-logo-icon.png" alt="" width="27" height="44"><span class="wm"><b><span class="mg">Salford</span> <span class="gd">Hongkongers</span></b><small>Community Interest Company</small></span></a>
     <nav id="site-nav" class="site-nav" aria-label="Main">
-      <a href="#about" data-en="About">關於我們</a><a href="#events" data-en="Events">活動</a><a href="/volunteer/me/" data-en="Volunteer">義工</a><a href="/info/" data-en="Community info">社區資訊</a><a href="/forms.html" data-en="Contact">聯絡</a><a class="nav-support" href="/donate.html" data-en="Support us">支持我們</a>
+      <a href="#about" data-en="About">關於我們</a><a href="#events" data-en="Events">活動</a><a href="/yauoicafe/" data-en="Café">冰室</a><a href="/volunteer/me/" data-en="Volunteer">義工</a><a href="/info/" data-en="Community info">社區資訊</a><a href="/forms.html" data-en="Contact">聯絡</a><a class="nav-support" href="/donate.html" data-en="Support us">支持我們</a>
     </nav>
     <button class="lang-btn" type="button">EN</button>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">☰</button>
@@ -212,6 +226,21 @@ html[lang="en-GB"] .svc small{display:none}
       </article>
     </div>
     <p class="note" data-en="Details may change. Follow us on Facebook and Instagram @salfordhongkongerscic.">活動詳情或有更改，請留意我們的 Facebook 及 Instagram @salfordhongkongerscic。</p>
+  </section>
+
+
+  <section class="cafe" id="cafe" aria-labelledby="cafe-h">
+    <div>
+      <div class="eyebrow" data-en="Our community café">我們的社區冰室</div>
+      <h2 id="cafe-h" data-en="Yau Oi Cafe">友愛冰室</h2>
+      <p data-en="A Hong Kong-style café at the Angel Centre, run by our volunteers. Milk tea, macaroni breakfast, pineapple buns — and a place to sit down and chat.">位於 Angel Centre 的香港冰室，由我們的義工營運。奶茶、通粉早餐、菠蘿包，還有一個坐下來聊天的地方。</p>
+      <p class="when" data-en="Friday–Sunday, 10am–2pm">星期五至日 · 10am – 2pm</p>
+      <div class="btns">
+        <a class="gold" href="/yauoicafe/" data-en="Visit the café">睇冰室</a>
+        <a href="/yauoicafe/menu/" data-en="Menu">餐牌</a>
+      </div>
+    </div>
+    <figure><img src="/yauoicafe/assets/cut/drink_hotmilktea.webp" alt="港式熱奶茶 Hong Kong milk tea" width="600" height="600" loading="lazy"></figure>
   </section>
 
   <section class="section" id="news" hidden>

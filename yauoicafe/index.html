@@ -81,6 +81,11 @@ a{color:var(--green);font-weight:700}
   transition:opacity .55s ease,transform .55s cubic-bezier(.2,.9,.3,1.1);filter:drop-shadow(0 18px 14px rgba(0,0,0,.35))}
 .plate img.on{opacity:1;transform:translateX(-50%)}
 .plate img.fade-r{-webkit-mask-image:linear-gradient(to right,transparent 1%,#000 14%,#000 84%,transparent 99%);mask-image:linear-gradient(to right,transparent 1%,#000 14%,#000 84%,transparent 99%)}
+.steam{position:absolute;left:50%;top:6%;width:30%;height:40%;transform:translateX(-50%);opacity:0;transition:opacity .5s;pointer-events:none}
+.scene.tea .steam{opacity:1}
+.steam i{position:absolute;bottom:0;width:22%;height:100%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),transparent);filter:blur(6px);animation:rise 3.2s ease-in infinite}
+.steam i:nth-child(1){left:18%}.steam i:nth-child(2){left:42%;animation-delay:1.1s}.steam i:nth-child(3){left:64%;animation-delay:2.1s}
+@keyframes rise{0%{transform:translateY(30%) scaleX(.7);opacity:0}30%{opacity:.9}100%{transform:translateY(-60%) scaleX(1.3);opacity:0}}
 .shadow{position:absolute;left:22%;right:22%;bottom:7%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent)}
 .dishname{text-align:center;font:900 22px "YO Sign",var(--zh);margin:30px 0 -6px;letter-spacing:0;min-height:1.6em;color:var(--paper);text-shadow:0 2px 6px rgba(0,0,0,.35)}
 .dishname span{font:400 15px var(--en);opacity:.85;margin-left:8px}
@@ -155,7 +160,7 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
       <a class="btn line" href="https://whatsapp.com/channel/0029Vb8zqGP0gcfFZ7uxnY3h" target="_blank" rel="noopener"><span data-l="zh">追蹤 WhatsApp 頻道</span><span data-l="en">Follow on WhatsApp</span></a>
     </div>
     <p class="dishname" id="dishname" aria-live="polite"></p>
-    <div class="scene" aria-hidden="true"><div class="counter"></div><div class="shadow"></div><div class="plate" id="plate"></div></div>
+    <div class="scene" id="scene" aria-hidden="true"><div class="counter"></div><div class="shadow"></div><div class="plate" id="plate"></div><div class="steam"><i></i><i></i><i></i></div></div>
   </div>
 </header>
 <div class="key" aria-hidden="true"></div>
@@ -251,12 +256,12 @@ html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!i
   const h=document.documentElement,b=document.getElementById("lang"),Y=window.YO;
   let lang="zh";
   /* the one moment of motion: dishes take turns on the table under the sign */
-  const ids=["set_ham","bk_pinebutter","sw_hamegg","bk_eggtart","ad_bbq","sw_pistachio","bk_pineapple","ad_ham"].filter(id=>Y.byId[id]||id==="set_ham");
-  const SET={zh:"火腿通粉全日早餐",en:"Ham macaroni set"};
+  const ids=["drink_hotmilktea","set_ham","bk_pinebutter","sw_hamegg","bk_eggtart","ad_bbq","sw_pistachio","bk_pineapple","ad_ham"].filter(id=>Y.byId[id]||id==="set_ham"||id==="drink_hotmilktea");
+  const SET={zh:"火腿通粉全日早餐",en:"Ham macaroni set"},TEA={zh:"港式熱奶茶",en:"Hong Kong milk tea"},scene=document.getElementById("scene");
   const plate=document.getElementById("plate"),nameEl=document.getElementById("dishname");
   ids.forEach((id,k)=>{const im=new Image();im.src="/yauoicafe/assets/cut/"+id+".webp";im.alt="";im.decoding="async";if(!k)im.classList.add("on");plate.appendChild(im);});
   let i=0;
-  const label=()=>{const m=Y.byId[ids[i]]||SET;nameEl.innerHTML=(lang==="en"?"":m.zh)+'<span>'+m.en+'</span>';};
+  const label=()=>{const m=ids[i]==="drink_hotmilktea"?TEA:(Y.byId[ids[i]]||SET);scene.classList.toggle("tea",ids[i]==="drink_hotmilktea");nameEl.innerHTML=(lang==="en"?"":m.zh)+'<span>'+m.en+'</span>';};
   label();
   if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>{const im=plate.children;im[i].classList.remove("on");i=(i+1)%ids.length;im[i].classList.add("on");label();},3200);
   /* ---- open / closed: Fri–Sun 10:00–14:00 London time, staff can override for today ---- */
