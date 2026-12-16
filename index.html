@@ -93,7 +93,7 @@ html[lang="en-GB"] .svc small{display:none}
 .support .link{display:inline-block;margin-top:22px;font-weight:700;color:var(--gold);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px}
 
 @media(max-width:860px){.about-grid,.involve .in{grid-template-columns:1fr;gap:26px}}
-@media(max-width:620px){.stats,.svc,.events,.news{grid-template-columns:1fr}.hero{padding-top:44px}}
+@media(max-width:620px){.svc,.events,.news{grid-template-columns:1fr}.hero{padding-top:44px}}
 .ig{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:24px}
 .ig a{display:flex;flex-direction:column;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .ig a:hover{border-color:var(--magenta)}
@@ -129,6 +129,17 @@ html[lang="en-GB"] .svc small{display:none}
 .cafe figure{margin:0;justify-self:center;width:min(78vw,340px)}
 .cafe figure img{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35))}
 @media(min-width:760px){.cafe{grid-template-columns:1.1fr .9fr}}
+#volunteer{background:#0E0A0D;width:100vw;margin-inline:calc(50% - 50vw);padding:64px max(18px,calc(50vw - 560px));background-image:radial-gradient(60% 80% at 20% 30%,rgba(192,8,120,.22),transparent 70%),radial-gradient(40% 60% at 85% 70%,rgba(240,176,32,.12),transparent 70%)}
+#volunteer .involve{background:none;border:0;padding:0}
+#volunteer .eyebrow{color:#F0B020;text-shadow:0 0 8px rgba(240,176,32,.6)}
+#volunteer h2{color:#FFE3F2;font-size:clamp(2rem,6.5vw,3.2rem);text-shadow:0 0 4px #fff,0 0 12px #FF3EA5,0 0 22px #C00878}
+#volunteer p{color:#E9DDE4}
+#volunteer .btn-line{color:#FFF;border-color:rgba(255,255,255,.55)}
+#volunteer .btn-line:hover{border-color:#F0B020;color:#F0B020}
+#volunteer .btn-solid{box-shadow:0 0 18px rgba(192,8,120,.55)}
+#volunteer.lit h2{animation:flick 1.4s linear 1}
+@keyframes flick{0%,8%,12%,22%,30%{opacity:.15;text-shadow:none}10%,20%,26%,100%{opacity:1}}
+@media(max-width:620px){.stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:16px 10px;text-align:center}.stat b{font-size:1.6rem}.stat span{font-size:12px}}
 </style>
 </head>
 <body>
@@ -164,8 +175,8 @@ html[lang="en-GB"] .svc small{display:none}
 
   <section class="section">
     <div class="stats">
-      <div class="stat"><b>1,200+</b><span data-en="Community members">社群成員</span></div>
-      <div class="stat g"><b>100+</b><span data-en="Events held">舉辦活動</span></div>
+      <div class="stat"><b data-to="1200">1,200+</b><span data-en="Community members">社群成員</span></div>
+      <div class="stat g"><b data-to="100">100+</b><span data-en="Events held">舉辦活動</span></div>
       <div class="stat"><b>2022</b><span data-en="Year founded">成立年份</span></div>
     </div>
   </section>
@@ -207,6 +218,20 @@ html[lang="en-GB"] .svc small{display:none}
     </div>
   </section>
 
+  <section class="cafe" id="cafe" aria-labelledby="cafe-h">
+    <div>
+      <div class="eyebrow" data-en="Our community café">我們的社區冰室</div>
+      <h2 id="cafe-h" data-en="Yau Oi Cafe">友愛冰室</h2>
+      <p data-en="A Hong Kong-style café at the Angel Centre, run by our volunteers. Milk tea, macaroni breakfast, pineapple buns — and a place to sit down and chat.">位於 Angel Centre 的香港冰室，由我們的義工營運。奶茶、通粉早餐、菠蘿包，還有一個坐下來聊天的地方。</p>
+      <p class="when" data-en="Friday–Sunday, 10am–2pm">星期五至日 · 10am – 2pm</p>
+      <div class="btns">
+        <a class="gold" href="/yauoicafe/" data-en="Visit the café">睇冰室</a>
+        <a href="/yauoicafe/menu/" data-en="Menu">餐牌</a>
+      </div>
+    </div>
+    <figure><img src="/yauoicafe/assets/cut/drink_hotmilktea.webp" alt="港式熱奶茶 Hong Kong milk tea" width="509" height="475" loading="lazy"></figure>
+  </section>
+
   <section class="section" id="events">
     <div class="sec-head">
       <div class="eyebrow" data-en="Regular events">定期活動</div>
@@ -229,19 +254,6 @@ html[lang="en-GB"] .svc small{display:none}
   </section>
 
 
-  <section class="cafe" id="cafe" aria-labelledby="cafe-h">
-    <div>
-      <div class="eyebrow" data-en="Our community café">我們的社區冰室</div>
-      <h2 id="cafe-h" data-en="Yau Oi Cafe">友愛冰室</h2>
-      <p data-en="A Hong Kong-style café at the Angel Centre, run by our volunteers. Milk tea, macaroni breakfast, pineapple buns — and a place to sit down and chat.">位於 Angel Centre 的香港冰室，由我們的義工營運。奶茶、通粉早餐、菠蘿包，還有一個坐下來聊天的地方。</p>
-      <p class="when" data-en="Friday–Sunday, 10am–2pm">星期五至日 · 10am – 2pm</p>
-      <div class="btns">
-        <a class="gold" href="/yauoicafe/" data-en="Visit the café">睇冰室</a>
-        <a href="/yauoicafe/menu/" data-en="Menu">餐牌</a>
-      </div>
-    </div>
-    <figure><img src="/yauoicafe/assets/cut/drink_hotmilktea.webp" alt="港式熱奶茶 Hong Kong milk tea" width="600" height="600" loading="lazy"></figure>
-  </section>
 
   <section class="section" id="news" hidden>
     <div class="sec-head">
@@ -345,6 +357,19 @@ html[lang="en-GB"] .svc small{display:none}
     <div class="legal"><span>© 2026 Salford Hongkongers CIC</span><span data-en="Company No. 13877472">公司編號 13877472</span><span>Salford, Greater Manchester</span></div>
   </div>
 </footer>
+<script>
+{ /* stats count up and the volunteer sign lights up, once each, when scrolled into view */
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return; io.unobserve(e.target);
+    if(e.target.id==="volunteer"){e.target.classList.add("lit");return}
+    const el=e.target,to=+el.dataset.to,t0=performance.now(),D=1400;
+    const step=t=>{const k=Math.min(1,(t-t0)/D),v=Math.round(to*(1-(1-k)**3));el.textContent=v.toLocaleString("en-GB")+"+";if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }),{threshold:.4});
+  if(!still){document.querySelectorAll(".stat b[data-to]").forEach(b=>io.observe(b));const v=document.getElementById("volunteer");if(v)io.observe(v);}
+}
+</script>
 <script src="/assets/site.js" defer></script>
 <script>
 /* Latest Facebook posts, written to /data/fb-feed.json by the "Sync Facebook posts" GitHub Action.
