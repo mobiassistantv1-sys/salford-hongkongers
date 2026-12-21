@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T16:04:02.066Z",
+  "updated": "2026-12-21T20:10:44.099Z",
   "council": [
     {
       "title": "Work begins on 144 new affordable homes in Ordsall",
@@ -60,6 +60,27 @@
   ],
   "events": [
     {
+      "title": "Get to Know Elizabeth Gaskell: Elizabeth Gaskell and her Salford Connections",
+      "text": "For our final talk, we will be exploring Elizabeth Gaskells connections to Salford, examining how the city influenced her life, experiences and literary works.",
+      "link": "https://salfordcommunityleisure.co.uk/event/elizabeth-gaskell-salford-connections/",
+      "date": "2026-12-21T16:29:39Z",
+      "source": "Salford Community Leisure"
+    },
+    {
+      "title": "Get to Know Elizabeth Gaskell: Mary Barton’s Manchester",
+      "text": "This talk will dive deep into the inspiration behind Elizabeth Gaskell’s debut novel, Mary Barton: A Tale of Manchester.",
+      "link": "https://salfordcommunityleisure.co.uk/event/elizabeth-gaskell-mary-barton/",
+      "date": "2026-12-21T16:14:34Z",
+      "source": "Salford Community Leisure"
+    },
+    {
+      "title": "Get to Know Elizabeth Gaskell: ‘A Phoenix From the Ashes’",
+      "text": "Out first talk introduces you to Elizabeth Gaskell’s life and writing.",
+      "link": "https://salfordcommunityleisure.co.uk/event/elizabeth-gaskell-phoenix/",
+      "date": "2026-12-21T16:10:52Z",
+      "source": "Salford Community Leisure"
+    },
+    {
       "title": "Life Drawing Late: Proportions",
       "text": "Take part in our popular Life Drawing Late sessions! These monthly workshops are themed to challenge drawing skills and develop creativity in a welcoming atmosphere.",
       "link": "https://salfordmuseum.com/event/life-drawing-late-proportions/",
@@ -93,30 +114,30 @@
       "link": "https://ordsallhall.com/event/seedy-sunday/",
       "date": "2026-12-18T15:22:45Z",
       "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Fruit Tree Grafting Workshop",
-      "text": "Join our knowledgeable gardening team and learn how to take grafts from your fruit trees and grow new additions for your garden.",
-      "link": "https://ordsallhall.com/event/fruit-tree-grafting-workshop/",
-      "date": "2026-12-18T15:17:16Z",
-      "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Winter Pruning Workshop",
-      "text": "Learn how to prune orchard trees and rose bushes during the winter months and ensure healthy growth for years to come.",
-      "link": "https://ordsallhall.com/event/winter-pruning-workshop/",
-      "date": "2026-12-18T13:55:52Z",
-      "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Wassailing",
-      "text": "The great Twelfth Night tradition of wassailing is alive and well in our Orchard at Ordsall Hall!",
-      "link": "https://ordsallhall.com/event/wassailing/",
-      "date": "2026-12-18T13:41:05Z",
-      "source": "Salford Community Leisure"
     }
   ],
   "cvs": [
+    {
+      "title": "The GM Walking and Wheeling Fund report",
+      "text": "",
+      "link": "https://www.salfordcvs.co.uk/GMwalkingandwheelingfundreport",
+      "date": "2026-12-21T10:16:00.000Z",
+      "source": "Salford CVS"
+    },
+    {
+      "title": "Stop Loan Sharks - Christmas Top Tips",
+      "text": "",
+      "link": "https://www.salfordcvs.co.uk/loansharkstips",
+      "date": "2026-12-21T10:00:00.000Z",
+      "source": "Salford CVS"
+    },
+    {
+      "title": "Greater Manchester Residents' Survey",
+      "text": "",
+      "link": "https://www.salfordcvs.co.uk/residentssurvey",
+      "date": "2026-12-21T08:55:00.000Z",
+      "source": "Salford CVS"
+    },
     {
       "title": "Salford CVS and Volunteer Centre Salford have achieved the Volunteer Centre Quality Accreditation (VCQA)!",
       "text": "",
@@ -129,27 +150,6 @@
       "text": "",
       "link": "https://www.salfordcvs.co.uk/ChristmasClosure",
       "date": "2026-12-16T15:22:00.000Z",
-      "source": "Salford CVS"
-    },
-    {
-      "title": "Good News Story: Celebrating Career Progression at Langworthy Cornerstone",
-      "text": "",
-      "link": "https://www.salfordcvs.co.uk/WMconnector",
-      "date": "2026-12-14T11:02:00.000Z",
-      "source": "Salford CVS"
-    },
-    {
-      "title": "Our Pass 11–16 applications open 8th December",
-      "text": "",
-      "link": "https://www.salfordcvs.co.uk/our-pass-11-16",
-      "date": "2026-12-09T14:08:00.000Z",
-      "source": "Salford CVS"
-    },
-    {
-      "title": "Help shape more accessible bus travel in Greater Manchester",
-      "text": "",
-      "link": "https://www.salfordcvs.co.uk/GM-bus-accessible",
-      "date": "2026-12-08T16:45:00.000Z",
       "source": "Salford CVS"
     }
   ],
@@ -169,13 +169,5 @@
       "source": "GOV.UK"
     }
   ],
-  "warnings": [
-    {
-      "title": "Yellow warning of ice affecting North West England",
-      "text": "Yellow warning of ice affecting North West England: Cumbria valid from 0500 Mon 21 Dec to 1200 Mon 21 Dec",
-      "link": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-21&id=7b0ea33c-4092-4753-841f-943c73914089&referrer=rss",
-      "date": null,
-      "source": "Met Office"
-    }
-  ]
+  "warnings": []
 }
