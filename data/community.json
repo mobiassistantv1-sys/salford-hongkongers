@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-21T20:10:44.099Z",
+  "updated": "2026-12-22T17:56:18.392Z",
   "council": [
+    {
+      "title": "Salford at 100: Dirty Old Town transformed",
+      "text": "We’ve come a long way, and our story is still being written.",
+      "link": "https://news.salford.gov.uk/news/salford-at-100-dirty-old-town-transformed/",
+      "date": "2026-12-22T10:00:00.000Z",
+      "source": "Salford City Council"
+    },
+    {
+      "title": "ECF marks 20 years of regeneration in partnership with Salford City Council",
+      "text": "ECF and Salford City Council are marking 20 years of partnership that has helped transform Salford Central into a thriving neighbourhood of homes, businesses and public…",
+      "link": "https://news.salford.gov.uk/news/ecf-marks-20-years-of-regeneration-in-partnership-with-salford-city-council/",
+      "date": "2026-12-22T10:00:00.000Z",
+      "source": "Salford City Council"
+    },
     {
       "title": "Work begins on 144 new affordable homes in Ordsall",
       "text": "Work has officially started on 144 new affordable homes in Ordsall.",
@@ -42,23 +56,44 @@
       "link": "https://news.salford.gov.uk/news/university-of-salford-gets-the-keys-to-new-thrive-health-and-wellbeing-centre/",
       "date": "2026-12-15T10:30:00.000Z",
       "source": "Salford City Council"
-    },
-    {
-      "title": "60 tonnes of fly-tipping removed through Salford’s Love your area Days of Action",
-      "text": "Salford City Council’s 'Love your area' Days of Action are making a big difference in neighbourhoods across the city.",
-      "link": "https://news.salford.gov.uk/news/60-tonnes-of-fly-tipping-removed-through-salford-s-love-your-area-days-of-action/",
-      "date": "2026-12-14T10:00:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "New £21m third platform and lift open at Salford Crescent station",
-      "text": "Rail passengers will benefit from a multi-million-pound investment into Salford Crescent station this weekend.",
-      "link": "https://news.salford.gov.uk/news/new-21m-third-platform-and-lift-open-at-salford-crescent-station/",
-      "date": "2026-12-11T10:00:00.000Z",
-      "source": "Salford City Council"
     }
   ],
   "events": [
+    {
+      "title": "Image Makers: Photography, Collage & Bookmaking",
+      "text": "Join photographic artist Liz Lock for this drop-in workshop!",
+      "link": "https://salfordmuseum.com/event/image-makers/",
+      "date": "2026-12-22T17:36:16Z",
+      "source": "Salford Museum & Art Gallery"
+    },
+    {
+      "title": "Home Education session – Make your Mark",
+      "text": "Contribute to our giant artwork using the materials provided.",
+      "link": "https://salfordmuseum.com/event/home-education-mark/",
+      "date": "2026-12-22T17:27:37Z",
+      "source": "Salford Museum & Art Gallery"
+    },
+    {
+      "title": "Home Education session: Patterns and Printing",
+      "text": "Come and join one of our team members to create wonderful patterns by trying different relief printing techniques!",
+      "link": "https://salfordmuseum.com/event/home-education-printing/",
+      "date": "2026-12-22T17:20:03Z",
+      "source": "Salford Museum & Art Gallery"
+    },
+    {
+      "title": "Home Education session: A Landscape Full of Colour",
+      "text": "The aim of the workshop is to explore the use of colour in paintings by looking at landscapes in the museum’s collection.",
+      "link": "https://salfordmuseum.com/event/home-education-colour/",
+      "date": "2026-12-22T17:03:40Z",
+      "source": "Salford Museum & Art Gallery"
+    },
+    {
+      "title": "Thursday Culture Club",
+      "text": "Culture and creativity aren’t just for children or people working in the arts, we believe we should reserve time for them in all our calendars.",
+      "link": "https://salfordcommunityleisure.co.uk/event/thursday-culture-club-mar27/",
+      "date": "2026-12-22T16:20:10Z",
+      "source": "Salford Community Leisure"
+    },
     {
       "title": "Get to Know Elizabeth Gaskell: Elizabeth Gaskell and her Salford Connections",
       "text": "For our final talk, we will be exploring Elizabeth Gaskells connections to Salford, examining how the city influenced her life, experiences and literary works.",
@@ -79,44 +114,30 @@
       "link": "https://salfordcommunityleisure.co.uk/event/elizabeth-gaskell-phoenix/",
       "date": "2026-12-21T16:10:52Z",
       "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Life Drawing Late: Proportions",
-      "text": "Take part in our popular Life Drawing Late sessions! These monthly workshops are themed to challenge drawing skills and develop creativity in a welcoming atmosphere.",
-      "link": "https://salfordmuseum.com/event/life-drawing-late-proportions/",
-      "date": "2026-12-18T16:06:11Z",
-      "source": "Salford Museum & Art Gallery"
-    },
-    {
-      "title": "Craft Social: Mosaic Coasters",
-      "text": "This month we’re starting the year off with a much loved session – mosaic coasters.",
-      "link": "https://salfordmuseum.com/event/mosaic-coasters/",
-      "date": "2026-12-18T15:59:02Z",
-      "source": "Salford Museum & Art Gallery"
-    },
-    {
-      "title": "Home Education Session: Time Detectives",
-      "text": "Bookable session for home educated children. Students become curators for the session, sharpening their historical enquiry skills to examine a selection of real…",
-      "link": "https://salfordmuseum.com/event/home-education-time-detectives-mar27/",
-      "date": "2026-12-18T15:49:39Z",
-      "source": "Salford Museum & Art Gallery"
-    },
-    {
-      "title": "Home Education session: Meet the Street: The Victorians of Lark Hill Place",
-      "text": "We will bring the past to life for children and recreate the atmosphere of Victorian Salford.",
-      "link": "https://salfordmuseum.com/event/home-education-lark-hill-place/",
-      "date": "2026-12-18T15:43:32Z",
-      "source": "Salford Museum & Art Gallery"
-    },
-    {
-      "title": "Seedy Sunday",
-      "text": "Looking to refresh your garden? Whether you are an allotmenteer, are part of a greenspace organisation or simply a passionate home gardener, this free event is a great…",
-      "link": "https://ordsallhall.com/event/seedy-sunday/",
-      "date": "2026-12-18T15:22:45Z",
-      "source": "Salford Community Leisure"
     }
   ],
   "cvs": [
+    {
+      "title": "The GM Brief - Together we are Greater Manchester",
+      "text": "",
+      "link": "https://www.salfordcvs.co.uk/GMBrief",
+      "date": "2026-12-22T10:11:00.000Z",
+      "source": "Salford CVS"
+    },
+    {
+      "title": "More Than Food Winter Appeal",
+      "text": "",
+      "link": "https://www.salfordcvs.co.uk/morethanfood",
+      "date": "2026-12-22T10:02:00.000Z",
+      "source": "Salford CVS"
+    },
+    {
+      "title": "Salford 100: Celebrating our communities, creating a lasting legacy - 100 ways to connect!",
+      "text": "",
+      "link": "https://www.salfordcvs.co.uk/100Padlet",
+      "date": "2026-12-22T09:45:00.000Z",
+      "source": "Salford CVS"
+    },
     {
       "title": "The GM Walking and Wheeling Fund report",
       "text": "",
@@ -129,27 +150,6 @@
       "text": "",
       "link": "https://www.salfordcvs.co.uk/loansharkstips",
       "date": "2026-12-21T10:00:00.000Z",
-      "source": "Salford CVS"
-    },
-    {
-      "title": "Greater Manchester Residents' Survey",
-      "text": "",
-      "link": "https://www.salfordcvs.co.uk/residentssurvey",
-      "date": "2026-12-21T08:55:00.000Z",
-      "source": "Salford CVS"
-    },
-    {
-      "title": "Salford CVS and Volunteer Centre Salford have achieved the Volunteer Centre Quality Accreditation (VCQA)!",
-      "text": "",
-      "link": "https://www.salfordcvs.co.uk/vcqaaccreditation",
-      "date": "2026-12-18T13:21:00.000Z",
-      "source": "Salford CVS"
-    },
-    {
-      "title": "Salford CVS Christmas and New Year closure",
-      "text": "",
-      "link": "https://www.salfordcvs.co.uk/ChristmasClosure",
-      "date": "2026-12-16T15:22:00.000Z",
       "source": "Salford CVS"
     }
   ],
