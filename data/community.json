@@ -1,6 +1,13 @@
 {
-  "updated": "2026-12-22T17:56:18.392Z",
+  "updated": "2026-12-23T17:51:47.727Z",
   "council": [
+    {
+      "title": "Salford City Council teams bring festive joy to deserving youngsters",
+      "text": "Our Digital and Customer Service teams have been bringing some Christmas joy by donating 35 laptops to children in the city.",
+      "link": "https://news.salford.gov.uk/news/salford-city-council-teams-bring-festive-joy-to-deserving-youngsters/",
+      "date": "2026-12-23T14:00:00.000Z",
+      "source": "Salford City Council"
+    },
     {
       "title": "Salford at 100: Dirty Old Town transformed",
       "text": "We’ve come a long way, and our story is still being written.",
@@ -49,71 +56,64 @@
       "link": "https://news.salford.gov.uk/news/response-to-the-conclusion-of-the-pearson-family-inquest/",
       "date": "2026-12-15T16:30:00.000Z",
       "source": "Salford City Council"
-    },
-    {
-      "title": "University of Salford gets the keys to new Thrive Health and Wellbeing Centre",
-      "text": "University of Salford gets the keys to new Thrive Health and Wellbeing Centre",
-      "link": "https://news.salford.gov.uk/news/university-of-salford-gets-the-keys-to-new-thrive-health-and-wellbeing-centre/",
-      "date": "2026-12-15T10:30:00.000Z",
-      "source": "Salford City Council"
     }
   ],
   "events": [
     {
+      "title": "1-2-1 Cold Water Coaching",
+      "text": "Want personalised guidance for cold water swimming? Our 1-2-1 sessions give you focused coaching tailored to your needs.",
+      "link": "https://salfordwatersports.com/event/1-2-1-cold-water-coaching/",
+      "date": "2026-12-23T12:07:39Z",
+      "source": "Salford Community Leisure"
+    },
+    {
+      "title": "Intro To Cold Water Swimming",
+      "text": "Dive into Cold Water Swimming with this great intro session!",
+      "link": "https://salfordwatersports.com/event/intro-to-cold-water-swimming/",
+      "date": "2026-12-23T12:03:37Z",
+      "source": "Salford Community Leisure"
+    },
+    {
+      "title": "Get on the Water",
+      "text": "Try kayaking, canoeing and paddleboarding, with time to explore and coaching from our team.",
+      "link": "https://salfordwatersports.com/event/get-on-the-water-24/",
+      "date": "2026-12-23T11:56:25Z",
+      "source": "Salford Community Leisure"
+    },
+    {
       "title": "Image Makers: Photography, Collage & Bookmaking",
       "text": "Join photographic artist Liz Lock for this drop-in workshop!",
       "link": "https://salfordmuseum.com/event/image-makers/",
-      "date": "2026-12-22T17:36:16Z",
+      "date": "2026-12-22T17:36:14Z",
       "source": "Salford Museum & Art Gallery"
     },
     {
       "title": "Home Education session – Make your Mark",
       "text": "Contribute to our giant artwork using the materials provided.",
       "link": "https://salfordmuseum.com/event/home-education-mark/",
-      "date": "2026-12-22T17:27:37Z",
+      "date": "2026-12-22T17:27:36Z",
       "source": "Salford Museum & Art Gallery"
     },
     {
       "title": "Home Education session: Patterns and Printing",
       "text": "Come and join one of our team members to create wonderful patterns by trying different relief printing techniques!",
       "link": "https://salfordmuseum.com/event/home-education-printing/",
-      "date": "2026-12-22T17:20:03Z",
+      "date": "2026-12-22T17:20:01Z",
       "source": "Salford Museum & Art Gallery"
     },
     {
       "title": "Home Education session: A Landscape Full of Colour",
       "text": "The aim of the workshop is to explore the use of colour in paintings by looking at landscapes in the museum’s collection.",
       "link": "https://salfordmuseum.com/event/home-education-colour/",
-      "date": "2026-12-22T17:03:40Z",
+      "date": "2026-12-22T17:03:37Z",
       "source": "Salford Museum & Art Gallery"
     },
     {
-      "title": "Thursday Culture Club",
-      "text": "Culture and creativity aren’t just for children or people working in the arts, we believe we should reserve time for them in all our calendars.",
-      "link": "https://salfordcommunityleisure.co.uk/event/thursday-culture-club-mar27/",
-      "date": "2026-12-22T16:20:10Z",
-      "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Get to Know Elizabeth Gaskell: Elizabeth Gaskell and her Salford Connections",
-      "text": "For our final talk, we will be exploring Elizabeth Gaskells connections to Salford, examining how the city influenced her life, experiences and literary works.",
-      "link": "https://salfordcommunityleisure.co.uk/event/elizabeth-gaskell-salford-connections/",
-      "date": "2026-12-21T16:29:39Z",
-      "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Get to Know Elizabeth Gaskell: Mary Barton’s Manchester",
-      "text": "This talk will dive deep into the inspiration behind Elizabeth Gaskell’s debut novel, Mary Barton: A Tale of Manchester.",
-      "link": "https://salfordcommunityleisure.co.uk/event/elizabeth-gaskell-mary-barton/",
-      "date": "2026-12-21T16:14:34Z",
-      "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Get to Know Elizabeth Gaskell: ‘A Phoenix From the Ashes’",
-      "text": "Out first talk introduces you to Elizabeth Gaskell’s life and writing.",
-      "link": "https://salfordcommunityleisure.co.uk/event/elizabeth-gaskell-phoenix/",
-      "date": "2026-12-21T16:10:52Z",
-      "source": "Salford Community Leisure"
+      "title": "Life Drawing Late: Proportions",
+      "text": "Take part in our popular Life Drawing Late sessions! These monthly workshops are themed to challenge drawing skills and develop creativity in a welcoming atmosphere.",
+      "link": "https://salfordmuseum.com/event/life-drawing-late-proportions/",
+      "date": "2026-12-18T16:06:09Z",
+      "source": "Salford Museum & Art Gallery"
     }
   ],
   "cvs": [
