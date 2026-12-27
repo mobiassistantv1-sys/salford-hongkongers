@@ -1,12 +1,11 @@
 // Salford Hongkongers — Volunteer Apps Script
 // Sheet ID: 1FtfXxl8qktmF-FNUy_ItOVED0nwBM5DdohrwHXimtkM
 // Deploy: Web App | Execute as: Me | Access: Anyone
-// Handles: volunteer register, check-in/out, event registration, enquiry/feedback
+// Handles: volunteer register, event registration, enquiry/feedback
+// Check-in moved to /volunteer/ (Firebase). Never return names or phone numbers from this public endpoint.
 
 const SS_ID   = '1FtfXxl8qktmF-FNUy_ItOVED0nwBM5DdohrwHXimtkM';
 const VOL     = '義工資料'; // cols: 編號 | 名字 | FirstName | Surname | Nickname | WhatsApp
-const LOG     = '2026';    // cols: Month|Date|Day|Time|Hours|Activities|參與|Category|Manpower|Names
-const HRS     = '時數';    // cols: Name | Attendance | Total Hours
 const EVT     = '活動登記'; // cols: 時間戳記|姓名|電郵|電話類型|電話|居住地點|活動|備註
 const ENQ     = '查詢意見'; // cols: 時間戳記|姓名|電郵|電話|類別|主題|訊息
 const NOTIFY  = 'hkerssalford@gmail.com';
@@ -18,8 +17,6 @@ function out(d) {
 function doGet(e) {
   try {
     const a = e.parameter.action || '';
-    if (a === 'getVolunteers') return out(getVolunteers());
-    if (a === 'verify')        return out(verify(e.parameter.name, e.parameter.phone));
     if (a === 'ping')          return out({ ok: true });
     return out({ error: 'unknown action' });
   } catch(err) { return out({ error: err.toString() }); }
@@ -36,8 +33,6 @@ function doPost(e) {
     }
     if (!p || !p.action) return out({ error: 'missing action' });
     if (p.action === 'register')       return out(register(p));
-    if (p.action === 'punchIn')        return out(punchIn(p));
-    if (p.action === 'punchOut')       return out(punchOut(p));
     if (p.action === 'eventRegister')  return out(eventRegister(p));
     if (p.action === 'enquiry')        return out(handleEnquiry(p));
     return out({ error: 'unknown action' });
@@ -71,88 +66,6 @@ function register(p) {
   } catch(e) {}
 
   return { success: true, id: nextId, message: '登記成功！歡迎加入 Salford Hongkongers！' };
-}
-
-// ── Volunteer list (for autocomplete) ─────────────────────
-function getVolunteers() {
-  const rows = SpreadsheetApp.openById(SS_ID).getSheetByName(VOL).getDataRange().getValues();
-  return { volunteers: rows.slice(1).map(r => ({ name: r[1], whatsapp: r[5] })).filter(v => v.name) };
-}
-
-// ── Verify name + last 4 digits ───────────────────────────
-function verify(name, phone) {
-  name  = (name  || '').trim();
-  phone = (phone || '').trim();
-  if (!name || !phone) return { verified: false, message: '請輸入姓名及電話尾4位' };
-
-  const rows = SpreadsheetApp.openById(SS_ID).getSheetByName(VOL).getDataRange().getValues();
-  const match = rows.slice(1).find(r => r[1] === name && r[5].toString().replace(/\s/g,'').slice(-4) === phone);
-  return match
-    ? { verified: true,  name: name, message: '核對成功' }
-    : { verified: false, message: '姓名或電話尾4位不符' };
-}
-
-// ── Punch In ──────────────────────────────────────────────
-function punchIn(p) {
-  const name = (p.name || '').trim();
-  if (!name) return { success: false, error: '請輸入姓名' };
-
-  const now   = new Date();
-  const sheet = SpreadsheetApp.openById(SS_ID).getSheetByName(LOG);
-  const rows  = sheet.getDataRange().getValues();
-  const m     = now.getMonth() + 1, d = now.getDate();
-  const hhmm  = pad(now.getHours()) + pad(now.getMinutes());
-
-  // Already punched in today?
-  const exists = rows.slice(1).find(r => +r[0]===m && +r[1]===d && r[9]===name && !String(r[3]).includes('-'));
-  if (exists) return { success: false, alreadyIn: true, message: '你今日已打咗入，請先打出' };
-
-  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  sheet.appendRow([m, d, days[now.getDay()], hhmm, '', '打卡 — '+name, '', '義工打卡', 1, name]);
-  return { success: true, punchInTime: hhmm, message: name+' 打卡入成功！' };
-}
-
-// ── Punch Out ─────────────────────────────────────────────
-function punchOut(p) {
-  const name = (p.name || '').trim();
-  if (!name) return { success: false, error: '請輸入姓名' };
-
-  const now   = new Date();
-  const sheet = SpreadsheetApp.openById(SS_ID).getSheetByName(LOG);
-  const rows  = sheet.getDataRange().getValues();
-  const m     = now.getMonth() + 1, d = now.getDate();
-  const hhmm  = pad(now.getHours()) + pad(now.getMinutes());
-
-  // Find open punch-in row
-  let ri = -1;
-  for (let i = rows.length - 1; i >= 1; i--) {
-    const r = rows[i];
-    if (+r[0]===m && +r[1]===d && r[9]===name && !String(r[3]).includes('-')) { ri = i; break; }
-  }
-  if (ri < 0) return { success: false, message: '找不到今日打卡入記錄，請先打卡入' };
-
-  const inTime = String(rows[ri][3]);
-  const hours  = Math.round(((+hhmm.slice(0,2)*60 + +hhmm.slice(2)) - (+inTime.slice(0,2)*60 + +inTime.slice(2))) / 60 * 10) / 10;
-  sheet.getRange(ri+1, 4).setValue(inTime+'-'+hhmm);
-  sheet.getRange(ri+1, 5).setValue(hours);
-  addHours(name, hours);
-
-  return { success: true, punchInTime: inTime, punchOutTime: hhmm, hours, message: name+' 打卡出！今日 '+hours+' 小時' };
-}
-
-// ── Update 時數 Sheet ──────────────────────────────────────
-function addHours(name, h) {
-  const sheet = SpreadsheetApp.openById(SS_ID).getSheetByName(HRS);
-  if (!sheet) return;
-  const rows = sheet.getDataRange().getValues();
-  for (let i = 1; i < rows.length; i++) {
-    if (rows[i][0] === name) {
-      sheet.getRange(i+1,2).setValue((+rows[i][1]||0)+1);
-      sheet.getRange(i+1,3).setValue(Math.round(((+rows[i][2]||0)+h)*10)/10);
-      return;
-    }
-  }
-  sheet.appendRow([name, 1, h]);
 }
 
 // ── Event Registration ────────────────────────────────────
@@ -260,4 +173,3 @@ function formatHeader(sheet) {
   h.setFontWeight('bold');
 }
 
-function pad(n) { return n < 10 ? '0'+n : ''+n; }
