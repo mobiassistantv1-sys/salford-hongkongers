@@ -35,9 +35,24 @@
     setdrink: { id:"setdrink", zh:"跟餐飲品", en:"Set drink", min:1, max:1, station:"bar", choices: DR.map(d=>({id:"hot_"+d[0],zh:"熱"+d[1],en:"Hot "+d[2],p:0,al:DRAL[d[0]]})).concat(DR.map(d=>({id:"iced_"+d[0],zh:"凍"+d[1],en:"Iced "+d[2],p:50,sq:d[3],al:DRAL[d[0]]}))) },
     taste: { id:"taste", zh:"口味", en:"Preferences", min:0, max:3, station:"bar", choices: TASTE.map(t=>({id:t[0],zh:t[1],en:t[2],p:0,show:t[3]||undefined,al:t[4]})) },
     toastsw: { id:"toastsw", zh:"烘底", en:"Bread", min:1, max:1, station:"kitchen", choices:[{id:"plain",zh:"不烘底",en:"Plain",p:0},{id:"toasted",zh:"烘底",en:"Toasted",p:50,variant:true}] },
+    /* 自選三文治 Build-your-own (builder page /yauoicafe/demo/sandwich/). Prices set by Manson 2026-12-28:
+       white 50p (toasted = 多士 +50p via toastsw), pineapple bun £2, egg £4 (−£1 with a meat, see adj), corned beef egg £4,
+       ham / luncheon £1, satay / char siu £2. Allergens copied from the existing verified sandwich / set records. */
+    bldegg: { id:"bldegg", zh:"蛋", en:"Egg", min:0, max:1, station:"kitchen", choices:[
+      {id:"egg",zh:"炒蛋",en:"Scrambled egg",p:400,al:["E","M"]},
+      {id:"cbegg",zh:"咸牛肉炒蛋",en:"Corned beef scrambled egg",p:400,al:["E","M","Su"]}] },
+    bldmeat: { id:"bldmeat", zh:"餸", en:"Filling", min:0, max:1, station:"kitchen", choices:[
+      {id:"ham",zh:"火腿",en:"Ham",p:100,al:["Su"]},
+      {id:"lunch",zh:"午餐肉",en:"Luncheon meat",p:100,al:["So"]},
+      {id:"satay",zh:"沙嗲牛肉",en:"Satay beef",p:200,al:["P","So","Se","Cr"]},
+      {id:"bbq",zh:"叉燒",en:"Char siu",p:200,al:["G","So"]}] },
     hot: { id:"drink", zh:"揀飲品", en:"Choose a drink", min:1, max:1, station:"bar", choices: DR.map(d=>({id:"hot_"+d[0],zh:"熱"+d[1],en:"Hot "+d[2],p:0,al:DRAL[d[0]]})) },
     iced: { id:"drink", zh:"揀飲品", en:"Choose a drink", min:1, max:1, station:"bar", choices: DR.map(d=>({id:"iced_"+d[0],zh:"凍"+d[1],en:"Iced "+d[2],p:0,al:DRAL[d[0]]})) }
   };
+  /* 炒蛋 £4, but £3 when it comes with a meat (Manson 2026-12-28). Shown as its own line so the bill adds up. */
+  function eggWithMeat(sel) {
+    return (sel.bldegg || [])[0] === "egg" && (sel.bldmeat || []).length ? { p:-100, zh:"炒蛋配餸 −£1", en:"Egg with filling −£1" } : null;
+  }
   const CATS = [{id:"allday",zh:"全日早餐",en:"All Day Set"},{id:"bakery",zh:"麵包類",en:"Bakery"},{id:"sandwich",zh:"三文治",en:"Sandwiches & Toast"},{id:"drinks",zh:"飲品",en:"Drinks"}];
   const SETG = ["noodle","sides","extraside","toast","setdrink","taste"];
   const SETD = { zh:"麵 + 2 款跟配 + 飲品（加配跟配每份 +£1）", en:"Noodles + 2 sides + drink (extra sides +£1 each)" };
@@ -69,6 +84,10 @@
     {id:"sw_luncheon",img:1,al:["E","M","G","So"],cat:"sandwich",zh:"午餐肉雞蛋三文治",en:"Luncheon Meat & Egg Sandwich",p:450,g:["toastsw"],sq:"BPIFBIISM4X6TI7QRYDRROYD",sqT:"JZST2O6NDJK6VRZGAXEWCPML"},
     {id:"sw_corned",img:1,al:["E","M","Su","G"],cat:"sandwich",zh:"咸牛肉雞蛋三文治",en:"Corned Beef & Egg Sandwich",p:450,g:["toastsw"],sq:"ROCEK7LLXTBK3DK73KXNPZ33",sqT:"V6KF5Y5ODAYQQVUBJNHMGNWN"},
     {id:"sw_satay",img:1,al:["E","M","P","So","Se","Cr","G"],cat:"sandwich",zh:"沙嗲牛肉雞蛋三文治",en:"Satay Beef & Egg Sandwich",p:500,g:["toastsw"],sq:"SGNWPXOPJ2CIOVF4T6XQ6GK3",sqT:"6ICMR7DI25MNBGMIAVG7UGXD"},
+    /* build:1 = the one card customers see (opens the builder); build:2 = pineapple-bun version, chosen inside the builder.
+       need = at least one of these groups must be picked (no bread-only orders). */
+    {id:"sw_build",build:1,img:1,al:["G"],cat:"sandwich",zh:"自選三文治",en:"Build Your Own Sandwich",p:50,g:["toastsw","bldegg","bldmeat"],need:["bldegg","bldmeat"],adj:eggWithMeat},
+    {id:"sw_buildpine",build:2,al:["G","E","M"],cat:"sandwich",zh:"自選菠蘿包",en:"Build Your Own Pineapple Bun",p:200,g:["bldegg","bldmeat"],need:["bldegg","bldmeat"],adj:eggWithMeat,stock:"pineapple"},
     {id:"sw_french",img:1,st:"bar",al:["E","M","P","G"],cat:"sandwich",zh:"西多士",en:"French Toast",p:400,g:[],sq:"SHTBGLKBOES3R37D2X2WTGPL"},
     /* 開心果醬西多士: allergens confirmed by Manson 2026-11-09 (開心果、果仁、花生、穀物、朱古力、煉奶、牛油; egg in batter; chocolate sauce has soya). Not on Square yet: price from p. */
     {id:"sw_pistachio",img:1,st:"bar",al:["P","N","E","M","G","So"],cat:"sandwich",zh:"開心果醬西多士",en:"Pistachio French Toast",p:500,g:[]},
@@ -107,6 +126,8 @@
     (it.g || []).forEach(k => { const g = G[k]; const n = {}; (sel[g.id] || []).forEach(cid => { n[cid] = (n[cid] || 0) + 1; });
       Object.keys(n).forEach(cid => { const c = g.choices.find(x => x.id === cid); if (c) { const cp = choicePrice(g.id, c, P) * n[cid]; unit += cp;
         desc.push({g:g.id, st:g.station, zh:c.zh + (n[cid] > 1 ? " ×" + n[cid] : ""), en:c.en + (n[cid] > 1 ? " ×" + n[cid] : ""), p:cp}); } }); });
+    const a = it.adj && it.adj(sel);   /* price adjustment (floor/bill only, never on the kitchen slip) */
+    if (a) { unit += a.p; desc.push({g:"adj", st:"floor", zh:a.zh, en:a.en, p:a.p}); }
     return { itemId, qty, sel, unit, desc };
   }
   /* how many slots a selection uses: a choice with w:2 (scrambled egg) fills both sides */
@@ -120,6 +141,8 @@
       if (selCount(g, v) < g.min) return null; if (v.length) out[g.id] = v; }
     return out;
   }
+  /* build items: true when none of the `need` groups has a pick (a bread-only sandwich) */
+  function missingNeed(it, sel) { return !!(it && it.need && !it.need.some(gid => ((sel || {})[gid] || []).length)); }
   function sortAl(list) { const u = []; list.forEach(a => { if (AL[a] && u.indexOf(a) < 0) u.push(a); }); return u.sort((a, b) => AL_ORDER.indexOf(a) - AL_ORDER.indexOf(b)); }
   /* allergens for an item + the options actually chosen */
   function lineAllergens(itemId, sel) {
@@ -153,5 +176,5 @@
   function dayKey(d) {                   /* London calendar day, e.g. 2026-10-30 */
     return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year:"numeric", month:"2-digit", day:"2-digit" }).format(d || new Date());
   }
-  window.YO = { FIREBASE, DR, TASTE, G, CATS, MENU, STOCK, TABLES, byId, isIced, itemPrice, choicePrice, itemName, mkLine, cleanSel, selCount, dayKey, AL, sortAl, lineAllergens, optionsAddAllergens, alName, applySpecial, hiddenItem, SP_SLOTS, spSuf };
+  window.YO = { FIREBASE, DR, TASTE, G, CATS, MENU, STOCK, TABLES, byId, isIced, itemPrice, choicePrice, itemName, mkLine, cleanSel, selCount, dayKey, AL, sortAl, lineAllergens, optionsAddAllergens, alName, applySpecial, hiddenItem, SP_SLOTS, spSuf, missingNeed };
 })();

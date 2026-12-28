@@ -1,6 +1,48 @@
 {
-  "updated": "2026-12-16T20:14:26.371Z",
+  "updated": "2026-12-28T21:26:57.338Z",
   "council": [
+    {
+      "title": "Salford City Council teams bring festive joy to deserving youngsters",
+      "text": "Our Digital and Customer Service teams have been bringing some Christmas joy by donating 35 laptops to children in the city.",
+      "link": "https://news.salford.gov.uk/news/salford-city-council-teams-bring-festive-joy-to-deserving-youngsters/",
+      "date": "2026-12-23T14:00:00.000Z",
+      "source": "Salford City Council"
+    },
+    {
+      "title": "Salford at 100: Dirty Old Town transformed",
+      "text": "We’ve come a long way, and our story is still being written.",
+      "link": "https://news.salford.gov.uk/news/salford-at-100-dirty-old-town-transformed/",
+      "date": "2026-12-22T10:00:00.000Z",
+      "source": "Salford City Council"
+    },
+    {
+      "title": "ECF marks 20 years of regeneration in partnership with Salford City Council",
+      "text": "ECF and Salford City Council are marking 20 years of partnership that has helped transform Salford Central into a thriving neighbourhood of homes, businesses and public…",
+      "link": "https://news.salford.gov.uk/news/ecf-marks-20-years-of-regeneration-in-partnership-with-salford-city-council/",
+      "date": "2026-12-22T10:00:00.000Z",
+      "source": "Salford City Council"
+    },
+    {
+      "title": "Work begins on 144 new affordable homes in Ordsall",
+      "text": "Work has officially started on 144 new affordable homes in Ordsall.",
+      "link": "https://news.salford.gov.uk/news/work-begins-on-144-new-affordable-homes-in-ordsall/",
+      "date": "2026-12-18T10:00:00.000Z",
+      "source": "Salford City Council"
+    },
+    {
+      "title": "The man who helped make Salford a city honoured 100 years on",
+      "text": "Work has officially started on 144 new affordable homes in Ordsall.",
+      "link": "https://news.salford.gov.uk/news/the-man-who-helped-make-salford-a-city-honoured-100-years-on/",
+      "date": "2026-12-18T10:00:00.000Z",
+      "source": "Salford City Council"
+    },
+    {
+      "title": "Salford schools back award helping pupils start secondary school well",
+      "text": "Moving On Well Award helps secondary schools across Salford help children feel more confident, prepared to move from primary to secondary school.",
+      "link": "https://news.salford.gov.uk/news/salford-schools-back-award-helping-pupils-start-secondary-school-well/",
+      "date": "2026-12-18T08:15:00.000Z",
+      "source": "Salford City Council"
+    },
     {
       "title": "Spinningfields footbridge reopens, reconnecting Manchester & Salford",
       "text": "After more than two years of closure the return of the footbridge reflects the growing importance of the River Irwell in connecting neighbourhoods and shaping the future…",
@@ -14,128 +56,100 @@
       "link": "https://news.salford.gov.uk/news/response-to-the-conclusion-of-the-pearson-family-inquest/",
       "date": "2026-12-15T16:30:00.000Z",
       "source": "Salford City Council"
-    },
-    {
-      "title": "University of Salford gets the keys to new Thrive Health and Wellbeing Centre",
-      "text": "University of Salford gets the keys to new Thrive Health and Wellbeing Centre",
-      "link": "https://news.salford.gov.uk/news/university-of-salford-gets-the-keys-to-new-thrive-health-and-wellbeing-centre/",
-      "date": "2026-12-15T10:30:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "60 tonnes of fly-tipping removed through Salford’s Love your area Days of Action",
-      "text": "Salford City Council’s 'Love your area' Days of Action are making a big difference in neighbourhoods across the city.",
-      "link": "https://news.salford.gov.uk/news/60-tonnes-of-fly-tipping-removed-through-salford-s-love-your-area-days-of-action/",
-      "date": "2026-12-14T10:00:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "New £21m third platform and lift open at Salford Crescent station",
-      "text": "Rail passengers will benefit from a multi-million-pound investment into Salford Crescent station this weekend.",
-      "link": "https://news.salford.gov.uk/news/new-21m-third-platform-and-lift-open-at-salford-crescent-station/",
-      "date": "2026-12-11T10:00:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "Yellow box junction enforcement begins in Salford",
-      "text": "Drivers who stop illegally in some yellow box junctions in Salford will begin to receive warning letters as the council looks to keep the city’s traffic moving.",
-      "link": "https://news.salford.gov.uk/news/yellow-box-junction-enforcement-begins-in-salford/",
-      "date": "2026-12-10T10:00:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "New Centenary mural map reveals eight colourful reasons to explore Salford",
-      "text": "Centenary mural map launched to discover eight striking works of public art across Salford.",
-      "link": "https://news.salford.gov.uk/news/new-centenary-mural-map-reveals-eight-colourful-reasons-to-explore-salford/",
-      "date": "2026-12-09T11:00:00.000Z",
-      "source": "Salford City Council"
-    },
-    {
-      "title": "Free bus travel for young people as Our Pass 11-16 applications open",
-      "text": "Applications for the Mayor of Greater Manchester’s new Our Pass 11-16 open today (8 December).",
-      "link": "https://news.salford.gov.uk/news/free-bus-travel-for-young-people-as-our-pass-11-16-applications-open/",
-      "date": "2026-12-08T11:00:00.000Z",
-      "source": "Salford City Council"
     }
   ],
   "events": [
     {
-      "title": "National Pool Lifeguard (NPLQ) Course",
-      "text": "Learn the skills and theoretical knowledge to be a lifeguard working in today’s exciting, yet demanding leisure industry.",
-      "link": "https://salfordcommunityleisure.co.uk/event/nplq-feb27/",
-      "date": "2026-12-15T15:40:12Z",
+      "title": "1-2-1 Cold Water Coaching",
+      "text": "Want personalised guidance for cold water swimming? Our 1-2-1 sessions give you focused coaching tailored to your needs.",
+      "link": "https://salfordwatersports.com/event/1-2-1-cold-water-coaching/",
+      "date": "2026-12-23T12:07:39Z",
       "source": "Salford Community Leisure"
     },
     {
-      "title": "RHS Garden Bridgewater x Salford Museum and Art Gallery Tour with Yan Wang Preston and OFFSHOOT",
-      "text": "Spend the afternoon with artist Yan Wang Preston, and visit her exhibitions at both RHS Garden Bridgewater and Salford Museum & Art Gallery during this exclusive…",
-      "link": "https://salfordmuseum.com/event/rhs-bridgewater-salford-museum-tour/",
-      "date": "2026-12-15T12:44:46Z",
+      "title": "Intro To Cold Water Swimming",
+      "text": "Dive into Cold Water Swimming with this great intro session!",
+      "link": "https://salfordwatersports.com/event/intro-to-cold-water-swimming/",
+      "date": "2026-12-23T12:03:37Z",
+      "source": "Salford Community Leisure"
+    },
+    {
+      "title": "Get on the Water",
+      "text": "Try kayaking, canoeing and paddleboarding, with time to explore and coaching from our team.",
+      "link": "https://salfordwatersports.com/event/get-on-the-water-24/",
+      "date": "2026-12-23T11:56:25Z",
+      "source": "Salford Community Leisure"
+    },
+    {
+      "title": "Image Makers: Photography, Collage & Bookmaking",
+      "text": "Join photographic artist Liz Lock for this drop-in workshop!",
+      "link": "https://salfordmuseum.com/event/image-makers/",
+      "date": "2026-12-22T17:36:14Z",
       "source": "Salford Museum & Art Gallery"
     },
     {
-      "title": "Social Storynook Session (Little Hulton)",
-      "text": "Discover a world of stories through play! The Storynook is packed with fun, interactive resources to spark little imaginations and help families bring stories to life…",
-      "link": "https://salfordcommunityleisure.co.uk/event/social-storynook-session-little-hulton-13/",
-      "date": "2026-12-14T16:44:32Z",
-      "source": "Salford Community Leisure"
-    },
-    {
-      "title": "Private Storynook session (Little Hulton)",
-      "text": "Discover a world of stories through play! The Storynook is packed with fun, interactive resources to spark little imaginations and help families bring stories to life…",
-      "link": "https://salfordcommunityleisure.co.uk/event/private-storynook-session-little-hulton-17/",
-      "date": "2026-12-14T16:42:59Z",
-      "source": "Salford Community Leisure"
-    },
-    {
-      "title": "The Patron, The Gallerist & The Artist",
-      "text": "In the next exhibition of our Exploring the Collection series, we present the stories of three influential women in the early 20th century northern art scene.",
-      "link": "https://salfordmuseum.com/event/the-patron-the-gallerist-the-artist/",
-      "date": "2026-11-23T15:58:49Z",
+      "title": "Home Education session – Make your Mark",
+      "text": "Contribute to our giant artwork using the materials provided.",
+      "link": "https://salfordmuseum.com/event/home-education-mark/",
+      "date": "2026-12-22T17:27:36Z",
       "source": "Salford Museum & Art Gallery"
     },
     {
-      "title": "Gallery Babies",
-      "text": "Come along to our gentle sensory sessions for pre-walking babies and their carers.",
-      "link": "https://salfordmuseum.com/event/gallery-babies-14/",
-      "date": "2026-11-23T12:22:06Z",
+      "title": "Home Education session: Patterns and Printing",
+      "text": "Come and join one of our team members to create wonderful patterns by trying different relief printing techniques!",
+      "link": "https://salfordmuseum.com/event/home-education-printing/",
+      "date": "2026-12-22T17:20:01Z",
+      "source": "Salford Museum & Art Gallery"
+    },
+    {
+      "title": "Home Education session: A Landscape Full of Colour",
+      "text": "The aim of the workshop is to explore the use of colour in paintings by looking at landscapes in the museum’s collection.",
+      "link": "https://salfordmuseum.com/event/home-education-colour/",
+      "date": "2026-12-22T17:03:37Z",
+      "source": "Salford Museum & Art Gallery"
+    },
+    {
+      "title": "Life Drawing Late: Proportions",
+      "text": "Take part in our popular Life Drawing Late sessions! These monthly workshops are themed to challenge drawing skills and develop creativity in a welcoming atmosphere.",
+      "link": "https://salfordmuseum.com/event/life-drawing-late-proportions/",
+      "date": "2026-12-18T16:06:09Z",
       "source": "Salford Museum & Art Gallery"
     }
   ],
   "cvs": [
     {
-      "title": "Salford CVS Christmas and New Year closure",
+      "title": "The GM Brief - Together we are Greater Manchester",
       "text": "",
-      "link": "https://www.salfordcvs.co.uk/ChristmasClosure",
-      "date": "2026-12-16T15:22:00.000Z",
+      "link": "https://www.salfordcvs.co.uk/GMBrief",
+      "date": "2026-12-22T10:11:00.000Z",
       "source": "Salford CVS"
     },
     {
-      "title": "Good News Story: Celebrating Career Progression at Langworthy Cornerstone",
+      "title": "More Than Food Winter Appeal",
       "text": "",
-      "link": "https://www.salfordcvs.co.uk/WMconnector",
-      "date": "2026-12-14T11:02:00.000Z",
+      "link": "https://www.salfordcvs.co.uk/morethanfood",
+      "date": "2026-12-22T10:02:00.000Z",
       "source": "Salford CVS"
     },
     {
-      "title": "Our Pass 11–16 applications open 8th December",
+      "title": "Salford 100: Celebrating our communities, creating a lasting legacy - 100 ways to connect!",
       "text": "",
-      "link": "https://www.salfordcvs.co.uk/our-pass-11-16",
-      "date": "2026-12-09T14:08:00.000Z",
+      "link": "https://www.salfordcvs.co.uk/100Padlet",
+      "date": "2026-12-22T09:45:00.000Z",
       "source": "Salford CVS"
     },
     {
-      "title": "Help shape more accessible bus travel in Greater Manchester",
+      "title": "The GM Walking and Wheeling Fund report",
       "text": "",
-      "link": "https://www.salfordcvs.co.uk/GM-bus-accessible",
-      "date": "2026-12-08T16:45:00.000Z",
+      "link": "https://www.salfordcvs.co.uk/GMwalkingandwheelingfundreport",
+      "date": "2026-12-21T10:16:00.000Z",
       "source": "Salford CVS"
     },
     {
-      "title": "Mayor ramps up winter homelessness response with emergency £450,000 boost for councils",
+      "title": "Stop Loan Sharks - Christmas Top Tips",
       "text": "",
-      "link": "https://www.salfordcvs.co.uk/450000-gm-mayor",
-      "date": "2026-12-03T14:40:00.000Z",
+      "link": "https://www.salfordcvs.co.uk/loansharkstips",
+      "date": "2026-12-21T10:00:00.000Z",
       "source": "Salford CVS"
     }
   ],

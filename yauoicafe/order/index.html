@@ -116,7 +116,7 @@ input.t,textarea.t{width:100%;border:1.5px solid var(--line);background:var(--su
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-<script src="menu.js?v=20261213"></script>
+<script src="menu.js?v=20261228"></script>
 <script>
 (function(){
 "use strict";
@@ -166,7 +166,8 @@ function itemBtn(m){
       const out=avail(m)<=0,left=m.stock?avail(m)-cartUse(m.stock):1;
       const sub=EN()?(m.d?m.d.en:""):[Y.itemName(m,P,"en"),m.d?m.d.zh:""].filter(Boolean).join(" · ");
       const base=Y.itemPrice(m,P,false),tp=m.g.includes("toastsw")?Y.itemPrice(m,P,true)-base:0;
-      return '<button class="item'+(m.img?' has-img':'')+'" data-act="open" data-v="'+m.id+'"'+(out?" disabled":"")+'>'+(m.img?'<img class="thumb" src="/yauoicafe/assets/menu/'+m.id+'.webp" alt="" loading="lazy" width="72" height="72">':'')+'<span class="nm">'+esc(iname(m))+'</span><span class="pr num">'+money(base)+(tp?'<small>'+t("烘底 +","Toasted +")+money(tp)+'</small>':'')+'</span>'+(sub?'<span class="en">'+esc(sub)+'</span>':'')+'<span class="tags">'+(isPop(m)?'<span class="tag pop">'+t("人氣","Popular")+'</span>':'')+stockTag(m)+(out?'':allergyTags(m))+(m.stock&&!out&&left<=0?'<span class="tag low">'+t("已全部放入訂單","All left are in your order")+'</span>':'')+'</span></button>';
+      const bld=m.build===1;
+      return '<button class="item'+(m.img?' has-img':'')+'" data-act="'+(bld?"build":"open")+'" data-v="'+m.id+'"'+(out?" disabled":"")+'>'+(m.img?'<img class="thumb" src="/yauoicafe/assets/menu/'+m.id+'.webp" alt="" loading="lazy" width="72" height="72">':'')+'<span class="nm">'+esc(iname(m))+'</span><span class="pr num">'+(bld?t("自己砌","Build it"):money(base)+(tp?'<small>'+t("烘底 +","Toasted +")+money(tp)+'</small>':''))+'</span>'+(sub?'<span class="en">'+esc(sub)+'</span>':'')+'<span class="tags">'+(isPop(m)?'<span class="tag pop">'+t("人氣","Popular")+'</span>':'')+stockTag(m)+(out?'':allergyTags(m))+(m.stock&&!out&&left<=0?'<span class="tag low">'+t("已全部放入訂單","All left are in your order")+'</span>':'')+'</span></button>';
 }
 const canSell=m=>m&&!Y.hiddenItem(m)&&!off(m.id)&&avail(m)>0;
 /* 再叫一次: the last order on this phone (ids only, re-priced and re-checked now) */
@@ -198,7 +199,7 @@ function renderMenu(){
   h+='<nav class="cats" aria-label="'+t("餐牌類別","Menu sections")+'">'+CATS.map(c=>'<button data-act="cat" data-v="'+c.id+'" aria-pressed="'+(U.cat===c.id)+'">'+nm(c)+'</button>').join("")+'</nav>';
   CATS.forEach(c=>{
     h+='<section><div class="cat-h" id="cat-'+c.id+'"><h2>'+nm(c)+'</h2>'+(EN()?'':'<span>'+c.en+'</span>')+'</div><div class="items">';
-    MENU.filter(m=>m.cat===c.id&&!Y.hiddenItem(m)).forEach(m=>{
+    MENU.filter(m=>m.cat===c.id&&!Y.hiddenItem(m)&&m.build!==2).forEach(m=>{
       h+=itemBtn(m);});
     h+='</div></section>';});
   h+='</div>';
@@ -335,6 +336,7 @@ document.addEventListener("click",e=>{
     case "lang":U.lang=v;U.err="";U.bad={};try{localStorage.setItem("yoc_lang",v);}catch(x){}render();break;
     case "cat":U.cat=v;render();{const el=document.getElementById("cat-"+v);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}break;
     case "open":if(!VALID)break;{const it=byId[v];U.sheet={id:v,qty:1,sel:{},edit:null,tried:false};if(it.iced)U.sheet.sel.__iced=true;render();break;}
+    case "build":if(!VALID)break;openBuild();break;
     case "close":case "close-bg":U.sheet=null;render();break;
     case "pick":{const sh=U.sheet,g=G[b.dataset.k],cur=sh.sel[g.id]||[];let nx;
       const cnt=cur.filter(x=>x===v).length,cw=(g.choices.find(c=>c.id===v)||{}).w||1;
@@ -347,6 +349,7 @@ document.addEventListener("click",e=>{
     case "qty":{const sh=U.sheet,it=byId[sh.id];const max=it.stock?avail(it)-cartUse(it.stock,sh.edit):20;sh.qty=Math.max(1,Math.min(max,sh.qty+Number(v)));render();break;}
     case "add":{const sh=U.sheet,it=byId[sh.id];const miss=it.g.map(k=>G[k]).filter(g=>Y.selCount(g,sh.sel[g.id])<g.min);
       if(miss.length){sh.tried=true;render();toast(t("請揀：","Please choose: ")+miss.map(g=>nm(g).replace(/（.*）|\s*\(.*\)/,"")).join(EN()?", ":"、"));break;}
+      if(Y.missingNeed(it,sh.sel)){sh.tried=true;toast(t("請最少揀一樣蛋或者餸","Please choose egg or a filling"));break;}
       const sel={};Object.keys(sh.sel).forEach(k=>{if(k!=="__iced")sel[k]=sh.sel[k];});
       const ln=mk(it.id,sh.qty,sel);ln.lid="l"+Date.now()+Math.random().toString(36).slice(2,6);
       if(sh.edit!=null)U.cart[sh.edit]=ln;else U.cart.push(ln);U.sheet=null;U.bad={};U.err="";
@@ -364,8 +367,25 @@ document.addEventListener("click",e=>{
     case "submit":submit();break;
   }
 });
+/* ---------- 自選三文治: builder page in a full-screen frame; it sends back {id, sel} and the line is priced here ---------- */
+function pineLeft(){const it=byId.sw_buildpine;return canSell(it)?avail(it)-cartUse(it.stock):0;}
+function openBuild(){if(document.getElementById("bld"))return;
+  const d=document.createElement("div");d.id="bld";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",t("自選三文治","Build your own sandwich"));
+  d.style.cssText="position:fixed;inset:0;z-index:60;background:#FFF7E1";
+  d.innerHTML='<iframe title="'+t("自選三文治","Build your own sandwich")+'" src="/yauoicafe/demo/sandwich/?mode=order&pine='+(pineLeft()>0?1:0)+'" style="border:0;width:100%;height:100%"></iframe>';
+  document.body.appendChild(d);document.body.style.overflow="hidden";}
+function closeBuild(){const d=document.getElementById("bld");if(d)d.remove();document.body.style.overflow="";}
+window.addEventListener("message",e=>{
+  if(e.origin!==location.origin||!e.data||!document.getElementById("bld"))return;
+  if(e.data.type==="yo-build-close"){closeBuild();return;}
+  if(e.data.type!=="yo-build")return;
+  const it=byId[e.data.id];const sel=it&&it.build&&Y.cleanSel(it,e.data.sel||{});   /* only build items; ids checked against menu.js */
+  if(!sel||Y.missingNeed(it,sel)||!canSell(it)||(it.stock&&pineLeft()<1)){closeBuild();toast(t("呢款今日冇得揀，請再試","Not available today, please try again"));return;}
+  const ln=mk(it.id,1,sel);ln.lid="l"+Date.now()+Math.random().toString(36).slice(2,6);U.cart.push(ln);U.bad={};U.err="";
+  closeBuild();render();toast(t("已加入：","Added: ")+iname(it)+" "+money(ln.unit));
+});
 document.addEventListener("input",e=>{const x=e.target;if(x.dataset.act==="name")U.name=x.value;if(x.dataset.act==="allergy")U.allergy=x.value;if(x.dataset.act==="note")U.note=x.value;});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&U.sheet){U.sheet=null;render();}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("bld")){closeBuild();return;}if(e.key==="Escape"&&U.sheet){U.sheet=null;render();}});
 render();
 })();
 </script>
