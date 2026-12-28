@@ -31,7 +31,7 @@ const al = (codes, lang) => codes.length ? codes.map(c => Y.alName(c, lang)).joi
 
 const rows = [];
 for (const c of Y.CATS) {
-  const items = Y.MENU.filter(m => m.cat === c.id && !m.special);
+  const items = Y.MENU.filter(m => m.cat === c.id && !m.special && !m.build);
   if (!items.length) continue;
   rows.push(`<h3>${esc(c.zh)} ${esc(c.en)}</h3>\n<ul>`);
   for (const m of items) {
@@ -48,6 +48,12 @@ for (const c of Y.CATS) {
       if (more) line += "（選項可能加過敏原 options may add more）";
     }
     rows.push(line + "</li>");
+  }
+  if (c.id === "sandwich" && Y.byId.sw_build) {   // 自選三文治: one line with the per-choice prices from menu.js
+    const b = Y.byId.sw_build, pb = Y.byId.sw_buildpine, ch = (g, lang) => Y.G[g].choices.map(x => (lang === "en" ? x.en : x.zh) + " " + money(x.p)).join(lang === "en" ? ", " : "、");
+    rows.push(`<li><b>${esc(b.zh)} ${esc(b.en)}</b> — 白方包 White bread ${money(b.p)}／多士 Toast ${money(b.p + 50)}／菠蘿包 Pineapple bun ${money(pb.p)}`
+      + `<br>${esc(ch("bldegg", "zh"))}（炒蛋配餸減 £1）；${esc(ch("bldmeat", "zh"))}`
+      + `<br>${esc(ch("bldegg", "en"))} (egg £1 less with a filling); ${esc(ch("bldmeat", "en"))}</li>`);
   }
   rows.push("</ul>");
 }
