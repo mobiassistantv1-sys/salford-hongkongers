@@ -25,6 +25,14 @@ assert.ok(g.floor.every(r => r.price > 0), "floor rows carry prices");
 assert.ok(!g.kitchen[0].al && !g.bar.some(r => r.al), "no allergen lines on kitchen / bar");
 assert.ok(g.floor.every(r => !r.al), "no allergen lines on the floor slip either");
 assert.ok(g.bar.some(r => r.name === "菠蘿油"), "菠蘿油 goes to the bar");
+/* 自選三文治: egg £4 is £3 with a filling; the −£1 shows on the floor slip, never in the kitchen */
+const bo = { table: "T1", no: 13, at: Date.now(), lines: [
+  { itemId: "sw_build", qty: 1, sel: { toastsw: ["plain"], bldegg: ["egg"], bldmeat: ["ham"] } },
+  { itemId: "sw_buildpine", qty: 1, sel: { bldegg: ["cbegg"] } } ] };
+const bg = groups(bo, {});
+assert.strictEqual(bg.kitchen.length, 2, "both build items go to the kitchen");
+assert.ok(bg.kitchen[0].sub.includes("炒蛋") && bg.kitchen[0].sub.includes("火腿") && !bg.kitchen[0].sub.includes("−"), "kitchen sees egg + ham, not the discount");
+assert.deepStrictEqual(bg.floor.map(r => r.price), [450, 600], "white+ham+egg £4.50, pineapple bun + corned beef egg £6.00");
 fs.mkdirSync("test-out", { recursive: true });
 STATIONS.forEach(st => fs.writeFileSync(`test-out/${st}.png`, renderSlip(order, st, g[st], { time: "10:42", addOn: st === "bar", reprint: false })));
 console.log("ok", JSON.stringify(g, null, 1));

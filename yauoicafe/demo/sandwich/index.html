@@ -1,275 +1,107 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>友愛冰室 · 自選三文治（試玩）</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@500;700;900&display=swap">
+<title>友愛冰室 · 砌三文治（像真試玩）</title>
+<meta name="claude:search" content="A photorealistic sandwich builder demo for a Hong Kong-style cafe. Choose white bread or toast, extra-thick scrambled egg or corned beef egg, pineapple bun, and ham, luncheon meat, satay beef or char siu; real-looking layers drop in, float apart, then close into one sandwich.">
 <style>
-@font-face{font-family:"YO Sign";src:url("/yauoicafe/assets/fonts/chiron-sung-hk-900-subset.woff2") format("woff2");font-weight:900;font-display:swap}
-:root{--green:#0F6B3A;--deep:#0A4F2A;--red:#D62828;--gold:#FFC83D;--paper:#FFF7E1;--ink:#1F1A17;--muted:#5E554D;--line:#EADFC8;
-  --body:"Noto Sans HK","PingFang HK",system-ui,sans-serif;--sign:"YO Sign","Noto Serif HK",serif}
+:root{--green:#0F6B3A;--red:#D62828;--gold:#FFC83D;--paper:#FFF7E1;--ink:#281E14;--muted:#5A4B37}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
-button{-webkit-tap-highlight-color:transparent}
-/* ---------- Hong Kong cha chaan teng theme (all CSS, no background images) ---------- */
-:root{--tile:#1E6B45;--tile2:#F7F2E6;--cream:#FBF4E2;--cream2:#F3E8CC}
-body{background:var(--cream)}
-.mosaic{--t:7px;background:
-  linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px) 0 0/var(--t) var(--t),
-  linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px) 0 0/var(--t) var(--t),
-  conic-gradient(var(--tile) 25%,var(--tile2) 0 50%,var(--tile) 0 75%,var(--tile2) 0) 0 0/calc(var(--t)*2) calc(var(--t)*2)}
-.strip{height:14px}
-.top{background:var(--cream);color:var(--ink);border-bottom:2px solid #E3D3AE}
-.top .in{max-width:1200px;margin:0 auto;padding:10px 16px 12px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
-.top .logo img{height:42px;border-radius:4px;display:block;box-shadow:0 2px 0 rgba(0,0,0,.12)}
-.sign{justify-self:center;position:relative;background:linear-gradient(#167A4A,#0B5530);color:#FFF7E1;border-radius:14px;padding:7px 18px 8px;text-align:center;
-  box-shadow:0 0 0 3px #C9A24A,0 0 0 7px #0B5530,0 0 18px 6px rgba(255,214,120,.45),0 6px 14px rgba(0,0,0,.25)}
-.sign::before{content:"";position:absolute;inset:-6px;border-radius:18px;border:3px dotted #FFE7A0;filter:drop-shadow(0 0 2px #FFD36A);pointer-events:none}
-.sign h1{margin:0;font:900 clamp(20px,5.6vw,34px)/1.1 var(--sign);letter-spacing:.06em;text-shadow:0 2px 0 rgba(0,0,0,.25)}
-.sign small{display:block;font:italic 700 clamp(11px,2.6vw,14px)/1.2 Georgia,serif;color:#F6E3B0;letter-spacing:.04em}
-.lang{border:2px solid var(--green);background:var(--green);color:#fff;font:700 15px var(--body);border-radius:10px;padding:6px 12px;min-height:40px}
-.wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:0}
-.foot{margin-top:8px}
-.stamp{display:none;position:absolute;right:22px;top:76px;z-index:29;width:76px;height:76px;border-radius:50%;border:3px solid #B5261E;color:#B5261E;background:rgba(255,250,238,.85);
-  font:900 15px/1.15 var(--sign);text-align:center;place-items:center;transform:rotate(-10deg);box-shadow:inset 0 0 0 3px rgba(255,250,238,.85),inset 0 0 0 5px #B5261E}
-.foot .name{background:var(--cream);text-align:center;padding:12px 16px;color:var(--red);font:900 15px var(--body);letter-spacing:.12em;display:flex;align-items:center;justify-content:center;gap:12px}
-.foot .name::before,.foot .name::after{content:"";height:2px;width:min(18vw,120px);background:var(--red)}
-
-/* ---------- food stage ---------- */
-.stagebox{padding:10px 10px 0}
-.stage{position:relative;height:56vh;min-height:360px;overflow:hidden;border-radius:16px;background:radial-gradient(110% 85% at 50% 8%,#FFFBF0 0%,#F5EAD0 55%,#E3D0A8 100%);display:grid;place-items:center;padding-top:4%;box-shadow:inset 0 0 0 3px #FFF8E8,inset 0 -30px 40px -30px rgba(90,60,20,.25)}
-.stagebox .frame{--t:6px;border-radius:20px;padding:6px;box-shadow:0 6px 16px -8px rgba(40,30,10,.35)}
-.sw{position:relative;width:min(96%,470px,calc(56vh - 30px));aspect-ratio:1/1.02}
-.plate{position:absolute;left:-1.5%;right:-1.5%;bottom:1%;height:25%;border-radius:50%;background:radial-gradient(closest-side,#fff 62%,#F4EEE2 80%,#fff 86%,#1E7A47 88%,#fff 90%,#1E7A47 92%,#E9E1D0 95%,transparent 99%);box-shadow:0 14px 26px -10px rgba(60,40,10,.35)}
-.shadow{position:absolute;left:10%;right:6%;bottom:6.5%;height:11%;border-radius:50%;background:radial-gradient(closest-side,rgba(55,30,8,.5),rgba(55,30,8,.18) 60%,rgba(55,30,8,0));opacity:.45;transform:scale(.85);transition:opacity .6s ease,transform .6s ease}
-.grain{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27140%27 height=%27140%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
-.stack{position:absolute;inset:0;transform-origin:50% 88%;transition:transform .85s cubic-bezier(.33,0,.2,1);will-change:transform}
-.ly{position:absolute;left:50%;bottom:0;height:auto;filter:saturate(.9) contrast(1.04) brightness(.99) drop-shadow(0 1.5px 1px rgba(45,25,8,.38)) drop-shadow(0 7px 9px rgba(45,25,8,.16));will-change:transform,opacity;opacity:0;pointer-events:none;user-select:none}
-.done .shadow{opacity:1;transform:scale(1)}
-.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:700;z-index:40;transition:opacity .3s}
-.price{position:absolute;right:12px;top:12px;z-index:30;background:var(--gold);color:var(--ink);font:900 26px/1 var(--body);padding:9px 13px;border-radius:6px;transform:rotate(3deg);box-shadow:3px 3px 0 rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
-.price.no{font-size:15px;background:#fff}
-.tag{position:absolute;left:12px;top:12px;z-index:30;font-size:12.5px;color:#6b5a3f;background:rgba(255,247,225,.9);border-radius:999px;padding:4px 10px}
-
-/* ---------- panel ---------- */
-.panel{padding:16px 12px 32px}
-.box{background:#FFFCF3;border:2px solid #CFE0D3;border-radius:16px;padding:0 12px 12px;margin-bottom:16px;box-shadow:0 3px 0 #E6D9BA}
-h2{display:flex;align-items:center;gap:8px;font:900 clamp(20px,5vw,25px)/1.2 var(--sign);color:#fff;background:var(--green);margin:0 -12px 12px;padding:9px 14px;border-radius:14px 14px 0 0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}
-h2 .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--green);font:900 17px var(--body)}
-h2 small{font:500 14px var(--body);color:#DDEFE3}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 2px}
-.card{position:relative;border:2.5px solid #E2D6BD;background:#fff;border-radius:14px;padding:8px 6px;font:900 15.5px/1.25 var(--body);color:var(--ink);display:grid;justify-items:center;gap:4px;min-height:44px;cursor:pointer;transition:transform .16s ease,border-color .2s,background-color .2s,box-shadow .2s}
-.card img{width:100%;height:64px;object-fit:contain}
-@media (hover:hover){.card:hover{transform:scale(1.035);box-shadow:0 6px 14px -8px rgba(60,40,10,.4)}}
-.card:active{transform:scale(.95)}
-.card[aria-pressed="true"]{border-color:var(--green);background:#E6F2EA}
-.card::after{content:"✓";position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:var(--green);color:#fff;font:900 15px/26px var(--body);text-align:center;transform:scale(0);transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
-.card[aria-pressed="true"]::after{transform:scale(1)}
-.sum{background:#fff;border:2.5px solid var(--green);border-radius:14px;padding:14px 16px;transition:box-shadow .4s}
-.sum.flash{box-shadow:0 0 0 5px rgba(15,107,58,.18)}
-.sum h3{margin:0 0 6px;font:900 18px var(--body);color:var(--green)}
-.sum .nm{display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:18px}
-.sum .sub{display:block;color:var(--muted);font-size:14px}
-.sum .al{display:block;margin-top:6px;color:var(--red);font-weight:700;font-size:14px}
-.sum .off{display:block;margin-top:6px;color:var(--muted);font-size:14.5px}
-.buy{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.qty{display:flex;align-items:center;border:2px solid #E2D6BD;border-radius:12px;background:#fff}
-.qty button{width:46px;height:48px;border:0;background:none;font:900 22px var(--body);color:var(--ink)}
-.qty span{min-width:28px;text-align:center;font:900 18px var(--body)}
-.add{flex:1;min-width:180px;border:0;border-radius:14px;font:900 17px var(--body);padding:13px 18px;min-height:52px;background:var(--red);color:#fff;box-shadow:0 4px 0 #9E1B1B;transition:transform .15s,background-color .25s}
-.add:active{transform:translateY(2px) scale(.98)}
-.add:disabled{background:#CFC4AE;box-shadow:none;color:#fff}
-.add.ok{background:var(--green);box-shadow:0 4px 0 var(--deep)}
-.cart{margin-top:10px;font-weight:700;color:var(--green);min-height:24px}
-.again{margin-top:10px;border:0;background:#EADFC8;color:var(--ink);border-radius:12px;font:900 15px var(--body);padding:10px 14px;min-height:44px}
-.toast{position:fixed;left:50%;bottom:22px;z-index:99;background:var(--deep);color:#fff;font-weight:700;padding:12px 18px;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.25);transform:translate(-50%,30px);opacity:0;transition:transform .3s cubic-bezier(.34,1.4,.64,1),opacity .25s;pointer-events:none}
-.toast.on{transform:translate(-50%,0);opacity:1}
-.note{margin:14px 0 0;font-size:14px;color:var(--muted)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(min-width:900px){.stamp{display:grid}.strip{height:22px}.mosaic{--t:10px}.wrap{grid-template-columns:1.25fr 1fr;align-items:start;padding:0 12px}
-  .stagebox{position:sticky;top:12px;padding:18px 6px 0}.stagebox .frame{--t:8px;padding:9px;border-radius:24px}
-  .stage{height:calc(100vh - 200px);min-height:460px}.sw{width:min(70%,500px,calc(100vh - 250px))}.plate{left:-9%;right:-9%}.panel{padding:18px 6px 28px 18px}.top .logo img{height:54px}}
-@media(max-width:420px){.top .in{grid-template-columns:auto auto;row-gap:12px}.sign{grid-column:1/-1;grid-row:2;width:100%}.lang{justify-self:end}}
-@media (prefers-reduced-motion:reduce){*,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-html:not([lang="en"]) [data-l="en"],html[lang="en"] [data-l="zh"]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 28px}
+header{display:flex;align-items:center;gap:12px}header img{width:130px}
+h1{margin:0;font-size:22px;color:var(--red);line-height:1.15}h1 small{display:block;font-size:14px;color:var(--green)}
+.stage{position:relative;margin:12px 0 6px;aspect-ratio:598/776;overflow:hidden;border-radius:22px;border:3px solid var(--green);background:radial-gradient(ellipse at 50% 45%,#FFF6DD 0%,#F4E2B6 75%,#EBD39C 100%)}
+.ly{position:absolute;left:0;width:100%;top:-14.0464%;transition:transform .7s cubic-bezier(.34,1.3,.55,1),opacity .3s;opacity:0;pointer-events:none}
+.shadow{position:absolute;left:12%;right:12%;bottom:2%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(80,50,20,.35),rgba(80,50,20,0))}
+.badge{position:absolute;right:12px;top:10px;background:var(--gold);color:var(--red);font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;opacity:0;transform:scale(.6);transition:.35s;z-index:5}
+.badge.on{opacity:1;transform:scale(1)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 6px}.price{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid var(--green);border-radius:14px;padding:8px 14px;margin:4px 0 2px}.price span{font-size:12px;color:var(--muted);line-height:1.35}.price b{font-size:24px;color:var(--red);white-space:nowrap}.opts button em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--red);margin-top:1px}.note.terms{font-size:11px;line-height:1.45;margin:-2px 0 8px;opacity:.85}
+.group{margin:12px 0 0}.group h2{font-size:15px;margin:0 0 6px;color:var(--green)}.group h2 span{font-size:12px;color:var(--muted);font-weight:500}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid #E2D3B0;background:#fff;border-radius:14px;padding:8px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;min-height:44px}
+.opts button small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.opts button.sel{border-color:var(--green);background:#EAF5EE}
+.row{display:flex;gap:10px;margin-top:16px}
+.row button{flex:1;border:0;border-radius:14px;font:inherit;font-weight:900;font-size:16px;padding:12px;cursor:pointer}
+#again{background:var(--red);color:#fff}#toggle{background:#fff;color:var(--green);border:2px solid var(--green)}
+.ly.land{animation:land .6s ease-out}
+.ly.bump{animation:bump .45s ease-out}
+@keyframes land{0%{scale:1.07 .88}30%{scale:.96 1.06}55%{scale:1.03 .97}78%{scale:.99 1.01}100%{scale:1 1}}
+@keyframes bump{0%{scale:1 1}35%{scale:1.025 .955}70%{scale:.995 1.01}100%{scale:1 1}}
+@media (prefers-reduced-motion:reduce){.ly.land,.ly.bump{animation:none}.ly,.badge{transition:none}}
+.opts button:disabled{opacity:.45;cursor:not-allowed}
+.orderbar{position:sticky;bottom:0;display:none;gap:10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--paper)}
+body.order .orderbar{display:flex}body.order .demoonly{display:none}
+.orderbar button{border:0;border-radius:14px;font:inherit;font-weight:900;font-size:16px;padding:14px;cursor:pointer}
+#cancel{flex:0 0 30%;background:#fff;color:var(--ink);border:2px solid #E2D3B0}#addcart{flex:1;background:var(--green);color:#fff;display:flex;justify-content:space-between;align-items:center}
 </style>
-</head>
-<body>
-<div class="strip mosaic" aria-hidden="true"></div>
-<header class="top"><div class="in">
-  <a class="logo" href="/yauoicafe/"><img src="/yauoicafe/assets/yau-oi-logo-320.jpg" alt="友愛冰室 Yau Oi Cafe" width="112" height="55"></a>
-  <div class="sign"><h1><span data-l="zh">自選三文治</span><span data-l="en">Build a Sandwich</span></h1><small>Build Your Own Sandwich</small></div>
-  <button class="lang" id="lang" type="button">EN</button>
-</div></header>
-<div class="wrap">
-  <div class="stagebox"><div class="frame mosaic"><div class="stage" id="stage" aria-label="三文治 sandwich">
-    <span class="price" id="price">—</span>
-    <span class="stamp" aria-hidden="true">經典<br>港式風味</span>
-    <span class="tag"><span data-l="zh">示意圖</span><span data-l="en">Illustration</span></span>
-    <div class="sw" id="sw"><div class="plate"></div><div class="shadow"></div><div class="stack" id="stack"></div></div>
-    <div class="grain" aria-hidden="true"></div>
-    <div class="load" id="load">載入緊… Loading…</div>
-  </div></div></div>
-  <section class="panel">
-    <div class="box"><h2><span class="n">1</span><span data-l="zh">揀麵包</span><span data-l="en">Choose bread</span></h2>
-    <div class="cards" id="bread"></div></div>
-    <div class="box"><h2><span class="n">2</span><span data-l="zh">揀配料</span><span data-l="en">Choose fillings</span> <small data-l="zh">（可多選）</small><small data-l="en">(pick any)</small></h2>
-    <div class="cards" id="fill"></div></div>
-    <div class="sum" id="sum"></div>
-    <div class="buy">
-      <div class="qty"><button type="button" id="minus" aria-label="−">−</button><span id="qty">1</span><button type="button" id="plus" aria-label="+">+</button></div>
-      <button class="add" id="add" type="button"></button>
-    </div>
-    <div class="cart" id="cart" aria-live="polite"></div>
-    <button class="again" id="again" type="button"><span data-l="zh">↻ 再砌一次</span><span data-l="en">↻ Build again</span></button>
-    <p class="note"><span data-l="zh">呢個係試玩版，圖片只供參考，購物車唔會真係落單。想食請坐低掃枱上 QR code 落單。</span><span data-l="en">Preview only: pictures are illustrations and this cart does not place a real order. To order, scan the QR code on your table.</span></p>
-  </section>
+<script src="/yauoicafe/order/menu.js?v=20261228"></script></head><body><div class="wrap">
+<header><img src="img/logo.webp" width="130" alt="友愛冰室 Yau Oi Cafe"><h1>砌你嘅三文治<small>Build your sandwich（像真試玩）</small></h1></header>
+<div class="stage"><div class="shadow"></div><img class="ly" id="L_bot" alt="" src="img/bot.webp"><img class="ly" id="L_tbot" alt="" src="img/tbot.webp"><img class="ly" id="L_pbot" alt="" src="img/pbot.webp"><img class="ly" id="L_egg" alt="" src="img/egg.webp"><img class="ly" id="L_cbegg" alt="" src="img/cbegg.webp"><img class="ly" id="L_regg" alt="" src="img/regg.webp"><img class="ly" id="L_rcbegg" alt="" src="img/rcbegg.webp"><img class="ly" id="L_ham" alt="" src="img/ham.webp"><img class="ly" id="L_lunch" alt="" src="img/lunch.webp"><img class="ly" id="L_satay" alt="" src="img/satay.webp"><img class="ly" id="L_bbq" alt="" src="img/bbq.webp"><img class="ly" id="L_pham" alt="" src="img/pham.webp"><img class="ly" id="L_plunch" alt="" src="img/plunch.webp"><img class="ly" id="L_psatay" alt="" src="img/psatay.webp"><img class="ly" id="L_pbbq" alt="" src="img/pbbq.webp"><img class="ly" id="L_top" alt="" src="img/top.webp"><img class="ly" id="L_ttop" alt="" src="img/ttop.webp"><img class="ly" id="L_ptop" alt="" src="img/ptop.webp"><div class="badge" id="badge">砌好喇！Ready!</div></div>
+<p class="note terms demoonly">AI示意圖・試玩頁，唔會落單；產品與正式出餐會有出入，敬請留意。<br>AI illustration, demo only (no ordering). Actual food may differ.</p><p class="note terms orderonly" hidden>AI示意圖，產品與正式出餐會有出入，敬請留意。<br>AI illustration only. Actual food may differ.</p>
+<div class="price" id="price"><span id="pline"></span><b id="ptotal"></b></div>
+<div class="group"><h2>麵包 <span>Bread</span></h2><div class="opts" data-k="bread"></div></div>
+<div class="group"><h2>配料 <span>Fillings · 可揀蛋＋一款餸，或者單揀一樣</span></h2><div class="opts" data-k="fill"></div></div>
+<div class="orderbar"><button id="cancel">取消 Cancel</button><button id="addcart"><span>加入訂單 Add</span><span id="addp"></span></button></div>
+<div class="row"><button id="toggle">拆開睇 Explode</button><button id="again">再砌一次 Build again</button></div>
 </div>
-<footer class="foot" aria-hidden="true"><div class="name">YAU OI CAFE 友愛冰室</div><div class="strip mosaic"></div></footer>
-<div class="toast" id="toast" role="status"></div>
-<script src="/yauoicafe/order/menu.js?v=20261213"></script>
 <script>
-(function(){
-const Y=window.YO,h=document.documentElement,$=id=>document.getElementById(id);
-let lang="zh";try{lang=localStorage.getItem("shk_lang")==="en"?"en":"zh";}catch(e){}
-const EN=()=>lang==="en",money=p=>"£"+(p/100).toFixed(2),IMG=n=>"/yauoicafe/demo/sandwich/img/"+n+".webp";
-const RM=matchMedia("(prefers-reduced-motion: reduce)");
-const T=ms=>RM.matches?0:ms,sleep=ms=>new Promise(r=>setTimeout(r,T(ms)));
-
-/* ---------- data ----------
-   bread: id, zh, en, bottom img, top img, width %, seat (fraction of the bottom image's height where the next layer sits)
-   fillings (stacking order, bottom → top): id, zh, en, img, width %, seat */
-/* every bread = separate top and bottom slice from ONE front-view photo, same angle as the fillings */
-const BREAD=[["white","白方包","White bread","sqbot","sqtop",80,.5],["toast","白方包多士","Toasted bread","tsbot","tstop",80,.5],["pine","菠蘿包","Pineapple bun","pbbot","pbtop",80,.42]];
-const FILL=[["egg","炒蛋","Scrambled egg","egg",74,.4],["corned","咸牛肉炒蛋","Corned beef & egg","corned",72,.4],["ham","火腿","Ham","ham",70,.4],
-  ["luncheon","午餐肉","Luncheon meat","luncheon",66,.4],["satay","沙嗲牛肉","Satay beef","satay",74,.4],["charsiu","叉燒","Char siu","charsiu",72,.4]];
-const FI=f=>F(f)[3];
-const B=id=>BREAD.find(b=>b[0]===id),F=id=>FILL.find(f=>f[0]===id);
-/* combos on the real menu → menu id; price + allergens always come from menu.js */
-const MENU={"egg":"sw_egg","egg+ham":"sw_hamegg","egg+luncheon":"sw_luncheon","corned":"sw_corned","egg+satay":"sw_satay"};
-const AR={};   /* image aspect ratio h/w, filled on preload */
-
-/* ---------- state (source of truth) ---------- */
-const S={bread:"toast",fill:["egg","ham"],qty:1,P:{},cart:[]};
-const ordered=()=>FILL.map(f=>f[0]).filter(id=>S.fill.includes(id));
-function current(){const id=S.bread!=="pine"&&MENU[ordered().join("+")];if(!id)return null;
-  const sel={toastsw:[S.bread==="toast"?"toasted":"plain"]};return {id,sel,ln:Y.mkLine(id,S.qty,sel,S.P),al:Y.lineAllergens(id,sel)};}
-
-/* ---------- stage geometry ---------- */
-const sw=$("sw"),stack=$("stack");
-const V={bread:null,fill:[],els:new Map(),fit:1,done:false};  /* what is on screen */
-function layout(bread,fills,open){       /* → {key: y px from bottom}, plus fit scale */
-  const W=sw.clientWidth,H=sw.clientHeight,b=B(bread),pos={};let y=H*.07;
-  const L=[["b",b[3],b[5],b[6]]].concat(fills.map(f=>{const x=F(f);return [f,FI(f,bread),x[4],x[5]];})).concat([["t",b[4],b[5]+(bread==="pine"?4:0),0]]);
-  const gap=open?H*Math.min(.06,.2/(fills.length+1)):0;
-  L.forEach((l,i)=>{if(i===L.length-1&&open)y+=H*(bread==="pine"?.12:.07);pos[l[0]]=y;const hh=W*l[2]/100*AR[l[1]];y+=hh*(i&&i===L.length-2?l[3]*.8:l[3])+gap;   /* top bread sinks onto the last filling */if(i===L.length-1)pos._top=pos.t+hh;});
-  pos._fit=Math.min(1,H*.97/pos._top);return pos;}
-function z(){V.els.forEach((el,k)=>{el.style.zIndex=k==="b"?1:k==="t"?60:2+V.fill.indexOf(k);});}
-const EASE={move:"cubic-bezier(.4,0,.2,1)",drop:"cubic-bezier(.3,1.45,.55,1)",out:"cubic-bezier(.5,0,.75,0)"};
-function place(el,y,dur,ease,op){if(el._a){el._a.cancel();el._a=null;}el._y=y;el.style.transition=`transform ${T(dur)}ms ${EASE[ease]},opacity ${T(Math.min(dur,320))}ms linear`;el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=op;}
-function spawn(key,img,pct,y){const el=new Image();el.className="ly";el.alt="";el.src=IMG(img);el.dataset.k=key;el.dataset.img=img;el.style.width=pct+"%";
-  el.style.transition="none";el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=0;stack.appendChild(el);void el.offsetWidth;V.els.set(key,el);return el;}
-/* gravity: accelerate down, touch, tiny rebound, rest (transform + opacity only) */
-function fall(el,y,from,dur,fade){if(el._a){el._a.cancel();el._a=null;}el._y=y;el.style.transition="none";el.style.transform=`translate3d(-50%,${-y}px,0)`;el.style.opacity=1;
-  if(!T(dur)||!el.animate)return;const b=Math.max(2,H()*.01),tr=v=>`translate3d(-50%,${-v}px,0)`;
-  el._a=el.animate([{transform:tr(from),opacity:fade?0:1,easing:"cubic-bezier(.5,0,.85,.45)"},{opacity:1,offset:.3},{transform:tr(y),offset:.74,easing:"cubic-bezier(.15,.6,.35,1)"},{transform:tr(y+b),offset:.87,easing:"cubic-bezier(.6,0,.85,.4)"},{transform:tr(y),offset:1}],{duration:dur});
-  el._a.onfinish=()=>{el._a=null;};}
-function setStack(fit,done){V.fit=fit;V.done=done;stack.style.transform=`scale(${fit*(done?1.07:.97)})`;sw.classList.toggle("done",done);}
-
-/* ---------- reconcile: animate the screen towards S, one pass at a time ---------- */
-let busy=false,pending=false,doneT=0,gen=0;
-async function reconcile(){
-  if(busy){pending=true;return;}
-  busy=true;clearTimeout(doneT);
-  do{pending=false;const my=gen;
-    const want={bread:S.bread,fill:ordered()},openNow=V.bread?layout(V.bread,V.fill,true):null;
-    if(V.done||!V.bread){if(openNow){setStack(openNow._fit,false);V.els.forEach((el,k)=>place(el,openNow[k],420,"move",1));await sleep(380);}}
-    const out=V.fill.filter(f=>!want.fill.includes(f));
-    const swap=V.bread===want.bread?null:(V.bread&&V.bread!=="pine"&&want.bread!=="pine")?"fade":"shape";
-    /* 1 ── exits: old fillings rise and fade; a changed bread fades (shape change also sinks a little) */
-    out.forEach(f=>place(V.els.get(f),openNow[f]+H()*.18,320,"out",0));
-    if(swap&&V.bread)["b","t"].forEach(k=>{const el=V.els.get(k);place(el,openNow[k]-(swap==="shape"?H()*.04:0),swap==="shape"?260:180,"move",0);});
-    if(out.length||(swap&&V.bread))await sleep(out.length?330:200);
-    if(my!==gen)continue;
-    out.forEach(f=>{V.els.get(f).remove();V.els.delete(f);});V.fill=V.fill.filter(f=>!out.includes(f));
-    /* 2 ── new layout with the space open; existing layers glide, new ones enter */
-    const pos=layout(want.bread,want.fill,true),b=B(want.bread);setStack(pos._fit,false);
-    if(swap||!V.bread){["b","t"].forEach(k=>{const old=V.els.get(k);if(old)old.remove();V.els.delete(k);});
-      const eb=spawn("b",b[3],b[5],pos.b-H()*.05),et=spawn("t",b[4],b[5]+(want.bread==="pine"?4:0),pos.t-(swap==="fade"?0:H()*.05));
-      if(swap==="fade"){eb.style.transform=`translate3d(-50%,${-pos.b}px,0)`;place(eb,pos.b,220,"move",1);place(et,pos.t,220,"move",1);}
-      else{place(eb,pos.b,520,"move",1);setTimeout(()=>place(et,pos.t,520,"move",1),T(90));}}
-    else["b","t"].forEach(k=>place(V.els.get(k),pos[k],450,"move",1));
-    V.bread=want.bread;
-    const add=want.fill.filter(f=>!V.fill.includes(f));V.fill=want.fill.slice();
-    V.fill.filter(f=>!add.includes(f)).forEach(f=>place(V.els.get(f),pos[f],450,"move",1));
-    V.fill.forEach(f=>{const el=V.els.get(f),n=FI(f,want.bread);if(el&&el.dataset.img!==n){el.src=IMG(n);el.dataset.img=n;}});
-    add.forEach(f=>{const x=F(f);spawn(f,FI(f,want.bread),x[4],pos[f]+H()*.32);});z();
-    for(let i=0;i<add.length;i++){if(i)await sleep(120);fall(V.els.get(add[i]),pos[add[i]],pos[add[i]]+H()*.32,660,true);}
-    await sleep(add.length?640:460);
-  }while(pending);
-  busy=false;doneT=setTimeout(finish,T(650));}
-function H(){return sw.clientHeight;}
-/* ---------- finish: re-align, close, lift slightly, shadow settles; then stay still ---------- */
-function finish(){if(busy||!V.bread)return;const pos=layout(V.bread,V.fill,false);
-  V.els.forEach((el,k)=>k==="t"?setTimeout(()=>{if(!busy)fall(el,pos.t,el._y==null?pos.t:el._y,520,false);},T(140)):place(el,pos[k],480,"move",1));
-  setTimeout(()=>{if(!busy){setStack(pos._fit,true);/* camera push-in */$("sum").classList.add("flash");setTimeout(()=>$("sum").classList.remove("flash"),700);}},T(560));}
-function rebuild(){gen++;clearTimeout(doneT);V.els.forEach(el=>{el.style.transition=`opacity ${T(200)}ms`;el.style.opacity=0;});
-  setTimeout(()=>{if(busy){pending=true;return;}V.els.forEach(el=>el.remove());V.els.clear();V.bread=null;V.fill=[];reconcile();},T(220));}
-new ResizeObserver(()=>{if(!V.bread||busy)return;const pos=layout(V.bread,V.fill,!V.done);V.els.forEach((el,k)=>place(el,pos[k],0,"move",1));setStack(pos._fit,V.done);}).observe(sw);
-
-/* ---------- price tween ---------- */
-let shown=null,raf=0;
-function setPrice(c){const el=$("price");cancelAnimationFrame(raf);
-  if(c==null){el.className="price no";el.textContent=EN()?"Not on menu":"未上餐牌";shown=null;return;}
-  el.className="price";const from=shown==null?c:shown,t0=performance.now(),d=T(380);
-  const step=t=>{const k=d?Math.min(1,(t-t0)/d):1,e=1-Math.pow(1-k,3);shown=Math.round(from+(c-from)*e);el.textContent=money(shown);if(k<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
-
-/* ---------- panel ---------- */
-function card(act,id,zh,en,img,on){return `<button class="card" type="button" data-a="${act}" data-v="${id}" aria-pressed="${on}"><img src="${IMG(img)}" alt="" loading="lazy">${EN()?en:zh}</button>`;}
-function renderCards(){$("bread").innerHTML=BREAD.map(b=>card("bread",b[0],b[1],b[2],b[4],S.bread===b[0])).join("");
-  $("fill").innerHTML=FILL.map(f=>card("fill",f[0],f[1],f[2],f[3],S.fill.includes(f[0]))).join("");}
-function syncCards(){document.querySelectorAll(".card").forEach(c=>c.setAttribute("aria-pressed",c.dataset.a==="bread"?S.bread===c.dataset.v:S.fill.includes(c.dataset.v)));}
-function summary(){const c=current(),t=`<h3>${EN()?"Your sandwich":"你的三文治"}</h3>`,b=B(S.bread);
-  const parts=`<span class="sub">${EN()?"Bread":"麵包"}：${EN()?b[2]:b[1]} · ${EN()?"Fillings":"配料"}：${ordered().map(f=>EN()?F(f)[2]:F(f)[1]).join(EN()?", ":"、")||"—"}</span>`;
-  $("qty").textContent=S.qty;
-  if(c){const m=Y.byId[c.id];setPrice(c.ln.unit*S.qty);
-    $("sum").innerHTML=t+`<div class="nm"><span>${Y.itemName(m,S.P,lang)}${S.bread==="toast"?(EN()?" · toasted":"（烘底）"):""}</span><span>${money(c.ln.unit)}</span></div>`+parts+
-      (c.al.length?`<span class="al">${EN()?"Contains: ":"含："}${c.al.map(a=>Y.alName(a,lang)).join(EN()?", ":"、")}</span>`:"");
-    $("add").disabled=false;if(!$("add").classList.contains("ok"))$("add").textContent=(EN()?"Add to cart · ":"加入購物車 · ")+money(c.ln.unit*S.qty);}
-  else{setPrice(null);$("sum").innerHTML=t+parts+`<span class="off">${EN()?"This combination isn't on our menu yet, so there's no price. Ask our staff.":"呢個配搭未上餐牌，所以未有價錢。想食可以問吓店員。"}</span>`;
-    $("add").classList.remove("ok");$("add").disabled=true;$("add").textContent=EN()?"Not on menu":"未上餐牌";}
-  const n=S.cart.reduce((a,l)=>a+l.qty,0),tot=S.cart.reduce((a,l)=>a+l.unit*l.qty,0);
-  $("cart").textContent=n?(EN()?`Cart (demo): ${n} item${n>1?"s":""} · ${money(tot)}`:`購物車（試玩）：${n} 件 · ${money(tot)}`):"";}
-document.querySelector(".panel").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const v=b.dataset.v;
-  if(b.dataset.a==="bread"){if(S.bread===v)return;S.bread=v;}
-  else S.fill=S.fill.includes(v)?S.fill.filter(x=>x!==v):S.fill.concat(v);
-  syncCards();summary();reconcile();});
-$("minus").onclick=()=>{if(S.qty>1){S.qty--;summary();}};
-$("plus").onclick=()=>{if(S.qty<20){S.qty++;summary();}};
-let toastT=0;
-$("add").onclick=()=>{const c=current();if(!c)return;
-  const ex=S.cart.find(l=>l.id===c.id&&l.sel.toastsw[0]===c.sel.toastsw[0]);if(ex)ex.qty+=S.qty;else S.cart.push({id:c.id,sel:c.sel,unit:c.ln.unit,qty:S.qty});
-  const a=$("add");a.classList.add("ok");a.textContent=EN()?"✓ Added":"✓ 已加入";setTimeout(()=>{a.classList.remove("ok");summary();},T(1100)||300);
-  if(!busy)finish();
-  const t=$("toast");t.textContent=EN()?"Added to cart (demo only)":"已加入購物車（試玩，唔會真係落單）";t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),1800);
-  S.qty=1;summary();};
-$("again").onclick=rebuild;
-function setLang(l){lang=l;h.lang=l==="en"?"en":"zh-Hant";$("lang").textContent=l==="en"?"中文":"EN";try{localStorage.setItem("shk_lang",l);}catch(e){}renderCards();summary();}
-$("lang").onclick=()=>setLang(EN()?"zh":"en");
-
-/* ---------- boot: preload + decode every layer before the first animation ---------- */
-const q=new URLSearchParams(location.search);if(q.get("b")&&B(q.get("b")))S.bread=q.get("b");if(q.get("f")!==null)S.fill=(q.get("f")||"").split(",").filter(F);
-setLang(lang);
-const names=[...new Set(BREAD.flatMap(b=>[b[3],b[4]]).concat(FILL.map(f=>f[3])))];
-Promise.all(names.map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{AR[n]=i.naturalHeight/i.naturalWidth;(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(r);};i.onerror=()=>{AR[n]=.5;r();};i.src=IMG(n);})))
-  .then(()=>{$("load").style.opacity=0;setTimeout(()=>$("load").remove(),300);reconcile();});
-fetch(Y.FIREBASE.databaseURL+"/ordering/public.json").then(r=>r.json()).then(p=>{S.P=p||{};summary();}).catch(()=>{});
-window.__SB={S,V,get busy(){return busy;},current};   /* test hook */
-})();
-</script>
-</body>
-</html>
+{
+const H=885, EXP=0.2, B={"ham": 707, "lunch": 703, "satay": 708, "bbq": 708, "egg": 557, "cbegg": 558, "bot": 875, "tbot": 874, "pbot": 875, "ptop": 351, "regg": 558, "rcbegg": 557, "pham": 698, "plunch": 708, "psatay": 707, "pbbq": 705, "top": 353, "ttop": 353}, T={"bot": 59, "tbot": 59, "pbot": 45, "top": 59, "ttop": 59, "ptop": 60, "ham": 23, "lunch": 44, "satay": 28, "bbq": 26, "egg": 82, "cbegg": 82, "pham": 58, "plunch": 55, "psatay": 62, "pbbq": 58, "regg": 95, "rcbegg": 80};
+const OPTS={bread:[['white','白方包','White bread'],['toast','多士','Toast'],['pine','菠蘿包','Pineapple bun']],
+  fill:[['egg','炒蛋','Scrambled egg'],['cbegg','咸牛肉炒蛋','Corned beef egg'],['ham','火腿','Ham'],['lunch','午餐肉','Luncheon meat'],['satay','沙嗲牛肉','Satay beef'],['bbq','叉燒','Char siu']]};
+const EGGS=['egg','cbegg'];
+/* prices come from the shared ordering menu (yauoicafe/order/menu.js), same as the QR ordering page */
+const Y=window.YO, BI=Y.byId, QS=new URLSearchParams(location.search);
+const MODE=QS.get('mode')==='order', PINE_OK=QS.get('pine')!=='0';
+if(MODE){document.body.classList.add('order');document.querySelector('.orderonly').hidden=false;}
+const ch=(g,id)=>(Y.G[g].choices.find(c=>c.id===id)||{}).p||0;
+const PR={white:BI.sw_build.p,toast:BI.sw_build.p+50,pine:BI.sw_buildpine.p,egg:ch('bldegg','egg'),cbegg:ch('bldegg','cbegg'),ham:ch('bldmeat','ham'),lunch:ch('bldmeat','lunch'),satay:ch('bldmeat','satay'),bbq:ch('bldmeat','bbq')};
+const PL={egg:'£'+PR.egg/100+'（配肉 £'+(PR.egg-100)/100+'）'};
+const gbp=p=>p<100?p+'p':'£'+(p%100?(p/100).toFixed(2):p/100);
+function pick(){const pine=st.bread==='pine',id=pine?'sw_buildpine':'sw_build',sel={};
+  if(!pine)sel.toastsw=[st.bread==='toast'?'toasted':'plain'];if(st.egg)sel.bldegg=[st.egg];if(st.meat)sel.bldmeat=[st.meat];return {id,sel};}
+function total(){const n=k=>OPTS.bread.concat(OPTS.fill).find(o=>o[0]===k)[1];let items=[[n(st.bread),PR[st.bread]]];
+  if(st.meat)items.push([n(st.meat),PR[st.meat]]);
+  if(st.egg){let p=PR[st.egg];if(st.egg==='egg'&&st.meat)p-=100;items.push([n(st.egg),p]);}
+  document.getElementById('pline').textContent=items.map(([a,p])=>a+' '+gbp(p)).join(' + ');
+  const tot=Y.mkLine(pick().id,1,pick().sel,{}).unit;   /* the order page re-prices with the same function */
+  document.getElementById('ptotal').textContent=document.getElementById('addp').textContent='£'+(tot/100).toFixed(2);}
+const st={bread:'white',egg:'egg',meat:'ham'};
+const el=k=>document.getElementById('L_'+k), badge=document.getElementById('badge'), tog=document.getElementById('toggle');
+let closed=false, timers=[], dy={};
+const BR={white:['bot','top'],toast:['tbot','ttop'],pine:['pbot','ptop']};
+function layers(){const [lo,hi]=BR[st.bread], pine=st.bread==='pine';let e=st.egg, m=st.meat;if(pine){if(e)e='r'+e;if(m)m='p'+m;}const mid=[m,e];return [lo,...mid.filter(Boolean),hi];}
+function calc(){const L=layers();dy={};let cur;L.forEach((k,i)=>{el(k).style.zIndex=String(i+2);if(!i){dy[k]=0;cur=B[k]-T[k];return;}dy[k]=cur-B[k];cur-=T[k];});return L;}
+function anim(k,c){const i=el(k);i.style.transformOrigin=`50% ${(B[k]/H*100).toFixed(1)}%`;i.classList.remove('land','bump');void i.offsetWidth;i.classList.add(c);}
+function impact(k){const L=layers(),j=L.indexOf(k);anim(k,'land');L.slice(0,j).forEach(x=>anim(x,'bump'));}
+const put=(k,f)=>{el(k).style.transform=`translateY(${dy[k]*f/H*100}%)`;};
+function setClosed(c){closed=c;const L=layers();L.forEach(k=>put(k,c?1:EXP));if(c)timers.push(setTimeout(()=>L.forEach((k,i)=>anim(k,i===L.length-1?'land':'bump')),380));badge.classList.toggle('on',c);tog.textContent=c?'拆開睇 Explode':'合埋 Close';}
+function drop(list,stagger){
+  timers.forEach(clearTimeout);timers=[];badge.classList.remove('on');closed=false;
+  const L=calc();
+  document.querySelectorAll('.ly').forEach(i=>{const k=i.id.slice(2);if(!L.includes(k)){i.style.opacity='0';}});
+  L.forEach(k=>{const i=el(k);if(list.includes(k)){i.style.transition='none';i.style.opacity='0';i.style.transform='translateY(-110%)';}else{i.style.opacity='1';put(k,EXP);}});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    let n=0;L.forEach(k=>{if(!list.includes(k))return;const i=el(k);timers.push(setTimeout(()=>{i.style.transition='';i.style.opacity='1';put(k,EXP);timers.push(setTimeout(()=>impact(k),300));},120+(n++)*stagger));});
+    timers.push(setTimeout(()=>setClosed(true),120+n*stagger+800));
+  }));
+}
+const isSel=(k,v)=>k==='bread'?st.bread===v:(st.egg===v||st.meat===v);
+function paint(){total();document.querySelectorAll('.opts').forEach(box=>{const k=box.dataset.k;box.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',isSel(k,x.dataset.v)));});}
+document.querySelectorAll('.opts').forEach(box=>{const k=box.dataset.k;
+  box.innerHTML=OPTS[k].map(([v,zh,en])=>`<button data-v="${v}">${zh}<small>${en}</small><em>${PL[v]||gbp(PR[v])}</em></button>`).join('');
+  box.onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+    if(k==='bread'){if(st.bread===v)return;st.bread=v;}
+    else{const slot=EGGS.includes(v)?'egg':'meat', other=slot==='egg'?'meat':'egg';
+      if(st[slot]===v){if(!st[other])return;st[slot]=null;}else st[slot]=v;}
+    paint();const L=layers();drop(k==='bread'?L:L.slice(1,-1),150);};});
+if(!PINE_OK){const pb=document.querySelector('.opts[data-k="bread"] button[data-v="pine"]');pb.disabled=true;pb.querySelector('em').textContent='售罄 Sold out';}
+paint();
+document.getElementById('cancel').onclick=()=>parent.postMessage({type:'yo-build-close'},location.origin);
+document.getElementById('addcart').onclick=()=>{const {id,sel}=pick();parent.postMessage({type:'yo-build',id,sel},location.origin);};
+document.getElementById('again').onclick=()=>drop(layers(),320);
+tog.onclick=()=>{timers.forEach(clearTimeout);setClosed(!closed);};
+drop(layers(),320);
+}
+</script></body></html>
