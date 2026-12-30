@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T18:44:12.484Z",
+  "updated": "2026-12-30T18:23:08.745Z",
   "council": [
     {
       "title": "Salford City Council teams bring festive joy to deserving youngsters",
@@ -169,5 +169,13 @@
       "source": "GOV.UK"
     }
   ],
-  "warnings": []
+  "warnings": [
+    {
+      "title": "Yellow warning of snow, ice affecting North West England",
+      "text": "Yellow warning of snow, ice affecting North West England: Blackburn with Darwen, Cumbria, Greater Manchester, Lancashire valid from 0000 Thu 31 Dec to 1200 Thu 31 Dec",
+      "link": "https://www.metoffice.gov.uk/weather/warnings-and-advice/uk-warnings#?date=2026-12-31&id=292a109e-74dd-422a-ba63-0466c6c92787&referrer=rss",
+      "date": null,
+      "source": "Met Office"
+    }
+  ]
 }
