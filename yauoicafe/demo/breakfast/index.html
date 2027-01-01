@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>友愛冰室 · 砌全日早餐</title>
-<meta name="claude:search" content="All-day breakfast builder for a Hong Kong-style cafe: pick the main topping, noodles, two sides, extra sides, toast and a drink; each item drops onto a top-down table with a green-ring plate and a noodle bowl.">
+<meta name="claude:search" content="All-day breakfast builder for a Hong Kong-style cafe: pick the main topping, noodles, two sides, extra sides, toast and a drink; each item drops onto a top-down table with a green-ring plate, a green-ring soup plate of noodles and a cup of milk tea.">
 <style>
 :root{--green:#0F6B3A;--red:#D62828;--gold:#FFC83D;--paper:#FFF7E1;--ink:#281E14;--muted:#5A4B37}
 *{box-sizing:border-box}
@@ -17,8 +17,8 @@ h1{margin:0;font-size:22px;color:var(--red);line-height:1.15}h1 small{display:bl
 .it.land{animation:land .55s ease-out}
 @keyframes land{0%{scale:1.08 .9}35%{scale:.96 1.05}65%{scale:1.02 .98}100%{scale:1 1}}
 @media (prefers-reduced-motion:reduce){.it{transition:none}.it.land{animation:none}}
-.more{position:absolute;right:10%;bottom:9%;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:3px 9px;border-radius:999px;display:none;z-index:40}
-.chip{position:absolute;left:80%;top:37%;transform:translateX(-50%);background:#fff;border:2px solid var(--green);color:var(--green);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:40}
+.more{position:absolute;left:86%;top:50%;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:3px 9px;border-radius:999px;display:none;z-index:40}
+.chip{position:absolute;left:80%;top:62%;transform:translateX(-50%);background:#fff;border:2px solid var(--green);color:var(--green);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:40}
 .badge{position:absolute;left:12px;top:10px;background:var(--gold);color:var(--red);font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;opacity:0;transform:scale(.6);transition:.35s;z-index:45}.badge.on{opacity:1;transform:scale(1)}
 .note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 6px}.note.terms{font-size:11px;line-height:1.45;margin:-2px 0 8px;opacity:.85}
 .price{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid var(--green);border-radius:14px;padding:8px 14px;margin:4px 0 2px}.price span{font-size:12px;color:var(--muted);line-height:1.35}.price b{font-size:24px;color:var(--red);white-space:nowrap}
@@ -58,8 +58,8 @@ const OFF=new Set((QS.get('off')||'').split(',').filter(Boolean));   /* items sw
 const IMG={ad_satay:'satay',ad_ham:'ham',ad_fivespice:'fivespice',ad_bbq:'charsiu',instant:'instant',macaroni:'macaroni',rice:'rice',spag:'spag',
   sausage:'sausage',luncheon:'luncheon',fried:'fried',overhard:'overhard',overeasy:'overeasy',scrambled:'scrambled'};
 /* top-down layout, % of the square stage: [centre x, centre y, width] */
-const POS={bowl:[29,28,47],top:[29,29,25],plate:[58,67,64],toast:[17,80,25],hot:[80,19,30],iced:[81,19,24]};
-const SLOTS=[[47,58,21,-8],[68,58,21,6],[47,77,21,10],[68,77,21,-5],[58,49,19,3],[58,86,19,-10]];
+const POS={bowl:[29,65,57],top:[29,64,23],plate:[70,30,56],toast:[78,20,20,-5],hot:[80,79,29],iced:[81,79,22]};
+const SLOTS=[[62,34,17,-6],[76,41,16,8],[62,19,14,4],[86,32,12,-8],[69,47,12,10]];
 const gbp=p=>(p<0?'−':'')+(Math.abs(p)<100?Math.abs(p)+'p':'£'+(Math.abs(p)%100?(Math.abs(p)/100).toFixed(2):Math.abs(p)/100));
 const st={main:(MAINS.find(m=>!OFF.has(m.id))||MAINS[0]).id,noodle:'instant',sides:['fried','sausage'],extra:[],toast:false,iced:false,drink:'milktea',taste:[]};
 const stage=document.getElementById('stage');
@@ -76,9 +76,9 @@ function scene(all){
   want.bowl=['img/'+IMG[st.noodle]+'.webp',POS.bowl,2,'n:'+st.noodle];
   want.top=['img/'+IMG[st.main]+'.webp',POS.top,3,'m:'+st.main];
   want.cup=['img/'+(st.iced?'iced':'hot')+'.webp',st.iced?POS.iced:POS.hot,4,'d:'+st.iced];
-  if(st.toast)want.toast=['img/toast.webp',POS.toast,30,'t'];
+  if(st.toast)want.toast=['img/toast.webp',POS.toast,9,'t'];
   const food=[];st.sides.forEach(x=>{if(x==='scrambled')food.push(x);else food.push(x);});st.extra.forEach(x=>food.push(x));
-  food.slice(0,SLOTS.length).forEach((k,n)=>{const s=SLOTS[n].slice();if(k==='scrambled')s[2]=27;want['s'+n]=['img/'+IMG[k]+'.webp',s,10+n,k];});
+  food.slice(0,SLOTS.length).forEach((k,n)=>{const s=SLOTS[n].slice();if(k==='scrambled')s[2]=22;want['s'+n]=['img/'+IMG[k]+'.webp',s,10+n,k];});
   const more=food.length-SLOTS.length,mo=document.getElementById('more');mo.style.display=more>0?'block':'none';mo.textContent='+'+more;
   stage.querySelectorAll('.it').forEach(i=>{const k=i.id.slice(2);if(!want[k]){hide(i);delete last[k];}});
   Object.entries(want).forEach(([k,[src,pos,z,sig]])=>{const i=img(k,src);place(i,pos,z);const fresh=all||last[k]!==(sig||src);last[k]=sig||src;show(i,fresh);});
