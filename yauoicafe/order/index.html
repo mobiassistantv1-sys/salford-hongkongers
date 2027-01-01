@@ -49,6 +49,14 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .item .tags{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .item[disabled]{cursor:not-allowed}.item[disabled] .nm,.item[disabled] .pr,.item[disabled] .en{opacity:.45}
 .tag.pop{background:var(--gold,#FFC83D);color:#1F1A17}
+.item.bldcard{background:linear-gradient(135deg,#FFF3C9,#FFE08A);border:2px solid var(--red);border-radius:16px;padding:12px;margin:10px 0;box-shadow:0 3px 10px rgba(200,0,0,.12)}
+.item.bldcard.has-img{grid-template-columns:88px 1fr auto}.item.bldcard .thumb{width:88px;height:88px}
+.item.bldcard .nm{font-size:19px;color:#1E1B12}.item.bldcard .en{color:#5A5442}
+.item.bldcard .pr{background:var(--red);color:#fff;border-radius:999px;padding:6px 12px;font-size:15px;align-self:center;white-space:nowrap}
+.tag.new{background:var(--red);color:#fff}
+.bldban{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0;padding:12px 14px;border:2px solid var(--red);border-radius:16px;background:linear-gradient(135deg,#FFF3C9,#FFE08A);color:#1E1B12;text-align:left;font:inherit;cursor:pointer}
+.bldban img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none}.bldban b{display:block;font-size:17px}.bldban span{font-size:13px;color:#5A5442}
+.bldban .go{margin-left:auto;background:var(--red);color:#fff;border-radius:999px;padding:6px 12px;font-weight:900;white-space:nowrap}
 .feat{background:#FFF3C9;border-radius:14px;padding:4px 12px;margin:12px 0}.feat .cat-h{margin-top:10px}.feat .item:last-child{border-bottom:0}
 .again{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--green);border-radius:14px;padding:12px;margin:12px 0}
 .again div{flex:1;min-width:0}.again b{display:block}.again span{display:block;font-size:14px;color:var(--muted)}.again .btn{flex:none;width:auto;padding:12px 16px}
@@ -167,7 +175,7 @@ function itemBtn(m){
       const sub=EN()?(m.d?m.d.en:""):[Y.itemName(m,P,"en"),m.d?m.d.zh:""].filter(Boolean).join(" · ");
       const base=Y.itemPrice(m,P,false),tp=m.g.includes("toastsw")?Y.itemPrice(m,P,true)-base:0;
       const bld=m.build===1;
-      return '<button class="item'+(m.img?' has-img':'')+'" data-act="'+(bld?"build":"open")+'" data-v="'+m.id+'"'+(out?" disabled":"")+'>'+(m.img?'<img class="thumb" src="/yauoicafe/assets/menu/'+m.id+'.webp" alt="" loading="lazy" width="72" height="72">':'')+'<span class="nm">'+esc(iname(m))+'</span><span class="pr num">'+(bld?t("自己砌","Build it"):money(base)+(tp?'<small>'+t("烘底 +","Toasted +")+money(tp)+'</small>':''))+'</span>'+(sub?'<span class="en">'+esc(sub)+'</span>':'')+'<span class="tags">'+(isPop(m)?'<span class="tag pop">'+t("人氣","Popular")+'</span>':'')+stockTag(m)+(out?'':allergyTags(m))+(m.stock&&!out&&left<=0?'<span class="tag low">'+t("已全部放入訂單","All left are in your order")+'</span>':'')+'</span></button>';
+      return '<button class="item'+(m.img?' has-img':'')+(bld?' bldcard':'')+'" data-act="'+(bld?"build":"open")+'" data-v="'+m.id+'"'+(out?" disabled":"")+'>'+(m.img?'<img class="thumb" src="/yauoicafe/assets/menu/'+m.id+'.webp" alt="" loading="lazy" width="72" height="72">':'')+'<span class="nm">'+esc(iname(m))+'</span><span class="pr num">'+(bld?t("自己砌 ›","Build it ›"):money(base)+(tp?'<small>'+t("烘底 +","Toasted +")+money(tp)+'</small>':''))+'</span>'+(sub?'<span class="en">'+esc(sub)+'</span>':'')+'<span class="tags">'+(bld?'<span class="tag new">'+t("新！揀麵包揀餡","New! Pick bread & fillings")+'</span>':'')+(isPop(m)?'<span class="tag pop">'+t("人氣","Popular")+'</span>':'')+stockTag(m)+(out?'':allergyTags(m))+(m.stock&&!out&&left<=0?'<span class="tag low">'+t("已全部放入訂單","All left are in your order")+'</span>':'')+'</span></button>';
 }
 const canSell=m=>m&&!Y.hiddenItem(m)&&!off(m.id)&&avail(m)>0;
 /* 再叫一次: the last order on this phone (ids only, re-priced and re-checked now) */
@@ -196,6 +204,7 @@ function renderMenu(){
   if(feat.length)h+='<section class="feat"><div class="cat-h"><h2>'+t("是日推介","Today\'s picks")+'</h2></div><div class="items">'+feat.map(itemBtn).join("")+'</div></section>';
   const lo=VALID&&!U.cart.length&&lastOrder();
   if(lo){const ls=lo.lines.filter(l=>byId[l.itemId]);if(ls.length)h+='<div class="again"><div><b>'+t("上次叫過","Last time you had")+'</b><span>'+esc(ls.map(l=>l.qty+"× "+iname(byId[l.itemId])).join(EN()?", ":"、"))+'</span></div><button class="btn primary" data-act="again">'+t("再叫一次","Order again")+'</button></div>';}
+  const bi=byId.sw_build;if(bi&&!Y.hiddenItem(bi)&&canSell(bi)&&!(P.off&&P.off[bi.id]))h+='<button class="bldban" data-act="'+(VALID?'build':'cat')+'" data-v="'+(VALID?'sw_build':'sandwich')+'"><img src="/yauoicafe/assets/menu/sw_build.webp" alt="" width="56" height="56"><div><b>'+t("🥪 自選三文治","🥪 Build your own sandwich")+'</b><span>'+t("揀麵包、揀蛋、揀餡，自己砌！","Pick your bread, egg and fillings!")+'</span></div><span class="go">'+t("自己砌 ›","Build ›")+'</span></button>';
   h+='<nav class="cats" aria-label="'+t("餐牌類別","Menu sections")+'">'+CATS.map(c=>'<button data-act="cat" data-v="'+c.id+'" aria-pressed="'+(U.cat===c.id)+'">'+nm(c)+'</button>').join("")+'</nav>';
   CATS.forEach(c=>{
     h+='<section><div class="cat-h" id="cat-'+c.id+'"><h2>'+nm(c)+'</h2>'+(EN()?'':'<span>'+c.en+'</span>')+'</div><div class="items">';
