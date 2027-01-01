@@ -59,6 +59,8 @@ const IMG={ad_satay:'satay',ad_ham:'ham',ad_fivespice:'fivespice',ad_bbq:'charsi
   sausage:'sausage',luncheon:'luncheon',fried:'fried',overhard:'overhard',overeasy:'overeasy',scrambled:'scrambled'};
 /* top-down layout, % of the square stage: [centre x, centre y, width] */
 const POS={bowl:[29,65,57],top:[29,64,23],plate:[70,30,56],toast:[78,20,20,-5],hot:[80,79,29],iced:[81,79,22]};
+/* cup colour by drink: coffee/milk tea/yuanyang share one colour, Ovaltine/chocolate another; lemon drinks get a lemon slice */
+const CUP={hkcoffee:'milk',milktea:'milk',yuanyang:'milk',ovaltine:'choc',choc:'choc',lemontea:'lemontea',lemonwater:'lemonwater'};
 const SLOTS=[[62,34,17,-6],[76,41,16,8],[62,19,14,4],[86,32,12,-8],[69,47,12,10]];
 const gbp=p=>(p<0?'−':'')+(Math.abs(p)<100?Math.abs(p)+'p':'£'+(Math.abs(p)%100?(Math.abs(p)/100).toFixed(2):Math.abs(p)/100));
 const st={main:(MAINS.find(m=>!OFF.has(m.id))||MAINS[0]).id,noodle:'instant',sides:['fried','sausage'],extra:[],toast:false,iced:false,drink:'milktea',taste:[]};
@@ -75,7 +77,7 @@ function scene(all){
   want.plate=['img/plate.webp',POS.plate,1];
   want.bowl=['img/'+IMG[st.noodle]+'.webp',POS.bowl,2,'n:'+st.noodle];
   want.top=['img/'+IMG[st.main]+'.webp',POS.top,3,'m:'+st.main];
-  want.cup=['img/'+(st.iced?'iced':'hot')+'.webp',st.iced?POS.iced:POS.hot,4,'d:'+st.iced];
+  want.cup=['img/'+(st.iced?'iced_':'hot_')+CUP[st.drink]+'.webp',st.iced?POS.iced:POS.hot,4,'d:'+st.iced+CUP[st.drink]];
   if(st.toast)want.toast=['img/toast.webp',POS.toast,9,'t'];
   const food=[];st.sides.forEach(x=>{if(x==='scrambled')food.push(x);else food.push(x);});st.extra.forEach(x=>food.push(x));
   food.slice(0,SLOTS.length).forEach((k,n)=>{const s=SLOTS[n].slice();if(k==='scrambled')s[2]=22;want['s'+n]=['img/'+IMG[k]+'.webp',s,10+n,k];});
