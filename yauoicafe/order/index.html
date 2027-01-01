@@ -208,7 +208,7 @@ function renderMenu(){
   h+='<nav class="cats" aria-label="'+t("餐牌類別","Menu sections")+'">'+CATS.map(c=>'<button data-act="cat" data-v="'+c.id+'" aria-pressed="'+(U.cat===c.id)+'">'+nm(c)+'</button>').join("")+'</nav>';
   CATS.forEach(c=>{
     h+='<section><div class="cat-h" id="cat-'+c.id+'"><h2>'+nm(c)+'</h2>'+(EN()?'':'<span>'+c.en+'</span>')+'</div><div class="items">';
-    MENU.filter(m=>m.cat===c.id&&!Y.hiddenItem(m)&&m.build!==2).forEach(m=>{
+    MENU.filter(m=>m.cat===c.id&&!Y.hiddenItem(m)&&m.build!==2).sort((a,b)=>(b.build===1)-(a.build===1)).forEach(m=>{   /* 自選三文治 first in its section */
       h+=itemBtn(m);});
     h+='</div></section>';});
   h+='</div>';
