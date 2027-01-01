@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>友愛冰室 · 砌全日早餐</title>
+<meta name="claude:search" content="All-day breakfast builder for a Hong Kong-style cafe: pick the main topping, noodles, two sides, extra sides, toast and a drink; each item drops onto a top-down table with a green-ring plate and a noodle bowl.">
+<style>
+:root{--green:#0F6B3A;--red:#D62828;--gold:#FFC83D;--paper:#FFF7E1;--ink:#281E14;--muted:#5A4B37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 28px}
+header{display:flex;align-items:center;gap:12px}header img{width:130px}
+h1{margin:0;font-size:22px;color:var(--red);line-height:1.15}h1 small{display:block;font-size:14px;color:var(--green)}
+.stage{position:relative;margin:12px 0 6px;aspect-ratio:1/1;overflow:hidden;border-radius:22px;border:3px solid var(--green);
+  background:radial-gradient(ellipse at 45% 40%,#F6E6C4 0%,#E9D2A2 70%,#DDBF86 100%)}
+.it{position:absolute;transform:translate(-50%,-50%);transition:transform .6s cubic-bezier(.34,1.3,.55,1),opacity .25s;pointer-events:none}
+.it.off{opacity:0}
+.it.land{animation:land .55s ease-out}
+@keyframes land{0%{scale:1.08 .9}35%{scale:.96 1.05}65%{scale:1.02 .98}100%{scale:1 1}}
+@media (prefers-reduced-motion:reduce){.it{transition:none}.it.land{animation:none}}
+.more{position:absolute;right:10%;bottom:9%;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:3px 9px;border-radius:999px;display:none;z-index:40}
+.chip{position:absolute;left:80%;top:37%;transform:translateX(-50%);background:#fff;border:2px solid var(--green);color:var(--green);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;z-index:40}
+.badge{position:absolute;left:12px;top:10px;background:var(--gold);color:var(--red);font-weight:900;font-size:13px;padding:4px 10px;border-radius:999px;opacity:0;transform:scale(.6);transition:.35s;z-index:45}.badge.on{opacity:1;transform:scale(1)}
+.note{font-size:12px;color:var(--muted);text-align:center;margin:0 0 6px}.note.terms{font-size:11px;line-height:1.45;margin:-2px 0 8px;opacity:.85}
+.price{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:2px solid var(--green);border-radius:14px;padding:8px 14px;margin:4px 0 2px}.price span{font-size:12px;color:var(--muted);line-height:1.35}.price b{font-size:24px;color:var(--red);white-space:nowrap}
+.group{margin:14px 0 0}.group h2{font-size:15px;margin:0 0 6px;color:var(--green)}.group h2 span{font-size:12px;color:var(--muted);font-weight:500}
+.group p.hint{font-size:12px;color:var(--muted);margin:-2px 0 6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{position:relative;border:2px solid #E2D3B0;background:#fff;border-radius:14px;padding:8px 12px;font:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;min-height:44px}
+.opts button small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.opts button em{display:block;font-style:normal;font-size:12px;font-weight:800;color:var(--red);margin-top:1px}
+.opts button.sel{border-color:var(--green);background:#EAF5EE}
+.opts button:disabled{opacity:.45;cursor:not-allowed}
+.opts .n{position:absolute;top:-8px;right:-8px;background:var(--red);color:#fff;border-radius:999px;font-size:12px;font-weight:900;min-width:22px;height:22px;line-height:22px;text-align:center;padding:0 5px}
+.cg{display:inline-flex;gap:4px}.cg .minus{min-width:44px;padding:8px;font-size:18px}
+.seg{display:inline-flex;border:2px solid var(--green);border-radius:12px;overflow:hidden;margin-bottom:8px}.seg button{border:0;background:#fff;color:var(--green);font:inherit;font-weight:800;padding:6px 14px;cursor:pointer}.seg button.sel{background:var(--green);color:#fff}
+.row{display:flex;gap:10px;margin-top:16px}.row button{flex:1;border:0;border-radius:14px;font:inherit;font-weight:900;font-size:16px;padding:12px;cursor:pointer;background:var(--red);color:#fff}
+.orderbar{position:sticky;bottom:0;display:none;gap:10px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));background:var(--paper)}
+body.order .orderbar{display:flex}body.order .demoonly{display:none}
+.orderbar button{border:0;border-radius:14px;font:inherit;font-weight:900;font-size:16px;padding:14px;cursor:pointer}
+#cancel{flex:0 0 30%;background:#fff;color:var(--ink);border:2px solid #E2D3B0}#addcart{flex:1;background:var(--green);color:#fff;display:flex;justify-content:space-between;align-items:center}#addcart:disabled{opacity:.5}
+</style>
+<script src="/yauoicafe/order/menu.js?v=20261228"></script></head><body><div class="wrap">
+<header><img src="img/logo.webp" width="130" alt="友愛冰室 Yau Oi Cafe"><h1>砌你嘅全日早餐<small>Build your all-day breakfast</small></h1></header>
+<div class="stage" id="stage"><div class="badge" id="badge">砌好喇！Ready!</div><div class="more" id="more"></div><div class="chip" id="dchip"></div></div>
+<p class="note terms">AI示意圖，產品與正式出餐會有出入，敬請留意。<span class="demoonly">試玩頁，唔會落單。</span><br>AI illustration only. Actual food may differ.<span class="demoonly"> Demo only (no ordering).</span></p>
+<div class="price"><span id="pline"></span><b id="ptotal"></b></div>
+<div id="groups"></div>
+<div class="orderbar"><button id="cancel">取消 Cancel</button><button id="addcart"><span>加入訂單 Add</span><span id="addp"></span></button></div>
+<div class="row demoonly"><button id="again">再砌一次 Build again</button></div>
+</div>
+<script>
+{
+/* Everything (items, options, prices, allergens) comes from the shared ordering menu (yauoicafe/order/menu.js). */
+const Y=window.YO, BI=Y.byId, G=Y.G, QS=new URLSearchParams(location.search);
+const MODE=QS.get('mode')==='order';if(MODE)document.body.classList.add('order');
+const MAINS=Y.MENU.filter(m=>m.cat==='allday'&&!Y.hiddenItem(m));
+const OFF=new Set((QS.get('off')||'').split(',').filter(Boolean));   /* items switched off today, passed by the order page */
+const IMG={ad_satay:'satay',ad_ham:'ham',ad_fivespice:'fivespice',ad_bbq:'charsiu',instant:'instant',macaroni:'macaroni',rice:'rice',spag:'spag',
+  sausage:'sausage',luncheon:'luncheon',fried:'fried',overhard:'overhard',overeasy:'overeasy',scrambled:'scrambled'};
+/* top-down layout, % of the square stage: [centre x, centre y, width] */
+const POS={bowl:[29,28,47],top:[29,29,25],plate:[58,67,64],toast:[17,80,25],hot:[80,19,30],iced:[81,19,24]};
+const SLOTS=[[47,58,21,-8],[68,58,21,6],[47,77,21,10],[68,77,21,-5],[58,49,19,3],[58,86,19,-10]];
+const gbp=p=>(p<0?'−':'')+(Math.abs(p)<100?Math.abs(p)+'p':'£'+(Math.abs(p)%100?(Math.abs(p)/100).toFixed(2):Math.abs(p)/100));
+const st={main:(MAINS.find(m=>!OFF.has(m.id))||MAINS[0]).id,noodle:'instant',sides:['fried','sausage'],extra:[],toast:false,iced:false,drink:'milktea',taste:[]};
+const stage=document.getElementById('stage');
+function img(key,src){let i=document.getElementById('I_'+key);if(!i){i=document.createElement('img');i.id='I_'+key;i.className='it off';i.alt='';stage.appendChild(i);}if(src&&!i.src.endsWith(src))i.src=src;return i;}
+function place(i,[x,y,w,r],z){i.style.left=x+'%';i.style.top=y+'%';i.style.width=w+'%';i.style.zIndex=z;i.style.rotate=(r||0)+'deg';}
+function drop(i){i.style.transition='none';i.classList.add('off');i.style.transform='translate(-50%,-50%) translateY(-160%)';void i.offsetWidth;
+  requestAnimationFrame(()=>{i.style.transition='';i.classList.remove('off');i.style.transform='translate(-50%,-50%)';setTimeout(()=>{i.classList.remove('land');void i.offsetWidth;i.classList.add('land');},420);});}
+function show(i,fresh){if(fresh)drop(i);else{i.classList.remove('off');i.style.transform='translate(-50%,-50%)';}}
+function hide(i){if(i)i.classList.add('off');}
+let last={};
+function scene(all){
+  const want={};
+  want.plate=['img/plate.webp',POS.plate,1];
+  want.bowl=['img/'+IMG[st.noodle]+'.webp',POS.bowl,2,'n:'+st.noodle];
+  want.top=['img/'+IMG[st.main]+'.webp',POS.top,3,'m:'+st.main];
+  want.cup=['img/'+(st.iced?'iced':'hot')+'.webp',st.iced?POS.iced:POS.hot,4,'d:'+st.iced];
+  if(st.toast)want.toast=['img/toast.webp',POS.toast,30,'t'];
+  const food=[];st.sides.forEach(x=>{if(x==='scrambled')food.push(x);else food.push(x);});st.extra.forEach(x=>food.push(x));
+  food.slice(0,SLOTS.length).forEach((k,n)=>{const s=SLOTS[n].slice();if(k==='scrambled')s[2]=27;want['s'+n]=['img/'+IMG[k]+'.webp',s,10+n,k];});
+  const more=food.length-SLOTS.length,mo=document.getElementById('more');mo.style.display=more>0?'block':'none';mo.textContent='+'+more;
+  stage.querySelectorAll('.it').forEach(i=>{const k=i.id.slice(2);if(!want[k]){hide(i);delete last[k];}});
+  Object.entries(want).forEach(([k,[src,pos,z,sig]])=>{const i=img(k,src);place(i,pos,z);const fresh=all||last[k]!==(sig||src);last[k]=sig||src;show(i,fresh);});
+  const d=drinkChoice();document.getElementById('dchip').textContent=d?d.zh:'';
+  const b=document.getElementById('badge');b.classList.remove('on');clearTimeout(scene.t);scene.t=setTimeout(()=>b.classList.toggle('on',valid()),900);
+}
+const drinkId=()=>(st.iced?'iced_':'hot_')+st.drink;
+const drinkChoice=()=>G.setdrink.choices.find(c=>c.id===drinkId());
+function sel(){const s={noodle:[st.noodle],sides:st.sides.slice(),setdrink:[drinkId()]};if(st.extra.length)s.extraside=st.extra.slice();if(st.toast)s.toast=['toast'];
+  const t=st.taste.filter(id=>{const c=G.taste.choices.find(x=>x.id===id);return c&&(!c.show||c.show(s));});if(t.length)s.taste=t;return s;}
+const valid=()=>!!Y.cleanSel(BI[st.main],sel())&&Y.selCount(G.sides,st.sides)===2&&!OFF.has(st.main);
+function total(){const ln=Y.mkLine(st.main,1,sel(),{});
+  document.getElementById('pline').textContent=Y.itemName(BI[st.main],{},'zh')+' '+gbp(BI[st.main].p)+ln.desc.filter(d=>d.p).map(d=>' + '+d.zh+' '+gbp(d.p)).join('');
+  document.getElementById('ptotal').textContent=document.getElementById('addp').textContent='£'+(ln.unit/100).toFixed(2);
+  document.getElementById('addcart').disabled=!valid();}
+const cnt=(arr,id)=>arr.filter(x=>x===id).length;
+function btn(v,zh,en,price,on,n,extra){return `<button data-v="${v}" class="${on?'sel':''}"${extra||''}>${zh}<small>${en}</small>${price!=null?`<em>${price}</em>`:''}${n>1?`<span class="n">×${n}</span>`:''}</button>`;}
+function paint(){
+  const sideFull=Y.selCount(G.sides,st.sides)>=2;
+  let h='';
+  h+=`<div class="group"><h2>主餸 <span>Main</span></h2><div class="opts" data-k="main">${MAINS.map(m=>btn(m.id,m.zh,m.en,'£'+(m.p/100).toFixed(2),st.main===m.id,0,OFF.has(m.id)?' disabled':'')).join('')}</div></div>`;
+  h+=`<div class="group"><h2>${G.noodle.zh} <span>${G.noodle.en}</span></h2><div class="opts" data-k="noodle">${G.noodle.choices.map(c=>btn(c.id,c.zh,c.en,null,st.noodle===c.id)).join('')}</div></div>`;
+  h+=`<div class="group"><h2>${G.sides.zh} <span>${G.sides.en}</span></h2><p class="hint">同一款撳兩下＝雙份；炒蛋用兩隻蛋，算兩款。揀滿再撳會換走最早嗰款。</p><div class="opts" data-k="sides">${G.sides.choices.map(c=>{const n=cnt(st.sides,c.id);return n?`<span class="cg">${btn(c.id,c.zh.replace(/（.*/,''),c.en.replace(/ \(.*/,''),null,true,n)}<button class="minus" data-v="${c.id}" data-minus="1" aria-label="減">−</button></span>`:btn(c.id,c.zh.replace(/（.*/,''),c.en.replace(/ \(.*/,''),null,false,0);}).join('')}</div></div>`;
+  h+=`<div class="group"><h2>${G.extraside.zh} <span>${G.extraside.en}</span></h2><div class="opts" data-k="extra">${G.extraside.choices.map(c=>{const n=cnt(st.extra,c.id);const b=btn(c.id,c.zh,c.en,'+'+gbp(c.p),n>0,n,sideFull?'':' disabled');return n?`<span class="cg">${b}<button class="minus" data-v="${c.id}" data-minus="1" aria-label="減">−</button></span>`:b;}).join('')}</div>${sideFull?'':'<p class="hint">先揀滿上面兩款跟配先可以加配。</p>'}</div>`;
+  const tc=G.toast.choices[0];
+  h+=`<div class="group"><h2>${G.toast.zh} <span>${G.toast.en}</span></h2><div class="opts" data-k="toast">${btn('toast',tc.zh,tc.en,'+'+gbp(tc.p),st.toast)}</div></div>`;
+  const dr=G.setdrink.choices.filter(c=>c.id.startsWith(st.iced?'iced_':'hot_'));
+  h+=`<div class="group"><h2>${G.setdrink.zh} <span>${G.setdrink.en}</span></h2><div class="seg" data-k="temp"><button data-v="hot" class="${st.iced?'':'sel'}">熱 Hot</button><button data-v="iced" class="${st.iced?'sel':''}">凍 Iced +${gbp(G.setdrink.choices.find(c=>c.id.startsWith('iced_')).p)}</button></div><div class="opts" data-k="drink">${dr.map(c=>btn(c.id.replace(/^(hot|iced)_/,''),c.zh.slice(1),c.en.replace(/^(Hot|Iced) /,''),null,drinkId()===c.id)).join('')}</div></div>`;
+  const s=sel(),tl=G.taste.choices.filter(c=>!c.show||c.show(s));
+  h+=`<div class="group"><h2>${G.taste.zh} <span>${G.taste.en} · 可選，最多 ${G.taste.max}</span></h2><div class="opts" data-k="taste">${tl.map(c=>btn(c.id,c.zh,c.en,null,st.taste.includes(c.id))).join('')}</div></div>`;
+  document.getElementById('groups').innerHTML=h;total();}
+document.getElementById('groups').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const box=b.closest('[data-k]'),k=box.dataset.k,v=b.dataset.v;
+  if(k==='main')st.main=v;else if(k==='noodle')st.noodle=v;
+  else if(k==='sides'){if(b.dataset.minus){st.sides.splice(st.sides.lastIndexOf(v),1);}else{let next=st.sides.concat(v);while(Y.selCount(G.sides,next)>2)next.shift();st.sides=next;}
+    if(Y.selCount(G.sides,st.sides)<2)st.extra=[];}
+  else if(k==='extra'){if(b.dataset.minus)st.extra.splice(st.extra.lastIndexOf(v),1);else if(Y.selCount(G.extraside,st.extra.concat(v))<=G.extraside.max)st.extra.push(v);}
+  else if(k==='toast')st.toast=!st.toast;
+  else if(k==='temp')st.iced=v==='iced';
+  else if(k==='drink')st.drink=v;
+  else if(k==='taste'){if(st.taste.includes(v))st.taste=st.taste.filter(x=>x!==v);else if(st.taste.length<G.taste.max)st.taste.push(v);}
+  paint();scene(false);});
+document.getElementById('cancel').onclick=()=>parent.postMessage({type:'yo-build-close'},location.origin);
+document.getElementById('addcart').onclick=()=>{if(!valid())return;parent.postMessage({type:'yo-build',src:'breakfast',id:st.main,sel:sel()},location.origin);};
+document.getElementById('again').onclick=()=>{last={};stage.querySelectorAll('.it').forEach(i=>i.classList.add('off'));setTimeout(()=>scene(true),250);};
+paint();scene(true);
+}
+</script>
+</body></html>

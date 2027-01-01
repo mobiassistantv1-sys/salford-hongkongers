@@ -208,6 +208,7 @@ function renderMenu(){
   h+='<nav class="cats" aria-label="'+t("餐牌類別","Menu sections")+'">'+CATS.map(c=>'<button data-act="cat" data-v="'+c.id+'" aria-pressed="'+(U.cat===c.id)+'">'+nm(c)+'</button>').join("")+'</nav>';
   CATS.forEach(c=>{
     h+='<section><div class="cat-h" id="cat-'+c.id+'"><h2>'+nm(c)+'</h2>'+(EN()?'':'<span>'+c.en+'</span>')+'</div><div class="items">';
+    if(c.id==="allday"&&MENU.some(m=>m.cat==="allday"&&canSell(m)))h+=(VALID?'<button class="item bldcard" data-act="buildbk">':'<a class="item bldcard" href="/yauoicafe/demo/breakfast/" style="text-decoration:none;color:inherit">')+'<span class="nm">'+t("🍳 自己砌全日早餐","🍳 Build your all-day breakfast")+'</span><span class="pr num">'+t("自己砌 ›","Build it ›")+'</span><span class="en">'+t("揀餸、揀麵、揀跟配，睇住佢砌好","Pick the main, noodles and sides and watch it come together")+'</span><span class="tags"><span class="tag new">'+t("新！","New!")+'</span></span>'+(VALID?'</button>':'</a>');
     MENU.filter(m=>m.cat===c.id&&!Y.hiddenItem(m)&&m.build!==2).sort((a,b)=>(b.build===1)-(a.build===1)).forEach(m=>{   /* 自選三文治 first in its section */
       h+=itemBtn(m);});
     h+='</div></section>';});
@@ -346,6 +347,7 @@ document.addEventListener("click",e=>{
     case "cat":U.cat=v;render();{const el=document.getElementById("cat-"+v);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});}break;
     case "open":if(!VALID)break;{const it=byId[v];U.sheet={id:v,qty:1,sel:{},edit:null,tried:false};if(it.iced)U.sheet.sel.__iced=true;render();break;}
     case "build":if(!VALID)break;openBuild();break;
+    case "buildbk":if(!VALID)break;openBuild("breakfast");break;
     case "close":case "close-bg":U.sheet=null;render();break;
     case "pick":{const sh=U.sheet,g=G[b.dataset.k],cur=sh.sel[g.id]||[];let nx;
       const cnt=cur.filter(x=>x===v).length,cw=(g.choices.find(c=>c.id===v)||{}).w||1;
@@ -378,18 +380,19 @@ document.addEventListener("click",e=>{
 });
 /* ---------- 自選三文治: builder page in a full-screen frame; it sends back {id, sel} and the line is priced here ---------- */
 function pineLeft(){const it=byId.sw_buildpine;return canSell(it)?avail(it)-cartUse(it.stock):0;}
-function openBuild(){if(document.getElementById("bld"))return;
+function openBuild(kind){if(document.getElementById("bld"))return;const bk=kind==="breakfast";
   const d=document.createElement("div");d.id="bld";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",t("自選三文治","Build your own sandwich"));
   d.style.cssText="position:fixed;inset:0;z-index:60;background:#FFF7E1";
-  d.innerHTML='<iframe title="'+t("自選三文治","Build your own sandwich")+'" src="/yauoicafe/demo/sandwich/?mode=order&pine='+(pineLeft()>0?1:0)+'" style="border:0;width:100%;height:100%"></iframe>';
+  d.innerHTML='<iframe title="'+(bk?t("砌全日早餐","Build your all-day breakfast"):t("自選三文治","Build your own sandwich"))+'" src="'+(bk?'/yauoicafe/demo/breakfast/?mode=order&off='+MENU.filter(m=>m.cat==="allday"&&!canSell(m)).map(m=>m.id).join(","):'/yauoicafe/demo/sandwich/?mode=order&pine='+(pineLeft()>0?1:0))+'" style="border:0;width:100%;height:100%"></iframe>';
   document.body.appendChild(d);document.body.style.overflow="hidden";}
 function closeBuild(){const d=document.getElementById("bld");if(d)d.remove();document.body.style.overflow="";}
 window.addEventListener("message",e=>{
   if(e.origin!==location.origin||!e.data||!document.getElementById("bld"))return;
   if(e.data.type==="yo-build-close"){closeBuild();return;}
   if(e.data.type!=="yo-build")return;
-  const it=byId[e.data.id];const sel=it&&it.build&&Y.cleanSel(it,e.data.sel||{});   /* only build items; ids checked against menu.js */
-  if(!sel||Y.missingNeed(it,sel)||!canSell(it)||(it.stock&&pineLeft()<1)){closeBuild();toast(t("呢款今日冇得揀，請再試","Not available today, please try again"));return;}
+  const it=byId[e.data.id];const ok=it&&(it.build||(e.data.src==="breakfast"&&it.cat==="allday"));
+  const sel=ok&&Y.cleanSel(it,e.data.sel||{});   /* only build items or all-day sets; ids and options checked against menu.js */
+  if(!sel||Y.missingNeed(it,sel)||!canSell(it)||(it.build&&it.stock&&pineLeft()<1)){closeBuild();toast(t("呢款今日冇得揀，請再試","Not available today, please try again"));return;}
   const ln=mk(it.id,1,sel);ln.lid="l"+Date.now()+Math.random().toString(36).slice(2,6);U.cart.push(ln);U.bad={};U.err="";
   closeBuild();render();toast(t("已加入：","Added: ")+iname(it)+" "+money(ln.unit));
 });
